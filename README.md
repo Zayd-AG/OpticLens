@@ -1,5 +1,7 @@
 # OpticLens
 
+[![GitHub Actions](https://github.com/Zayd-AG/OpticLens/actions/workflows/phase1.yml/badge.svg?branch=main)](https://github.com/Zayd-AG/OpticLens/actions/workflows/phase1.yml)
+
 OpticLens is an independent, local-first platform for exploring optical manufacturing measurement quality with **synthetic data**. It connects durable ingestion, deterministic statistical evidence, bounded investigation, calibration records and a browser dashboard. It has not been validated on real factory data or deployed as a production service.
 
 Manufacturing engineers need to tell product variation apart from measurement-system faults. A drifting station, a defective batch and an environmental change can produce similar trends. OpticLens preserves source readings and provenance, screens for anomalies, and presents evidence for a human maintenance decision.
@@ -63,7 +65,9 @@ These figures describe different workloads and code states. They are not product
 | **45/45** independent identity cases | Real normalizer, warehouse writer and material-identity migration in isolation. [Verification](docs/PHASE7C_VERIFICATION.md#4-measurement-identity) |
 | **40/40** jobs saved one result each across four workers | Isolated fault test with a worker and PostgreSQL killed; an abandoned lease was expired by the test. Computation can repeat. [Verification](docs/PHASE7C_VERIFICATION.md#6-worker-recovery) |
 | **16** concurrent maintenance proposals produced **one** task | Isolated PostgreSQL/API test. [Verification](docs/PHASE7C_VERIFICATION.md#6-worker-recovery) |
-| **170 passed**, **19 skipped** in the main Python suite; **12** opt-in cases passed separately | Phase 7C local validation; seven demo-dependent cases were not rerun. Hosted CI has not run. [Verification](docs/PHASE7C_VERIFICATION.md#final-validation) |
+| **172 passed**, **19 skipped** in the Python suite; **5** frontend tests passed | Phase 8 local validation after the approved matched-part correction. [Release report](docs/PHASE8_REPORT.md) |
+| **172 passed**, **4 skipped**, **15 deselected** in hosted Python checks; **4** Compose migration checks and **5** frontend tests passed | Both jobs passed in [GitHub Actions run 52005666025](https://github.com/Zayd-AG/OpticLens/actions/runs/52005666025). Hosted checks use their own test selection and environment. |
+| **170 passed**, **19 skipped** in the main Python suite; **12** opt-in cases passed separately | Historical Phase 7C local validation; seven demo-dependent cases were not rerun at that phase. [Verification](docs/PHASE7C_VERIFICATION.md#final-validation) |
 | **46/50 (92%)** observable persistent-drift recall | **Experimental Phase 3** synthetic subset fixed before evaluation. Overall drift recall **70/243 (28.81%)**. This does not describe the operational worker. [Acceptance](docs/PHASE3_ACCEPTANCE.md#3-final-performance-and-coverage) |
 | **2.554×** Spark-stage speedup | Separate 100K benchmark-only test increased the offset cap from 1,000 to 10,000: 133.163 s to 52.141 s. The larger cap was **not deployed**. [Result](data/phase6/spark_offsets_10000_100k_v2.json) |
 
@@ -100,7 +104,7 @@ npm test
 npm run build
 ```
 
-Isolated migration, identity, Kafka/Spark replay and browser commands are in [clean installation](docs/CLEAN_INSTALL.md) and [isolated identity tests](docs/ISOLATED_IDENTITY_TESTS.md). The [Phase 8 release report](docs/PHASE8_REPORT.md) distinguishes local results from hosted checks. Application behavior and statistical methods are frozen. No public repository, license or hosted CI result is implied by these instructions.
+Isolated migration, identity, Kafka/Spark replay and browser commands are in [clean installation](docs/CLEAN_INSTALL.md) and [isolated identity tests](docs/ISOLATED_IDENTITY_TESTS.md). The [Phase 8 release report](docs/PHASE8_REPORT.md) records release preparation and local validation. The public [v1.0.0 tag](https://github.com/Zayd-AG/OpticLens/tree/v1.0.0) marks the MIT-licensed release; both jobs in [GitHub Actions run 52005666025](https://github.com/Zayd-AG/OpticLens/actions/runs/52005666025) passed. Application behavior and statistical methods are frozen.
 
 Known limits include synthetic-only evidence, frequent operational abstention, scanner cohort/timeliness limits, single-node infrastructure, simplified local authentication, a separate experimental forecast, and no demonstrated LLM accuracy gain. Performance runs do not establish sustained production throughput, universal ClickHouse superiority or real manufacturing reliability. [Final verification](docs/PHASE7C_VERIFICATION.md), [engineering log](docs/ENGINEERING_LOG.md) and [publication privacy plan](docs/PUBLICATION_PRIVACY_REVIEW.md) retain full evidence and unfavorable results.
 

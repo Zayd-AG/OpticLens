@@ -123,11 +123,12 @@ publish without explicit owner authorization.
 Phase 8 release preparation was explicitly authorized on the accepted
 `ad114519dab02f651b603e069b298a2f761e8c3a` milestone. The owner separately
 approved the narrow matched-part self-comparison correction and accepted its
-final validation. Phase 8B GitHub publication is explicitly authorized subject
-to the privacy, licensing, security and correctness gates in
-`docs/PHASE8_REPORT.md`. Publish only a separately sanitized repository after
-checking its complete Git history. Preserve the private history and original
-backup. Do not begin Phase 9.
+final validation. Phase 8B published the separately sanitized, MIT-licensed
+OpticLens repository. The public v1.0.0 tag records that release; both hosted
+CI jobs passed in GitHub Actions run 52005666025. The private history and
+original backup remain separate. Future public commits must use the owner's
+verified GitHub noreply email and preserve the publication privacy gates in
+`docs/PHASE8_REPORT.md`. Do not begin Phase 9 without explicit authorization.
 
 ## Change discipline
 
