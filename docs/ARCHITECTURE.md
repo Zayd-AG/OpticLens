@@ -1,0 +1,171 @@
+# OptiTrace architecture
+
+## Scope and design position
+
+OptiTrace is an independent, local-first engineering project. Its initial target is **1 million synthetic measurements from 80 instruments in 3 factories**; 10 million is a stretch evaluation target, not a performance claim. The platform must preserve offline measurements, distinguish measurement-system faults from product faults using independent evidence, and leave an auditable investigation trail. It is not an official Meta project.
+
+The stack is a target architecture, not a reason to add services prematurely. A single Docker Compose deployment under WSL2 is the development boundary. No paid cloud service, GPU, or LLM is required to ingest data or compute anomaly reports. The RTX 5070 Ti may support an optional local model, but model availability must not affect deterministic results.
+
+```text
+simulator -> edge collector / SQLite outbox -> Kafka raw topic
+                                            -> Spark Structured Streaming
+                                            -> ClickHouse attempt ledger
+                                             -> canonical analytical queries
+PostgreSQL: instrument registry, calibration, maintenance, investigations, audit
+FastAPI: validation, orchestration, query/API boundary
+statistical engine: deterministic evidence and anomaly reports
+LLM adapter: optional tool-using investigation drafts
+React/TypeScript: engineering dashboard
+```
+
+## Service boundaries
+
+| Component | Owns | Does not own |
+| --- | --- | --- |
+| Simulator | Seeded factory/instrument/product timelines, truth labels in a separate evaluation artifact, configurable faults | Production analytics or data repair |
+| Edge collector | Device protocol adapter, identity validation, durable local append/outbox, Kafka publish and acknowledgement | Statistical decisions or global metadata changes |
+| Kafka | Durable transport and per-instrument order within a partition | Permanent system of record |
+| Spark job | Versioned parse, schema/range validation, unit normalization, microbatch checkpointing, writing attempts | Maintenance decisions or LLM calls |
+| ClickHouse | Append-only validated/invalid attempt ledger and canonical analytical reads | Instrument metadata and workflow writes |
+| PostgreSQL | Registry, calibration standards and events, investigation state, maintenance state, audit trail | Raw measurement warehouse |
+| Statistical engine | Frozen-baseline calculations, control charts, peer/reference comparisons, deterministic reports | Final product disposition or automatic instrument shutdown |
+| FastAPI | Auth boundary, contract validation, pagination, evidence orchestration, workflow transactions | Recomputing statistics in route handlers |
+| Investigation agent | Read-only tool calls, evidence-linked hypotheses, suggested next checks | Direct SQL, maintenance writes, authoritative anomaly scores |
+| Web app | Readable trends, quality status, evidence, acknowledgement/task workflow | Statistical calculations |
+
+The analytical and agent packages can run in the FastAPI process at first. Separate workers become justified only by measured queueing or deployment needs. PostgreSQL and ClickHouse remain separate because their workloads and consistency needs differ; a cross-database transaction is never assumed.
+
+## Intended repository structure
+
+```text
+AGENTS.md, CLAUDE.md
+docs/{ARCHITECTURE,CONTRACTS,IMPLEMENTATION,EVALUATION}.md
+contracts/                 # versioned JSON Schemas and generated type fixtures
+services/edge/             # collector, SQLite migration, Kafka publisher
+services/stream/           # Spark streaming job and normalization rules
+services/api/              # FastAPI, persistence adapters, statistical engine
+services/simulator/        # seeded scenario generator and truth export
+web/                       # React and TypeScript dashboard
+infra/                     # Compose, Kafka/ClickHouse/Postgres init, config
+tests/{unit,contract,integration,fault,evaluation}/
+.github/workflows/
+```
+
+Phase 1 created the local `compose.yaml`, migrations, raw-event schema, simulator, configs, and tests. Phase 2 added `services/edge`, `services/stream`, the Spark Compose profile, derived event contracts, and fault tests. API, statistics, agent, and web packages remain future work. The implemented edge and stream currently import shared simulator identity/metric constants; extracting a standalone contracts package is a later compatibility task, since changing the namespace or metric table would alter identity/validation.
+
+## End-to-end data and identity
+
+Each device sample carries `instrument_id`, a device-persisted `boot_id` UUID, and a monotonic `sample_seq` within that boot. The collector computes `measurement_id = UUIDv5(namespace, instrument_id + ":" + boot_id + ":" + sample_seq)` and a SHA-256 hash of its persisted raw event bytes. Reconnects and retries reuse the same identity and bytes. If a real device cannot supply a durable boot/session identity and sequence, its adapter must establish an equivalent persisted counter **before** accepting a sample; otherwise it quarantines the sample. The simulator follows the same rule.
+
+The collector commits the raw event to SQLite before acknowledging the device. A background publisher sends it to Kafka and marks it acknowledged in SQLite only after broker acknowledgement. A crash after broker acknowledgement can republish; downstream logic handles this. A device cannot be promised zero loss before its adapter's durable handoff. The edge has bounded storage, backpressure, and an explicit disk-full error. The collector may delete acknowledged rows only after a configured safety interval and Kafka retention/warehouse health checks; disk capacity must be sized for the longest expected outage plus margin.
+
+Kafka key is `instrument_id`, preserving per-instrument order within a partition. There is no global factory order and late arrivals are normal. Initial raw topic partition count is 24, subject to benchmark and disk sizing; a change in partition count can change a key's destination, so consumers must not derive correctness from uninterrupted Kafka ordering across repartitioning. Use event time for measurement windows and collector/ingest time for lateness and recovery visibility. An event beyond the normal lateness horizon is retained and backfilled, not silently discarded.
+
+Spark reads Kafka offsets from a persistent checkpoint and writes **attempts** to ClickHouse. A microbatch can replay after a crash or sink timeout. ClickHouse `MergeTree` stores those attempts; the canonical query groups by `measurement_id`, includes the sample only if all attempts agree on `payload_hash` and normalized content, and counts it once. Conflicting identities are exposed as a data-quality incident and excluded from statistics. ClickHouse background merges are not a correctness mechanism. Raw Kafka retention and checkpoint durability define ordinary replay coverage; a documented backfill reads archived raw exports if an outage exceeds retention. Archiving is an implementation phase, not a current feature.
+
+Spark writes malformed and semantically invalid events to the same attempt ledger with an explicit failure code and original bytes (base64 encoded). A derived invalid Kafka event is written after the ledger. Validation is deterministic for a given contract version. Transient sink failure stops/retries the microbatch; it does not convert a good sample to invalid. The Phase 2 CLI exposes SQLite queue counts; automated lag, queue-age, invalid-rate, and conflict alerts remain future work. See [Phase 2 ingestion](INGESTION.md) for implemented failure semantics and limits.
+
+## Source-of-truth and time rules
+
+- Raw event identity and source values are immutable. V1 rejects corrections (`supersedes_measurement_id` must be null). A later correction contract must use a new event, retain prior evidence and an audit link, and define approved-chain selection before statistical queries can use it.
+- `device_time` is UTC if the device has a trustworthy clock. `collector_time` and `kafka_ingest_time` are separate UTC timestamps. A clock offset outside policy is flagged; do not silently replace event time. Statistics can use a reviewed fallback time basis, recorded in the report.
+- Measurements are scalar values in a declared metric/unit. Multiple metrics from one device cycle are separate identified samples sharing a `cycle_id`.
+- Product and lot identifiers are pseudonymous synthetic identifiers in this project. No assumption is made that a product has been measured by more than one independent instrument.
+- Warehouse reads are eventually consistent with Kafka/edge. API responses report `data_through` and freshness. Workflow writes in PostgreSQL use transactions and optimistic versions.
+
+## Security and deployment boundary
+
+Compose binds service ports to localhost where possible, uses environment-injected secrets, persistent named volumes, and health checks. Development authentication can be a local admin token initially, but the API must have a single authorization seam with read, investigate, and maintain roles before multiuser use. The browser never receives database or LLM credentials. SQL is parameterized and analytical tools are allowlisted with bounded time windows and result sizes. Raw source payloads must be treated as untrusted text, including in LLM prompts. The agent never executes text embedded in measurements or changes maintenance state.
+
+## Principal risks and simplifications
+
+| Risk | Design response |
+| --- | --- |
+| ClickHouse does not enforce unique measurement IDs | Append attempts; canonical grouping and conflict exclusion; test replay and collision behavior. Exact grouping costs CPU and must be benchmarked at 10 million. |
+| Kafka/Spark/ClickHouse cannot share a transaction | Accept at-least-once delivery, make queries idempotent, expose lag, and test crash boundaries. |
+| Offline queue can outgrow disk or Kafka retention | Bound queue, backpressure, size outage budget, archive raw data before claiming long-term replay. |
+| Device clocks and late data can distort windows | Preserve three clocks, flag skew, rerun affected windows, version reports. |
+| Product mix can imitate instrument drift | Use stable reference artefacts and matched peers; require independent evidence for attribution. |
+| Small samples, repeated testing, and changing baselines create false alarms | Frozen baseline, minimum counts, BH correction, uncertainty estimates, explicit inconclusive result. |
+| Two databases and Spark add operational burden | Keep service count small, avoid extra orchestration/feature stores, measure whether Spark is justified after initial milestone. |
+| LLM can invent causes or act on prompt injection | Read-only typed tools, cited evidence IDs, output schema validation, human approval for workflow actions. |
+| Hardware resources may constrain WSL2 Docker | Make resource budgets explicit and evaluate at 1 million before attempting 10 million. |
+
+No actual throughput, correctness rate, or deployment status is asserted here.
+
+## Phase 3 reference measurement extension
+
+The simulator can now emit reference readings in a separate operational file
+with stable per-instrument reference boot/sequence identities. Metadata holds
+synthetic certificate nominal, uncertainty and validity interval; hidden
+fault labels remain under restricted truth. The edge has an explicit
+`certified_reference_json_v1` adapter using the existing SQLite outbox and raw
+Kafka topic. Spark validates reference context and writes to the existing
+ClickHouse attempt ledger. PostgreSQL's existing `reference_artefacts` table
+and ClickHouse's existing `reference_id` columns cover the required storage;
+no new DDL migration or parallel reference pipeline was needed. The
+statistical engine excludes expired certificates during analysis. Automated
+metadata import into PostgreSQL and warehouse-based cohort orchestration
+remain separate acceptance work. See [PHASE3_REMEDIATION.md](PHASE3_REMEDIATION.md).
+
+The Phase 3 deterministic statistical package and final synthetic warehouse
+acceptance review are implemented. Phase 4 adds a PostgreSQL-backed FastAPI
+investigation and maintenance workflow, validated read-only evidence tools,
+provider-neutral model adapters and a local Qwen3 14B evaluation through
+Ollama. The broader API and web dashboard remain outside this Phase 4 MVP;
+see [PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md) and
+[PHASE4_REPORT.md](PHASE4_REPORT.md).
+
+The owner-specified Phase 4 agent and calibration MVP is described in
+[PHASE4_REPORT.md](PHASE4_REPORT.md). OptiTrace is local-first: Ollama on
+loopback with Qwen3 14B is the default synthetic-MVP provider, with optional
+OpenAI-compatible and Anthropic adapters. Statistical calculations stay in
+deterministic analysis tools; provider adapters exchange bounded model
+messages and proposed cause/action codes. Human maintenance approval remains
+in the PostgreSQL workflow. Model availability cannot change deterministic
+analysis or silently authorize a maintenance action. The local evaluation
+manifest and frozen dataset rules are in
+[PHASE4_LOCAL_FREEZE.md](PHASE4_LOCAL_FREEZE.md).
+
+Phase 4 remediation adds a constrained hybrid report mode. The deterministic
+statistical engine remains the attribution authority; the LLM annotates
+validated evidence, missing information and proposed verification work. The
+API persists an explicit fallback status if a model report fails validation.
+PostgreSQL migration 004 adds hybrid method codes without changing existing
+rows or measurement events. The fresh held-out protocol and negative
+model-value finding are in [PHASE4_HYBRID_FREEZE.md](PHASE4_HYBRID_FREEZE.md)
+and [PHASE4_REMEDIATION.md](PHASE4_REMEDIATION.md). The old generic
+deterministic report is less tailored than a simple deterministic policy
+report; no independent LLM accuracy or recommendation advantage is claimed.
+
+## Accepted Phase 4 synthetic-MVP architecture
+
+The owner accepted Phase 4 for the **synthetic MVP** after the hybrid
+remediation review. Deterministic statistical analysis owns numerical
+calculations, root-cause attribution and `insufficient_evidence` outcomes.
+The LLM is a bounded, evidence-scoped investigation and explanation
+assistant. It may help assemble cited reports and suggest verification work,
+but it cannot silently override the deterministic conclusion. Invalid
+annotations are recorded and produce an explicitly labeled deterministic
+fallback. Human approval remains mandatory before any maintenance action.
+
+Local Ollama inference is the default. OpenAI-compatible and Anthropic
+providers remain optional adapters; acceptance does not authorize paid API
+usage. Neither the original standalone model evaluation nor the hybrid study
+demonstrated an independent LLM accuracy or recommendation gain. The initial
+AI-improvement hypothesis failed on the original 162-case comparison and
+remains an engineering finding, not a result to conceal. The hybrid's
+reporting gain was measured against an older generic deterministic report;
+the [post-final exploratory policy diagnostic](PHASE4_EXPLORATORY_POLICY.md)
+suggests a simple deterministic policy could match that gain. That diagnostic
+is separate from the [frozen final evaluation](PHASE4_HYBRID_FREEZE.md) and
+has no independent validation claim. All earlier and remediation artifacts
+remain preserved.
+
+Phase 4 acceptance is limited to the local synthetic MVP and does not
+establish real factory accuracy or deployment readiness. The owner subsequently
+specified and accepted Phase 5 for the synthetic MVP; Phase 5B remains pending.
+
+## Phase 5 operational dashboard
+
+The local-first dashboard adds a FastAPI read API and a React/TypeScript frontend over the existing PostgreSQL operational database and ClickHouse canonical warehouse. Statistical views call the existing Phase 3 analysis modules; investigation jobs call the existing Phase 4 deterministic/hybrid services. The browser never connects directly to a database or Ollama. It calls fixed, validated API routes. PostgreSQL owns a durable job queue and attempt ledger; a separate worker claims jobs with row locks and leases. The API remains responsive while local inference runs. No Redis, Celery or new numerical engine was added. See `PHASE5_REPORT.md` for recovery, limits and setup.

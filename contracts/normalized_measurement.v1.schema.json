@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optitrace.local/contracts/normalized_measurement.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "measurement_id", "instrument_id", "factory_id", "metric_code", "value_decimal", "unit", "device_time", "collector_time", "kafka_ingest_time", "late_arrival", "raw_topic", "raw_partition", "raw_offset", "validation_version", "payload_hash", "normalized_hash"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_id": {"type": "string", "format": "uuid"},
+    "measurement_id": {"type": "string", "format": "uuid"},
+    "instrument_id": {"type": "string", "format": "uuid"},
+    "factory_id": {"type": "string"},
+    "metric_code": {"enum": ["optical_transmission", "alignment_error", "resolution"]},
+    "value_decimal": {"type": "string"},
+    "unit": {"enum": ["percent", "mrad", "lp/mm"]},
+    "device_time": {"type": "string", "format": "date-time"},
+    "collector_time": {"type": "string", "format": "date-time"},
+    "kafka_ingest_time": {"type": "string", "format": "date-time"},
+    "late_arrival": {"type": "boolean"},
+    "raw_topic": {"type": "string"},
+    "raw_partition": {"type": "integer", "minimum": 0},
+    "raw_offset": {"type": "integer", "minimum": 0},
+    "validation_version": {"const": 1},
+    "payload_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "normalized_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference_id": {"type": "string", "format": "uuid"}
+  }
+}

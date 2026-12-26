@@ -1,0 +1,203 @@
+"""Deterministic raw-event validation independent of Spark execution."""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import uuid
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any
+
+from services.edge.vendors import adapt, canonical_json
+from services.simulator.simulator import METRIC_BY_CODE, NAMESPACE
+
+VALIDATION_VERSION = 1
+MAX_RAW_BYTES = 16 * 1024
+LATE_AFTER = timedelta(hours=24)
+FUTURE_SKEW = timedelta(minutes=5)
+
+
+def _utc(value: datetime | str) -> datetime:
+    if isinstance(value, str):
+        value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
+def _iso(value: datetime) -> str:
+    return _utc(value).isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
+def _parsed_uuid(value: Any) -> str | None:
+    try:
+        return str(uuid.UUID(str(value)))
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+
+def _normalized_fields(event: dict[str, Any], value: str) -> dict[str, Any]:
+    return {name: event.get(name) for name in (
+        "measurement_id", "instrument_id", "factory_id", "boot_id", "sample_seq", "cycle_id",
+        "device_time", "collector_time", "product_id", "lot_id", "recipe_id", "operator_id",
+        "ambient_temp_c", "metric_code", "unit", "reference_id",
+    )} | {"value_decimal": value}
+
+
+def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset: int,
+              kafka_time: datetime, validator: Any,
+              headers: list[tuple[str, bytes]] | None = None) -> tuple[dict[str, Any], str, dict[str, Any]]:
+    """Return (ClickHouse attempt, derived topic, derived event). Never drop an input offset."""
+    ingested = _utc(kafka_time)
+    attempt_id = f"{topic}:{partition}:{offset}"
+    payload_hash = hashlib.sha256(raw).hexdigest()
+    reasons: list[str] = []
+    if headers is not None and ("contract_version", b"1") not in headers:
+        reasons.append("header_contract_version")
+    event: dict[str, Any] = {}
+    if len(raw) > MAX_RAW_BYTES:
+        reasons.append("oversize_payload")
+    try:
+        parsed = json.loads(raw.decode("utf-8"))
+        if not isinstance(parsed, dict):
+            reasons.append("not_json_object")
+        else:
+            event = parsed
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        reasons.append("malformed_json")
+    if event:
+        if list(validator.iter_errors(event)):
+            reasons.append("schema_invalid")
+    measurement_id = _parsed_uuid(event.get("measurement_id"))
+    instrument_id = _parsed_uuid(event.get("instrument_id"))
+    if event and measurement_id is None:
+        reasons.append("invalid_measurement_id")
+    if key is None or instrument_id is None or key.decode("utf-8", errors="replace") != instrument_id:
+        reasons.append("key_instrument_mismatch")
+    device_time = None
+    collector_time = None
+    if event:
+        try:
+            device_time = _utc(event["device_time"])
+            collector_time = _utc(event["collector_time"])
+        except (KeyError, ValueError, TypeError):
+            reasons.append("invalid_timestamp")
+    if device_time and not 1970 <= device_time.year <= 2200:
+        reasons.append("warehouse_time_range")
+        device_time = None
+    if collector_time and not 1970 <= collector_time.year <= 2200:
+        reasons.append("warehouse_time_range")
+        collector_time = None
+    if instrument_id and event.get("boot_id") is not None and isinstance(event.get("sample_seq"), int):
+        boot_id = _parsed_uuid(event.get("boot_id"))
+        if boot_id and measurement_id:
+            expected_id = str(uuid.uuid5(NAMESPACE, f"{instrument_id}:{boot_id}:{event['sample_seq']}"))
+            if expected_id != measurement_id:
+                reasons.append("identity_mismatch")
+    if event.get("device_status") == "error":
+        reasons.append("device_error")
+    if event.get("reference_id") is not None:
+        if (_parsed_uuid(event.get("reference_id")) is None or event.get("product_id") is not None
+                or event.get("lot_id") is not None or event.get("recipe_id") != "REF"):
+            reasons.append("invalid_reference_context")
+    metric = METRIC_BY_CODE.get(event.get("metric_code"))
+    value = None
+    if metric:
+        try:
+            value = Decimal(str(event["value_decimal"]))
+            if not value.is_finite() or not Decimal(str(metric.minimum)) <= value <= Decimal(str(metric.maximum)):
+                reasons.append("out_of_range")
+            if event.get("unit") != metric.unit:
+                reasons.append("noncanonical_unit")
+        except (KeyError, InvalidOperation, TypeError):
+            reasons.append("invalid_decimal")
+    elif event:
+        reasons.append("unknown_metric")
+    if event.get("source_vendor") is not None:
+        try:
+            expected, source_hash = adapt(event["source_vendor"], event["source_record"], event["collector_time"])
+            if event.get("source_hash") != source_hash:
+                reasons.append("source_hash_mismatch")
+            if any(event.get(name) != expected.get(name) for name in expected):
+                reasons.append("vendor_normalization_mismatch")
+        except (ValueError, KeyError, TypeError) as exc:
+            reasons.append("vendor_source_invalid")
+    if device_time and device_time > ingested + FUTURE_SKEW:
+        reasons.append("future_device_time")
+    late = bool(device_time and ingested - device_time > LATE_AFTER)
+    valid = not reasons
+    normalized_hash = None
+    normalized_value = None
+    if valid and value is not None:
+        normalized_value = format(value, "f")
+        normalized_hash = hashlib.sha256(canonical_json(_normalized_fields(event, normalized_value))).hexdigest()
+    schema_version = event.get("schema_version")
+    if isinstance(schema_version, bool) or not isinstance(schema_version, int) or not 0 <= schema_version <= 65535:
+        schema_version = 0
+    sample_seq = event.get("sample_seq")
+    if isinstance(sample_seq, bool) or not isinstance(sample_seq, int) or not 0 <= sample_seq <= 2**64 - 1:
+        sample_seq = None
+    ambient = event.get("ambient_temp_c")
+    try:
+        if ambient is not None:
+            ambient_value = Decimal(str(ambient))
+            ambient = str(ambient_value) if ambient_value.is_finite() and abs(ambient_value) < 100000 else None
+    except InvalidOperation:
+        ambient = None
+    row = {
+        "attempt_id": attempt_id, "measurement_id": measurement_id, "payload_hash": payload_hash,
+        "normalized_hash": normalized_hash, "raw_payload": base64.b64encode(raw).decode("ascii"),
+        "raw_payload_encoding": "base64", "kafka_topic": topic, "kafka_partition": partition,
+        "kafka_offset": offset, "kafka_ingest_time": _iso(ingested),
+        "schema_version": schema_version,
+        "validation_version": VALIDATION_VERSION,
+        "validation_status": "valid" if valid else "invalid",
+        "validation_reasons": sorted(set(reasons)), "instrument_id": instrument_id,
+        "factory_id": event.get("factory_id") if isinstance(event.get("factory_id"), str) else None,
+        "boot_id": _parsed_uuid(event.get("boot_id")),
+        "sample_seq": sample_seq,
+        "cycle_id": _parsed_uuid(event.get("cycle_id")),
+        "device_time": _iso(device_time) if device_time else None,
+        "collector_time": _iso(collector_time) if collector_time else None,
+        "product_id": event.get("product_id") if isinstance(event.get("product_id"), str) else None,
+        "lot_id": event.get("lot_id") if isinstance(event.get("lot_id"), str) else None,
+        "recipe_id": event.get("recipe_id") if isinstance(event.get("recipe_id"), str) else None,
+        "operator_id": _parsed_uuid(event.get("operator_id")),
+        "ambient_temp_c": ambient,
+        "metric_code": event.get("metric_code") if isinstance(event.get("metric_code"), str) else None,
+        "value_normalized": normalized_value, "canonical_unit": metric.unit if valid and metric else None,
+        "reference_id": _parsed_uuid(event.get("reference_id")),
+        "late_arrival": int(late),
+    }
+    if valid:
+        derived_id = str(uuid.uuid5(NAMESPACE, f"normalized:{measurement_id}:1"))
+        derived = {
+            "schema_version": 1, "event_id": derived_id, "measurement_id": measurement_id,
+            "instrument_id": instrument_id, "factory_id": event["factory_id"],
+            "metric_code": metric.code, "value_decimal": normalized_value, "unit": metric.unit,
+            "device_time": _iso(device_time), "collector_time": _iso(collector_time),
+            "kafka_ingest_time": _iso(ingested), "late_arrival": late,
+            "raw_topic": topic, "raw_partition": partition, "raw_offset": offset,
+            "validation_version": 1, "payload_hash": payload_hash, "normalized_hash": normalized_hash,
+        }
+        if event.get("reference_id") is not None:
+            derived["reference_id"] = event["reference_id"]
+        return row, "measurements.normalized.v1", derived
+    derived_id = str(uuid.uuid5(NAMESPACE, f"invalid:{attempt_id}:1"))
+    derived = {
+        "schema_version": 1, "event_id": derived_id, "attempt_id": attempt_id,
+        "measurement_id": measurement_id, "instrument_id": instrument_id,
+        "raw_topic": topic, "raw_partition": partition, "raw_offset": offset,
+        "kafka_ingest_time": _iso(ingested), "payload_hash": payload_hash,
+        "validation_version": 1, "reasons": row["validation_reasons"],
+    }
+    return row, "measurements.invalid.v1", derived
+
+
+def raw_validator(contract_dir: Path) -> Any:
+    import jsonschema
+    schema = json.loads((contract_dir / "raw_measurement.v1.schema.json").read_text(encoding="utf-8"))
+    return jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())

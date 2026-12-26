@@ -1,0 +1,18 @@
+{
+  "seed": 20260101,
+  "factories": 3,
+  "instruments": 80,
+  "operators_per_factory": 4,
+  "batches": 200,
+  "parts_per_batch": 100,
+  "days": 90,
+  "measurements": 1000000,
+  "matched_fraction": 0.1,
+  "rr_parts": 10,
+  "rr_instruments": 3,
+  "rr_operators": 2,
+  "rr_repeats": 2,
+  "scenario_split": "development",
+  "faults": []
+}
+

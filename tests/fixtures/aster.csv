@@ -1,0 +1,2 @@
+factory_id,instrument_id,session_id,sample_seq,cycle_id,device_time,product_id,lot_id,recipe_id,operator_id,metric_code,reading,unit,ambient_temp_c
+F01,00000000-0000-0000-0000-000000000001,shift-2026-01-01,7,00000000-0000-0000-0000-000000000003,2026-01-01T00:00:00Z,P001,B001,R01,00000000-0000-0000-0000-000000000002,optical_transmission,94.2500,percent,22.0

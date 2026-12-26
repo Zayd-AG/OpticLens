@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optitrace.local/contracts/invalid_measurement.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "attempt_id", "measurement_id", "instrument_id", "raw_topic", "raw_partition", "raw_offset", "kafka_ingest_time", "payload_hash", "validation_version", "reasons"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_id": {"type": "string", "format": "uuid"},
+    "attempt_id": {"type": "string"},
+    "measurement_id": {"type": ["string", "null"], "format": "uuid"},
+    "instrument_id": {"type": ["string", "null"], "format": "uuid"},
+    "raw_topic": {"type": "string"},
+    "raw_partition": {"type": "integer", "minimum": 0},
+    "raw_offset": {"type": "integer", "minimum": 0},
+    "kafka_ingest_time": {"type": "string", "format": "date-time"},
+    "payload_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "validation_version": {"const": 1},
+    "reasons": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  }
+}

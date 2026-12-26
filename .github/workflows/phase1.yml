@@ -1,0 +1,21 @@
+name: Foundation and ingestion checks
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install test dependencies
+        run: python -m pip install -e '.[test,ingest]'
+      - name: Run fast simulator and ingestion tests
+        run: python -m pytest -q -m 'not integration'
+      - name: Run Compose migration integration tests
+        env:
+          OPTITRACE_INTEGRATION: '1'
+        run: python -m pytest -q tests/test_migrations_integration.py
+

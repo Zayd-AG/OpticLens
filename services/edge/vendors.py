@@ -1,0 +1,175 @@
+"""Explicit vendor adapters; source identity never depends on a file path."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import uuid
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
+from typing import Any
+
+from services.simulator.simulator import NAMESPACE
+
+VENDOR_A = "aster_csv_v1"
+VENDOR_B = "prism_json_v1"
+VENDOR_REFERENCE = "certified_reference_json_v1"
+SOURCE_FIELDS_A = (
+    "factory_id", "instrument_id", "session_id", "sample_seq", "cycle_id",
+    "device_time", "product_id", "lot_id", "recipe_id", "operator_id",
+    "metric_code", "reading", "unit", "ambient_temp_c",
+)
+UNIT_MAP = {
+    ("optical_transmission", "percent"): (Decimal("1"), "percent"),
+    ("optical_transmission", "fraction"): (Decimal("100"), "percent"),
+    ("alignment_error", "mrad"): (Decimal("1"), "mrad"),
+    ("alignment_error", "degree"): (Decimal("17.453292519943295"), "mrad"),
+    ("resolution", "lp/mm"): (Decimal("1"), "lp/mm"),
+    ("resolution", "cycles/mm"): (Decimal("1"), "lp/mm"),
+}
+
+
+def canonical_json(value: Any) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=False).encode("utf-8")
+
+
+def _uuid(value: Any, field: str) -> str:
+    try:
+        return str(uuid.UUID(str(value)))
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise ValueError(f"{field} must be a UUID") from exc
+
+
+def _time(value: Any) -> str:
+    if not isinstance(value, str):
+        raise ValueError("device_time must be an RFC 3339 UTC string")
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("invalid device_time") from exc
+    if result.tzinfo is None or result.utcoffset().total_seconds() != 0:
+        raise ValueError("device_time must be UTC")
+    return result.astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
+def _decimal(value: Any, field: str) -> Decimal:
+    if not isinstance(value, str):
+        raise ValueError(f"{field} must be a decimal string")
+    try:
+        result = Decimal(value)
+    except InvalidOperation as exc:
+        raise ValueError(f"{field} must be a decimal string") from exc
+    if not result.is_finite():
+        raise ValueError(f"{field} must be finite")
+    return result
+
+
+def normalize_value(metric: str, reading: Any, unit: str) -> tuple[str, str]:
+    mapping = UNIT_MAP.get((metric, unit))
+    if mapping is None:
+        raise ValueError(f"unsupported metric/unit: {metric}/{unit}")
+    value = _decimal(reading, "reading") * mapping[0]
+    # Versioned conversion rule: round to the warehouse scale with half-even rounding.
+    try:
+        value = value.quantize(Decimal("0.000000001"), rounding=ROUND_HALF_EVEN)
+    except InvalidOperation as exc:
+        raise ValueError("converted reading exceeds decimal precision") from exc
+    if not math.isfinite(float(value)):
+        raise ValueError("converted reading is not finite")
+    return format(value, "f"), mapping[1]
+
+
+def source_fields(vendor: str, source: dict[str, Any]) -> dict[str, Any]:
+    if vendor == VENDOR_A:
+        missing = [name for name in SOURCE_FIELDS_A if name not in source]
+        if missing:
+            raise ValueError(f"missing Aster fields: {','.join(missing)}")
+        if set(source) != set(SOURCE_FIELDS_A):
+            raise ValueError("unexpected Aster fields")
+        return dict(source)
+    if vendor == VENDOR_B:
+        expected = {"factory", "instrument", "boot", "sequence", "cycle", "timestamp",
+                    "part", "batch", "recipe", "operator", "measurement", "temperature_c"}
+        if set(source) != expected:
+            raise ValueError("Prism fields must match documented schema")
+        if not isinstance(source["measurement"], dict) or set(source["measurement"]) != {"kind", "value", "unit"}:
+            raise ValueError("Prism measurement must contain kind, value and unit")
+        return dict(source)
+    if vendor == VENDOR_REFERENCE:
+        expected = {"factory_id", "instrument_id", "boot_id", "sample_seq", "cycle_id",
+                    "device_time", "reference_id", "operator_id", "metric_code", "reading",
+                    "unit", "ambient_temp_c"}
+        if set(source) != expected:
+            raise ValueError("reference source fields do not match certified_reference_json_v1")
+        return dict(source)
+    raise ValueError(f"unsupported vendor: {vendor}")
+
+
+def adapt(vendor: str, source: dict[str, Any], collector_time: str) -> tuple[dict[str, Any], str]:
+    source = source_fields(vendor, source)
+    source_hash = hashlib.sha256(canonical_json(source)).hexdigest()
+    if vendor == VENDOR_A:
+        instrument_id = _uuid(source["instrument_id"], "instrument_id")
+        if not str(source["session_id"]).strip():
+            raise ValueError("session_id must be nonempty")
+        boot_id = str(uuid.uuid5(NAMESPACE, f"aster:{instrument_id}:{source['session_id']}"))
+        sequence = source["sample_seq"]
+        metric = source["metric_code"]
+        reading = source["reading"]
+        unit = source["unit"]
+        event_fields = {
+            "factory_id": source["factory_id"], "cycle_id": _uuid(source["cycle_id"], "cycle_id"),
+            "device_time": _time(source["device_time"]), "product_id": source["product_id"],
+            "lot_id": source["lot_id"], "recipe_id": source["recipe_id"],
+            "operator_id": _uuid(source["operator_id"], "operator_id"),
+            "ambient_temp_c": format(_decimal(source["ambient_temp_c"], "ambient_temp_c").quantize(
+                Decimal("0.001"), rounding=ROUND_HALF_EVEN), ".3f"),
+        }
+    elif vendor == VENDOR_B:
+        instrument_id = _uuid(source["instrument"], "instrument")
+        boot_id = _uuid(source["boot"], "boot")
+        sequence = source["sequence"]
+        metric = {"transmission": "optical_transmission", "alignment": "alignment_error",
+                  "resolving_power": "resolution"}.get(source["measurement"]["kind"])
+        reading = source["measurement"]["value"]
+        unit = source["measurement"]["unit"]
+        event_fields = {
+            "factory_id": source["factory"], "cycle_id": _uuid(source["cycle"], "cycle"),
+            "device_time": _time(source["timestamp"]), "product_id": source["part"],
+            "lot_id": source["batch"], "recipe_id": source["recipe"],
+            "operator_id": _uuid(source["operator"], "operator"),
+            "ambient_temp_c": format(_decimal(source["temperature_c"], "temperature_c").quantize(
+                Decimal("0.001"), rounding=ROUND_HALF_EVEN), ".3f"),
+        }
+    else:
+        instrument_id = _uuid(source["instrument_id"], "instrument_id")
+        boot_id = _uuid(source["boot_id"], "boot_id")
+        sequence = source["sample_seq"]
+        metric = source["metric_code"]
+        reading = source["reading"]
+        unit = source["unit"]
+        event_fields = {
+            "factory_id": source["factory_id"], "cycle_id": _uuid(source["cycle_id"], "cycle_id"),
+            "device_time": _time(source["device_time"]), "product_id": None, "lot_id": None,
+            "recipe_id": "REF", "reference_id": _uuid(source["reference_id"], "reference_id"),
+            "operator_id": _uuid(source["operator_id"], "operator_id"),
+            "ambient_temp_c": format(_decimal(source["ambient_temp_c"], "ambient_temp_c").quantize(
+                Decimal("0.001"), rounding=ROUND_HALF_EVEN), ".3f"),
+        }
+    if isinstance(sequence, bool) or not str(sequence).isdigit() or int(sequence) < 0:
+        raise ValueError("sample sequence must be a nonnegative integer")
+    sequence = int(sequence)
+    normalized_value, canonical_unit = normalize_value(metric, reading, unit)
+    measurement_id = str(uuid.uuid5(NAMESPACE, f"{instrument_id}:{boot_id}:{sequence}"))
+    event = {
+        "schema_version": 1, "measurement_id": measurement_id,
+        "instrument_id": instrument_id, "boot_id": boot_id, "sample_seq": sequence,
+        "collector_time": collector_time,
+        "metric_code": metric, "value_decimal": normalized_value, "unit": canonical_unit,
+        "device_status": "ok", "reference_id": None, "supersedes_measurement_id": None,
+        "source_vendor": vendor, "source_record": source, "source_hash": source_hash,
+        **event_fields,
+    }
+    return event, source_hash

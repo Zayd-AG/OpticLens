@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://optitrace.local/contracts/alert.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "alert_id", "instrument_id", "factory_id", "metric_code", "severity", "created_at", "evidence_ids", "rule_version"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "alert_id": {"type": "string", "format": "uuid"},
+    "instrument_id": {"type": "string", "format": "uuid"},
+    "factory_id": {"type": "string"},
+    "metric_code": {"type": "string"},
+    "severity": {"enum": ["info", "warning", "critical"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "evidence_ids": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+    "rule_version": {"type": "string"}
+  }
+}
