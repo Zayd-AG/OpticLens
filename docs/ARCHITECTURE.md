@@ -1,4 +1,4 @@
-# OptiTrace architecture
+# OpticLens architecture
 
 ## Release architecture map
 
