@@ -91,8 +91,9 @@ scope, with the reported limitations and unresolved findings. Phase 6B is
 accepted with the genuine Phase 5 source archive as the initial Git commit
 and the current accepted Phase 5B/6 source as the second import commit.
 The four isolated Compose migration checks passed during the supplemental
-Phase 5B benchmark gate. Phase 7A requires a separate owner specification
-and authorization.
+Phase 5B benchmark gate. The owner accepted the Phase 7A independent audit in
+`docs/PHASE7_REVIEW.md`. Phase 7B requires a separate owner specification and
+authorization.
 
 ## Benchmarking rules
 
@@ -111,8 +112,8 @@ have been accepted for the synthetic MVP. The owner explicitly authorized
 Phase 5 dashboard implementation and accepted it for the synthetic MVP.
 Phase 5B was explicitly authorized and accepted for the synthetic MVP.
 Phase 6 and Phase 6B are owner-accepted for the synthetic local-stack
-scope. Preserve the investigation worker outage finding for independent
-Phase 7 review. No speculative worker fix is authorized.
+scope. The Phase 7A audit is owner-accepted. Preserve its findings; no fix is
+authorized until the owner authorizes Phase 7B.
 
 ## Change discipline
 

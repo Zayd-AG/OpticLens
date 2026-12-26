@@ -1,3 +1,7 @@
+## Phase 7A independent audit owner acceptance
+
+The owner accepted the Phase 7A independent engineering audit on 25 December 2026. Findings, evidence, limitations and recommended corrections are in `PHASE7_REVIEW.md`. Two findings are flagged as release priorities: the Phase 6 benchmark counted HTTP 200 responses without data as successes (H4), and the evaluated drift algorithm is not the operational one (M14). The calibration findings (M2–M4) and the missing automatic anomaly generation (M13) are carried forward to Phase 7B. The Spark offset cap stays at 1,000 until further validation. Original Phase 6 artifacts are unchanged. No fix was implemented, and Phase 7B requires explicit authorization.
+
 ## Phase 6 and Phase 6B owner acceptance — synthetic local-stack scope
 
 The owner accepted Phase 6 and Phase 6B. Phase 6 acceptance covers the measured synthetic local-stack benchmarking scope only; the original unfavorable results, recovery limitations and artifact hashes remain unchanged. The four independent Phase 7 priorities are investigation worker recovery, ingestion-health API latency, local model output reliability, and Spark microbatch configuration trade-offs. No correction was implemented under this acceptance. The genuine accepted Phase 5 source archive forms the first post-development Git import; the current accepted Phase 5B/6 source forms the second. No unavailable historical source state was reconstructed. The Git checkout is canonical for Phase 7; the original project is retained as a backup. Phase 7A still requires explicit authorization.

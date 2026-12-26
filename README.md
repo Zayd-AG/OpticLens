@@ -121,7 +121,7 @@ results and acceptance status in the [Phase 4 report](docs/PHASE4_REPORT.md),
 the [evaluation freeze](docs/PHASE4_FREEZE.md), the
 [local model manifest](docs/PHASE4_LOCAL_FREEZE.md), the
 [separate exploratory diagnostic](docs/PHASE4_EXPLORATORY_POLICY.md), and
-`.env.example`. Phases 5 and 5B are accepted for the synthetic MVP. the owner accepted the Phase 6 synthetic local-stack benchmarks documented in the [Phase 6 report](docs/PHASE6_REPORT.md), subject to its limitations. The [acceptance record](docs/PHASE6_ACCEPTANCE.md) preserves unresolved findings. Phase 7A is not authorized.
+`.env.example`. Phases 5 and 5B are accepted for the synthetic MVP. the owner accepted the Phase 6 synthetic local-stack benchmarks documented in the [Phase 6 report](docs/PHASE6_REPORT.md), subject to its limitations. The [acceptance record](docs/PHASE6_ACCEPTANCE.md) preserves unresolved findings. The owner has also accepted the Phase 7A independent audit; see the [engineering review](docs/PHASE7_REVIEW.md) for its open findings. Phase 7B is not authorized.
 The historical Phase 1 notes above describe the state at that time.
 
 ## Phase 5 local dashboard
@@ -132,7 +132,7 @@ The owner authorized a FastAPI and React operational dashboard for the synthetic
 
 [Phase 5B report](docs/PHASE5B_REPORT.md) records the accepted Cp/Cpk, station alias, metadata, schema, scheduler and reconciliation work, plus the full forecasting and change-point results. Forecasts can be inspected in the Statistical analytics view as **experimental, read-only** estimates. They do not trigger maintenance; observed drift and maintenance decisions remain governed by the accepted deterministic analysis and human approval path. The forecast missed 14 of 27 future tolerance crossings among eligible synthetic cases and abstained on 56 of 120 cases. The change-point experiment alerted on 18 of 60 clean cases and remains outside the operational API. Do not tune either method against the frozen result.
 
-The Phase 5 accepted source snapshot and manifest, described in the [Phase 5 report](docs/PHASE5_REPORT.md), remain the regression baseline, and earlier evaluation artifacts are preserved. Four older isolated Compose checks in `tests/test_migrations_integration.py` passed during the explicitly authorized supplemental Phase 5B benchmark gate. The [Phase 6 report](docs/PHASE6_REPORT.md) records those results, the subsequent scale and reliability measurements, and the worker outage finding for Phase 7 independent review. The owner accepted Phase 6 within the synthetic local-stack scope; Phase 7A still requires explicit authorization.
+The Phase 5 accepted source snapshot and manifest, described in the [Phase 5 report](docs/PHASE5_REPORT.md), remain the regression baseline, and earlier evaluation artifacts are preserved. Four older isolated Compose checks in `tests/test_migrations_integration.py` passed during the explicitly authorized supplemental Phase 5B benchmark gate. The [Phase 6 report](docs/PHASE6_REPORT.md) records those results, the subsequent scale and reliability measurements, and the worker outage finding for Phase 7 independent review. The owner accepted Phase 6 within the synthetic local-stack scope. The [Phase 7A audit](docs/PHASE7_REVIEW.md) is accepted; its fixes are not implemented, and Phase 7B still requires explicit authorization.
 
 ## Canonical Git checkout
 

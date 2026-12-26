@@ -1,6 +1,6 @@
 # Phase 7A independent engineering review
 
-**Status:** Audit complete, awaiting owner acceptance. No application code, schema, configuration or frozen artifact was changed, and nothing was committed or pushed. Phase 7B has not started.
+**Status:** Accepted by the project owner on 25 December 2026. Acceptance covers the audit findings, evidence, limitations and recommendations. It does not authorize any fix. No application code, schema, configuration or frozen artifact was changed. Phase 7B has not started and needs separate authorization.
 
 **Reviewed:** canonical checkout at commit `0fcc1bb`, 25 December 2026. All data is synthetic. Nothing here describes real manufacturing performance.
 
@@ -35,6 +35,22 @@ The core data design is sound. The attempt ledger, exact canonical views, fenced
 | L1–L10 | Low | See section 5 |
 
 No finding was rated Critical. This is a single-user local system on synthetic data.
+
+### Priority release findings
+
+The owner flagged these at acceptance. Both affect published claims, so resolve them before any public release. Their severity ratings are unchanged.
+
+| Finding | Discrepancy | Needed before release |
+| --- | --- | --- |
+| H4 | **HTTP success is not application success.** Phase 6 reports 0/60 errors at concurrency 16, but 12 of those 60 responses carried no data | A dated erratum, a benchmark that checks response content, and a visible degraded status (M18) |
+| M14 | **The evaluated drift algorithm is not the operational one.** The 92% result (46 of 50 observable cases) belongs to a method the worker does not run | The method named beside every figure, and no claim that 92% describes operational investigations |
+
+### Carried forward to Phase 7B
+
+These confirmed findings stay open for Phase 7B, once authorized:
+
+- **Calibration:** M2 (a pass on another metric hides a failure), M3 (no alert for a failed calibration) and M4 (recurring alerts suppressed).
+- **Automatic anomaly generation:** M13 (no service creates anomaly reports from ingested data).
 
 ### Evidence labels
 
@@ -99,6 +115,7 @@ Timings come from one shared host and are descriptive.
 
 I published `{"schema_version":1,"device_time":1767225600}` and one ordinary invalid record to an isolated topic. Spark exited with code 1 at `services/stream/normalize.py:26`. A restart with the same checkpoint failed identically. The checkpoint held a planned offset range and no commits.
 
+- **Reproduce:** Call `normalize()` with each input above. For the full stream, publish the record shown to an isolated topic, run the Spark job once, then run it again with the same checkpoint.
 - **Impact:** Every partition stops, not only the affected one. Restarting does not help. Raw data is retained for 7 days, so a longer stall can lose data. The project's own edge collector validates its input and is unlikely to send these records; any other producer, or a collector bug, could.
 - **Correction:** Wrap normalization of each record. On any unexpected exception, write an invalid attempt with the original bytes and a reason such as `normalizer_error`. Also handle null Kafka values and headers, and sanitize text that cannot be encoded. Sink errors must still fail the batch.
 - **Regression test:** Run every input above through `normalize()` and the ClickHouse row encoder. Assert one invalid attempt each. Add a stream test that mixes a bad record with valid ones.
@@ -129,6 +146,7 @@ The browser also gives up after 12 seconds. Eleven of those 12 requests took lon
 My concurrency test had no 8-second limit, so its failure was a memory error rather than a timeout.
 
 - **Limit of this evidence:** The metadata rewrite helps because few measurements fall in the 30-day window. Over a window covering 1.17 million measurements it gave no improvement (0.46–0.49 s against 0.43–0.46 s).
+- **Reproduce:** In the stored concurrency artifact, compare the `bytes` of ingestion responses at each level. In ClickHouse, run `EXPLAIN indexes = 1` on the metadata query, and read `system.query_log` for the 23:01 UTC timeouts.
 - **Impact:** The health page goes blank under load, when it is most needed.
 - **Correction, in order:**
   1. Restrict the canonical query to IDs with any attempt in the window, then aggregate **all** attempts for those IDs. This keeps duplicate, conflict, quarantine and late-arrival handling unchanged.
@@ -143,7 +161,7 @@ My concurrency test had no 8-second limit, so its failure was a memory error rat
 - **Evidence level:** Confirmed from stored artifacts.
 - **References:** `scripts/benchmark_api_model.py:50-63`, `docs/PHASE6_REPORT.md:155`, `docs/PHASE6_REPORT.md:164`, `docs/PHASE6_REPORT.md:166`, `data/phase6/api_concurrency_after_1m.json`
 - **Description:** The benchmark counts only HTTP status. The endpoint returns 200 even when it has no data. The report therefore states "0/60" errors and "zero errors in this small request sample".
-- **Impact:** The 3.626 req/s, 15.895 s p95 and 14.665 s mean describe requests that timed out inside the server. The accurate statement is that **12 of 12 ingestion-health requests failed to return data at concurrency 16**. Results at concurrency 1 and 4 are not affected.
+- **Impact:** The 14.665 s ingestion-health mean describes only requests that failed inside the server. The level's 15.895 s p95 and 3.626 req/s also include them. The accurate statement is that **12 of 12 ingestion-health requests failed to return data at concurrency 16**. Results at concurrency 1 and 4 are not affected.
 - **Reproduce:** Group the ingestion observations in the artifact by `bytes`. Compare with the size of the endpoint's unavailable response.
 - **Correction:** Add a dated erratum to the Phase 6 report. Keep the original artifact unchanged. Make the benchmark check response content.
 - **Regression test:** Give the benchmark a stub that returns 200 with `status: unavailable`, and assert that it counts a failure.
@@ -281,7 +299,7 @@ My concurrency test had no 8-second limit, so its failure was a memory error rat
 ### M13. No service creates anomaly reports from ingested data
 
 - **Evidence level:** Confirmed by inspection.
-- **References:** `scripts/seed_dashboard.py:117`, `docs/ARCHITECTURE.md`
+- **References:** `scripts/seed_dashboard.py:117`, `docs/ARCHITECTURE.md:26`
 - **Description:** The only non-test code that inserts anomaly reports is the demo seeding script. Investigations require such a report, so newly ingested measurements can never lead to one.
 - **Reproduce:** Search the repository for `INSERT INTO anomaly_reports`.
 - **Impact:** The end-to-end path from measurement to investigation is broken between analysis and workflow. The demo does not reveal this.
@@ -291,10 +309,12 @@ My concurrency test had no 8-second limit, so its failure was a memory error rat
 ### M14. The 92% figure describes a method the worker does not run
 
 - **Evidence level:** Confirmed by inspection.
-- **References:** `services/analysis/improved.py`, `services/agent/tools.py:222-274`, `services/agent/investigate.py:346-391`, `services/analysis/warehouse_cohorts.py:39`
-- **Description:** The 92% result came from the Phase 3 method, using cohorts built from fixture-specific labels. The worker uses a different rule set: a different baseline scale, no CUSUM and no peer gate. Its batch comparison needs a lot literally named `control`.
-- **Impact:** A reader could assume that operational investigations have the Phase 3 performance. The relevant measured result for the operational rules is Phase 4: 47.53% and 41.36% accuracy on its two synthetic sets.
-- **Correction:** Name the method beside each figure. Unifying the two methods would need a new frozen evaluation.
+- **Priority:** Release finding, flagged by the owner.
+- **References:** `services/analysis/improved.py:123-167`, `services/agent/tools.py:222-274`, `services/agent/investigate.py:346-391`, `services/analysis/warehouse_cohorts.py:39`, `scripts/seed_dashboard.py:39`, `scripts/seed_dashboard.py:110-120`
+- **Description:** The 92% result came from the Phase 3 method, using cohorts built from fixture-specific labels. The worker uses a different rule set: a different baseline scale, no CUSUM and no peer gate. Its batch comparison needs a lot literally named `control`. The seeded dashboard mixes the two: its anomaly labels are stored Phase 3 decisions, while investigations opened from them use the worker's rules.
+- **Reproduce:** Search for callers of `investigate_v2`. Only evaluation code calls it. Then follow the worker's path through `deterministic()` to `_statistical_drift()`. Compare the SHA-256 of `services/agent/tools.py` with the value in `docs/PHASE4_FREEZE.md`.
+- **Impact:** A reader could assume that operational investigations have the Phase 3 performance. The closest measured results for the operational rules are from Phase 4: 47.53% and 41.36% accuracy on its two synthetic sets. Even these are not exact. `services/agent/investigate.py` matches the final Phase 4 freeze hash, but `services/agent/tools.py` does not. It changed before the Git history begins, so the change cannot be inspected here. **No stored evaluation measures the exact operational code.**
+- **Correction:** Name the method beside each figure. Unifying the two methods, or measuring the current operational code, would need a new frozen evaluation.
 - **Regression test:** Run both methods on shared development cases and record where they disagree.
 
 ### M15. The continuous stream is capped at about 200 events/s
@@ -302,6 +322,7 @@ My concurrency test had no 8-second limit, so its failure was a memory error rat
 - **Evidence level:** Confirmed by inspection. The rate is calculated, not measured.
 - **References:** `services/stream/job.py:38`, `services/stream/job.py:67-70`, `compose.yaml:91`, `scripts/benchmark_ingestion_scale.py:199`
 - **Description:** The normal service starts a batch every 5 seconds with at most 1,000 offsets. The benchmarks used a run-once mode that starts the next batch immediately, which is how they reached 751–811 events/s.
+- **Reproduce:** Read the trigger and offset cap in the referenced lines: 1,000 offsets every 5 seconds is 200 per second.
 - **Impact:** A 1M backlog would need at least 83 minutes on the normal service. The Phase 6 rate does not describe that service.
 - **Correction:** State this in the documentation. Read the cap from `.env`; it is currently fixed in Compose. Section 8 covers the default.
 - **Regression test:** Measure sustained throughput and lag in continuous mode.
@@ -310,7 +331,7 @@ My concurrency test had no 8-second limit, so its failure was a memory error rat
 
 - **Evidence level:** Reproduced.
 - **References:** `scripts/benchmark_api_model.py:100-102`, `services/agent/providers.py:229-234`
-- **Description:** Qwen3 reasons by default, and those tokens count toward the 256-token cap. The benchmark did not turn this off or record it. The application does turn it off.
+- **Description:** The Phase 6 development probe and the application use different settings. The probe left Qwen3's default reasoning on with a 256-token cap, and did not record it. The application sends `think: false` and allows 1,024 tokens by default. Reasoning tokens count toward the cap, so the probe's results do not describe the application.
 
 | Prompt | Benchmark settings, 256 cap | Reasoning off, 256 cap | Reasoning on, 1,024 cap |
 | --- | --- | --- | --- |
@@ -320,6 +341,7 @@ My concurrency test had no 8-second limit, so its failure was a memory error rat
 
 The visible lengths of 9, 355 and 0 match the Phase 6 artifact exactly.
 
+- **Reproduce:** Send the three benchmark prompts to local Ollama with the benchmark's settings, then with `think: false`, then with a 1,024-token cap. Compare `done_reason` and the visible length.
 - **Impact:** The near-empty output is a benchmark configuration problem, not evidence that the application's model output is unreliable. The accepted Phase 4 run had no truncated outputs. This does **not** change the conclusion that an independent LLM accuracy gain has not been demonstrated.
 - **Correction:** Set `think` explicitly, and record the finish reason and reasoning length. Leave the application setting as it is.
 - **Regression test:** Assert that the benchmark request matches the application's reasoning setting.
@@ -329,6 +351,7 @@ The visible lengths of 9, 355 and 0 match the Phase 6 artifact exactly.
 - **Evidence level:** Reproduced by blocking the packages that CI does not install.
 - **References:** `.github/workflows/phase1.yml:13-20`, `pyproject.toml`
 - **Description:** CI installs the `test` and `ingest` extras but not `api`. Twelve test files fail to import, and pytest exits with code 2 before running anything. The workflow also has no frontend checks and no `uv.lock` install. The later integration step also has no `.env` setup; I did not test whether it needs one.
+- **Reproduce:** In a clean environment, install only `.[test,ingest]` and run `python -m pytest -q -m 'not integration'`.
 - **Impact:** The first public push would show a failing build.
 - **Correction:** Add the `api` extra, and jobs for type check, lint, unit test and build.
 - **Regression test:** A clean-environment CI run.
@@ -338,6 +361,7 @@ The visible lengths of 9, 355 and 0 match the Phase 6 artifact exactly.
 - **Evidence level:** Confirmed by inspection. It directly caused H4.
 - **References:** `services/api/app.py:103-105`, `services/api/dashboard.py:151`, `services/api/dashboard.py:500`
 - **Description:** Unexpected errors become a generic 503 with no log entry. The dashboard turns any exception, including a programming error, into "unavailable" with status 200.
+- **Reproduce:** Make the ClickHouse helper raise any exception and call the ingestion route. It returns `status: unavailable` with nothing logged.
 - **Impact:** Outages and bugs look the same and leave no trace.
 - **Correction:** Log the exception type and request ID without secrets. Catch only expected dependency errors. Return a machine-readable degraded status.
 - **Regression test:** Assert a log entry with the request ID, and that a programming error is not reported as an outage.
@@ -389,7 +413,7 @@ A shorter lease with renewal would reduce the 15-minute wait. It adds complexity
 
 The two timings imply roughly 0.89 s of overhead per batch plus about 42 s of fixed time, so gains shrink quickly above 10,000. This simple model underestimates the 1M run (about 940 s against 1,233 s), so it is only a guide.
 
-**Recommendation: keep the default at 1,000 for now.** The larger cap is worth validating, but the evidence is one reconciled run per setting, on replayed valid data. Before changing it, measure:
+**Recommendation, accepted by the owner: keep the default at 1,000 until further validation.** The larger cap is worth validating, but the evidence is one reconciled run per setting, on replayed valid data. Before changing it, measure:
 
 - at least three alternating runs at 1,000, 2,500, 5,000 and 10,000;
 - peak memory, because each batch is held in Python on a driver with a 1 GB limit (`services/stream/job.py:42-53`);
@@ -434,17 +458,19 @@ Fix H2 first. A larger batch puts more records behind each failure.
 
 ## 11. Prioritized remediation plan
 
+This is the recommended engineering order. Independently of it, the H4 and M14 claims must be corrected before any public release.
+
 | Order | Work | Findings |
 | --- | --- | --- |
 | 1 | Quarantine records that crash the normalizer | H2 |
 | 2 | Worker survival, supervision and clean job records | H1, M1, L3 |
-| 3 | Correct the Phase 6 claim; log and expose degraded responses | H4, M18 |
+| 3 | Correct the Phase 6 and drift-recall claims (**release priority**); log and expose degraded responses | H4, M14, M18 |
 | 4 | Rewrite the two health queries, then add a short shared cache | H3 |
 | 5 | Fix CI and setup before any public push | M17, L1, L2, L9, L10 |
 | 6 | Calibration correctness | M2, M3, M4 |
 | 7 | Identity and replay | M5, M6, M7, L4, L5 |
 | 8 | Results shown to engineers | M8, M10, M11, M12, L6–L8 |
-| 9 | Documentation of real scope | M13, M14, M15, M16 |
+| 9 | Documentation of real scope | M13, M15, M16 |
 | 10 | New validation work, separately authorized | M9, Spark cap, anomaly-report generation |
 
 Each step should be its own reviewed change with the regression tests listed above. M5 and M9 alter accepted behaviour and need explicit owner approval.
@@ -457,10 +483,14 @@ Each step should be its own reviewed change with the regression tests listed abo
 - Why filtering after aggregation prevents a database from using the time window.
 - How false alarms accumulate when many control rules are applied to many readings.
 
-## 13. After acceptance
+## 13. Owner acceptance
 
-Proposed local commit, only once the owner accepts this report:
+The owner accepted this audit on 25 December 2026. The findings, reproduction evidence, limitations and recommended corrections are preserved. The acceptance review made these changes:
 
-```text
-docs(audit): record independent engineering review and prioritized findings
-```
+- Recorded the acceptance, the two priority release findings and the Phase 7B carry-forward list.
+- Narrowed one sentence in H4 about which Phase 6 figures the failed requests affect.
+- Corrected M14: the Phase 4 scores are the closest evidence for the operational rules, not an exact measure of the current code.
+- Added explicit reproduction steps to seven findings, taken from the evidence already gathered.
+- Clarified the setting difference in M16 and made some references more precise.
+
+The Phase 6 report and artifacts were not edited. The H4 erratum is remediation work and remains to be done.
