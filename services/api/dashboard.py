@@ -487,6 +487,8 @@ def agreement(instrument_id: uuid.UUID, peer_id: uuid.UUID, metric_code: str = Q
               caller: Principal = Depends(principal), db: Repository = Depends(repo)):
     require(caller, "viewer")
     item, peer = _instrument(db, instrument_id, caller), _instrument(db, peer_id, caller)
+    if instrument_id == peer_id:
+        return {"status": "insufficient_peer", "reason": "matched-part agreement requires distinct canonical instruments", "n": 0, "result": None}
     if item["factory_id"] != peer["factory_id"]:
         raise ValueError("matched instruments must share a factory")
     begin, stop = _window(start, end)

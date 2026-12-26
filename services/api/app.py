@@ -24,7 +24,7 @@ from services.agent.hybrid import run_hybrid
 from services.agent.providers import from_environment
 from services.agent.tools import Incident, load_snapshot
 
-app = FastAPI(title="OptiTrace workflow", version="0.1.0")
+app = FastAPI(title="OpticLens workflow", version="0.1.0")
 log = logging.getLogger(__name__)
 
 

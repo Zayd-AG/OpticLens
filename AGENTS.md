@@ -117,8 +117,17 @@ Phase 5B was explicitly authorized and accepted for the synthetic MVP.
 Phase 6 and Phase 6B are owner-accepted for the synthetic local-stack
 scope. The Phase 7A audit and Phases 7B, 7B.2 and 7C are owner-accepted.
 Application development is frozen unless a confirmed release-blocking defect is
-found. Do not begin Phase 8, create a remote, push or publish without explicit
-owner authorization.
+found. A roadmap does not authorize a phase; do not create a remote, push or
+publish without explicit owner authorization.
+
+Phase 8 release preparation was explicitly authorized on the accepted
+`ad114519dab02f651b603e069b298a2f761e8c3a` milestone. The owner separately
+approved the narrow matched-part self-comparison correction and accepted its
+final validation. Phase 8B GitHub publication is explicitly authorized subject
+to the privacy, licensing, security and correctness gates in
+`docs/PHASE8_REPORT.md`. Publish only a separately sanitized repository after
+checking its complete Git history. Preserve the private history and original
+backup. Do not begin Phase 9.
 
 ## Change discipline
 

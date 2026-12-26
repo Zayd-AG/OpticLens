@@ -168,3 +168,29 @@ def test_gauge_limit_and_temporally_distant_agreement_are_withheld(monkeypatch):
     assert result["status"]=="insufficient_pairs" and result["excluded_temporally_distant"]==3
     monkeypatch.setattr(dashboard,"_ch",lambda *args,**kwargs:distant*1667)
     assert dashboard.agreement(left,right,"optical_transmission",caller=caller,db=object())["status"]=="bounded_cohort"
+
+
+def test_matched_agreement_rejects_same_canonical_instrument(monkeypatch):
+    instrument=uuid.uuid4()
+    monkeypatch.setattr(dashboard,"_instrument",lambda *args:{"factory_code":"F901","factory_id":"factory"})
+    monkeypatch.setattr(dashboard,"_ch",lambda *args,**kwargs:pytest.fail("self-comparison must not query measurements"))
+    caller=Principal(None,"test",frozenset({"viewer"}),frozenset())
+    result=dashboard.agreement(instrument,instrument,"optical_transmission",caller=caller,db=object())
+    assert result["status"]=="insufficient_peer" and result["result"] is None and result["n"]==0
+
+
+def test_matched_agreement_preserves_distinct_peer_statistics(monkeypatch):
+    left,right=uuid.uuid4(),uuid.uuid4()
+    monkeypatch.setattr(dashboard,"_instrument",lambda *args:{"factory_code":"F901","factory_id":"factory"})
+    base=datetime(2026,1,1,tzinfo=timezone.utc)
+    rows=[]
+    for n in range(3):
+        rows.extend([{"instrument_id":str(left),"product_id":f"P{n}","value":94+n,
+                      "device_time":(base+timedelta(minutes=n)).isoformat(),"unit":"percent"},
+                     {"instrument_id":str(right),"product_id":f"P{n}","value":94.2+n,
+                      "device_time":(base+timedelta(minutes=n+1)).isoformat(),"unit":"percent"}])
+    monkeypatch.setattr(dashboard,"_ch",lambda *args,**kwargs:rows)
+    caller=Principal(None,"test",frozenset({"viewer"}),frozenset())
+    result=dashboard.agreement(left,right,"optical_transmission",caller=caller,db=object())
+    assert result["status"]=="available" and result["result"]["n"]==3
+    assert result["result"]["mean_difference"]==pytest.approx(-0.2)

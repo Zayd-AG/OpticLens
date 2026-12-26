@@ -1,0 +1,204 @@
+{
+  "lineage": "uncommitted sanitized derivative of private accepted source; no history copied",
+  "files_copied": 340,
+  "redacted_files": [
+    {
+      "file": "AGENTS.md",
+      "original_sha256": "cc0d163ae8ee1e4fc99075b6f861f56a9c0fe82134296afcf433ad0c5a6c68b9",
+      "derivative_sha256": "7dfc3c82687dbac5573ae17cba7470974481f860164d254d705ec853d0987cc1",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "data/phase6/kafka_outage_recovery.json",
+      "original_sha256": "59f690e68a46453c626c11e1e31506b050de7c329e8b61b5c5db7b4d210c813a",
+      "derivative_sha256": "3d8f22f9b6a6c6b049de348f9ead13e3ff32ee414013d86b6c3525f89a28b32d",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "data/phase6/spark_offsets_10000_100k.json",
+      "original_sha256": "323eda2963279b741d4e3b990e5cae802f98cb1d4599b0d64d11010e6cc7734e",
+      "derivative_sha256": "834439cb9e3222e90ab96ca59b932714747bfbb357024c7217b660781a979ca6",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "data/phase6/warehouse_compare_100k.json",
+      "original_sha256": "055163c1dd0676ed7644314c76caf936b6c6eb25aa13e718e06c0eefd508666a",
+      "derivative_sha256": "7bcf943ddd848144d4e6841f091599a5c2a76828fdba25afe35516f242e709b4",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "data/phase6/warehouse_compare_1m.json",
+      "original_sha256": "52da1c23fa2c0a4b88c7291a87214694247115237a4b81078ffbd4e939cb5cf8",
+      "derivative_sha256": "209a23e19f145e7fc54605ba9a1b8eac6a73f6a1257eea316b4cebd0d619cf33",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/CANONICAL_WORKSPACE.md",
+      "original_sha256": "f3a367181afce3f6b9f270ae9b10036aabc88ce1adad7b39a5cd1e8f8bb67ecc",
+      "derivative_sha256": "82222aadb906114693f16cd76faa5249f7e7024ccab5d4a171a2970b4e9e67f1",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/GIT_HISTORY_REPORT.md",
+      "original_sha256": "d29d78fc036a6ad8e100397a75618dded92bee9c3273c27c562c261aca85129a",
+      "derivative_sha256": "4219ba17fb862060948491c9feae13ec40ef047c2e9958375d150685a04b375d",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE2_REPORT.md",
+      "original_sha256": "6082c92acf97bc23e8023742761fb3e40b11041f76263e5e64e6261db860c424",
+      "derivative_sha256": "cf1b23770b20d22c2d612a52c5c20c919b3bf25b8052af021e641b7a702d7b27",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE3_ACCEPTANCE.md",
+      "original_sha256": "e1722ccfc2213b020c84ff1099bdbdeaebbc3f025eea255823532902c02ed819",
+      "derivative_sha256": "8c9d071e385d8c17a833e24f8a4a321dbf15260c576ad161a93237c1465130c9",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE3_REMEDIATION.md",
+      "original_sha256": "a47f9e5a98ad5c6c9494804201750ad94f70c5cd10651659c4b5ae4a711ec6dc",
+      "derivative_sha256": "24deedb8190d887c528b4f84a46fc3a3d0bc45b9bff2addbcad44d1425cd2e9d",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE3_REPORT.md",
+      "original_sha256": "e35d2fb77191b3add3055804bc85dd615ffa5e09407699a0ad81f82b19158a9b",
+      "derivative_sha256": "669ee70d0f6cc3011fcd99b62b82e591e8f56642b6f71b72a080edf301e9a876",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE4_PROGRESS.md",
+      "original_sha256": "938f508a69cf24b18e1697f2e5838fbf627a7cdd9141f9e055473b3c1ad9d170",
+      "derivative_sha256": "06487d89889c1e6fe30cf5d10ade0c21e08ba5b56b872fbe63733b56f5b9626a",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE4_REPORT.md",
+      "original_sha256": "c02cfdbdfe54bb55d36fcf7952f25e9b10d992b4007f8d368585c03577869d59",
+      "derivative_sha256": "dd98461fce3585544f0f765aef62d19551f149939ee97f8854a56596cb87a1c2",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE5B_REPORT.md",
+      "original_sha256": "e1681c78ee6bbfe7160ff1ff688f8fdd63b4c400523af431d9adeff2ee320c83",
+      "derivative_sha256": "f808a550b4d995cf7e58d88940a934144931527ecf91bbe449a150efb4e3c302",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE5_REPORT.md",
+      "original_sha256": "e418ae13f9d62687397842c4265923db96f7c2dc9675660010e715d35f06b3c3",
+      "derivative_sha256": "925abc4c52f5559d16e89236cb8a8731aae916b3eb7eff84ad750eff50cd3a4e",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE6_ACCEPTANCE.md",
+      "original_sha256": "69e56cd1a1d3e133581d3264ed051308bf36a68f5ccac9f444e617ef580937fc",
+      "derivative_sha256": "56b1a9275407d5ed89ed8129dd980e6a48971be8b1d55e69215225f3e0feab3d",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE6_REPORT.md",
+      "original_sha256": "ba1fe73eb9e518a10cfa27690fb7ff64de4266965ee8e390278ea63252bbc15a",
+      "derivative_sha256": "aa79db80acecbbedb469156e33f8c2dc64181c791572baa633566c1aabbc25ec",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "file": "docs/PHASE7B2_REPORT.md",
+      "original_sha256": "797a237680f0c117325c8b70603df98633843975b6d6c8cc431487d2ed497c26",
+      "derivative_sha256": "208da5a2f2c62bec028cf40ebaae764212686f97196c592c43717d7b7ca4cba4",
+      "redactions": [
+        {
+          "replacement": "<LOCAL_PROJECT>",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,45 @@
 # OptiTrace architecture
 
+## Release architecture map
+
+```mermaid
+flowchart LR
+  subgraph Sources[Source and transport]
+    A[Aster CSV] --> E[Vendor adapters]
+    B[Prism JSON] --> E
+    R[Certified reference JSON] --> E
+    E --> I[Factory/vendor alias registry]
+    I --> O[(SQLite outbox)]
+    O --> K[Kafka raw topic]
+  end
+  subgraph Analysis[Validation and evidence]
+    K --> S[Spark validation and normalization]
+    S --> L[(ClickHouse append-only attempt ledger)]
+    S --> Q[Explicit quarantine]
+    L --> C[Versioned canonical and conflict views]
+    C --> T[SPC, EWMA/CUSUM, Gauge R&R, agreement, capability]
+    C --> N[Bounded anomaly scanner]
+  end
+  subgraph Operations[Transactional investigation]
+    P[(PostgreSQL registry, calibration, jobs, audit)] --> API[FastAPI]
+    T --> API
+    N --> P
+    P --> W[Leased background worker]
+    W --> D[Deterministic attribution]
+    W --> M[Optional local Ollama annotation]
+    D --> P
+    M --> P
+    API --> UI[React dashboard]
+    UI --> H[Human maintenance approval]
+    H --> API
+  end
+  X[Restricted synthetic ground truth] -. evaluation scorer only .-> Y[Saved evaluation decisions]
+```
+
+**Identity vocabulary:** A *physical measurement* is one scalar reading keyed by canonical instrument, boot/session and sample sequence. *Material content* includes the measured value/unit, device time, ownership, product and source context; a change under the same physical ID is a conflict. A *delivery attempt* is one Kafka/warehouse arrival, retained even on replay or invalidity. A *canonical measurement* is the single admitted reading when all attempts for its ID have one material tuple and one valid decision. A *conflicting measurement* is excluded from analytical denominators but remains in the ledger. Collection and transport times stay available for lineage and latency without defining material equality. *Synthetic ground truth* is a separate, restricted evaluation record; operational analytics, the API and the agent do not consume it.
+
+The experimental Phase 3 `investigate_v2` method is not the operational attribution path. The current worker invokes `ToolGateway` and deterministic rules over validated warehouse/PostgreSQL evidence. The optional model can annotate that conclusion with cited evidence, missing information and suggested checks; it cannot revise the cause or approve maintenance. See [Phase 3 acceptance](PHASE3_ACCEPTANCE.md), [operational evaluation](PHASE7_REMEDIATION.md) and [Phase 7C verification](PHASE7C_VERIFICATION.md).
+
 ## Accepted Phase 7B remediation
 
 The owner authorized remediation from audit commit `5ad2df9`. The owner accepted these changes on 2026-12-26 for the synthetic local-first scope. The authoritative operational cause is `services.agent.investigate.deterministic` using evidence from `ToolGateway` and the parameterized PostgreSQL/ClickHouse `load_snapshot` path, invoked by the durable `services.api.jobs` worker. `services.analysis.improved.investigate_v2` is a separately evaluated Phase 3 method and is not called by the worker. Older Phase 3 and Phase 4 accuracy results do not measure this exact operational path. The fresh Phase 7B job/warehouse evaluation and its limitations are in `PHASE7_REMEDIATION.md`.
@@ -79,7 +119,7 @@ The collector commits the raw event to SQLite before acknowledging the device. A
 
 Kafka key is `instrument_id`, preserving per-instrument order within a partition. There is no global factory order and late arrivals are normal. Initial raw topic partition count is 24, subject to benchmark and disk sizing; a change in partition count can change a key's destination, so consumers must not derive correctness from uninterrupted Kafka ordering across repartitioning. Use event time for measurement windows and collector/ingest time for lateness and recovery visibility. An event beyond the normal lateness horizon is retained and backfilled, not silently discarded.
 
-Spark reads Kafka offsets from a persistent checkpoint and writes **attempts** to ClickHouse. A microbatch can replay after a crash or sink timeout. ClickHouse `MergeTree` stores those attempts; the canonical query groups by `measurement_id`, includes the sample only if all attempts agree on `payload_hash` and normalized content, and counts it once. Conflicting identities are exposed as a data-quality incident and excluded from statistics. ClickHouse background merges are not a correctness mechanism. Raw Kafka retention and checkpoint durability define ordinary replay coverage; a documented backfill reads archived raw exports if an outage exceeds retention. Archiving is an implementation phase, not a current feature.
+Spark reads Kafka offsets from a persistent checkpoint and writes **attempts** to ClickHouse. A microbatch can replay after a crash or sink timeout. ClickHouse `MergeTree` stores those attempts; the current canonical query groups globally by `measurement_id`, requires one exact validated material-content tuple and one valid decision, and counts the physical reading once. The older v1 view used `payload_hash` and `normalized_hash` equality and remains available for interpreting historical results. A changed collector timestamp alone is delivery metadata under the current rule. Materially conflicting identities are exposed and excluded from statistics. ClickHouse background merges are not a correctness mechanism. Raw Kafka retention and checkpoint durability bound ordinary replay coverage. Archived raw-event backfill beyond retention is not implemented.
 
 Spark writes malformed and semantically invalid events to the same attempt ledger with an explicit failure code and original bytes (base64 encoded). A derived invalid Kafka event is written after the ledger. Validation is deterministic for a given contract version. Transient sink failure stops/retries the microbatch; it does not convert a good sample to invalid. The Phase 2 CLI exposes SQLite queue counts; automated lag, queue-age, invalid-rate, and conflict alerts remain future work. See [Phase 2 ingestion](INGESTION.md) for implemented failure semantics and limits.
 
