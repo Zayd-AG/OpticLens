@@ -75,6 +75,30 @@ def test_alias_event_preserves_original_and_unknown_is_quarantined():
         store.close()
 
 
+def test_alias_reassignment_cannot_duplicate_a_physical_source_row():
+    import csv
+    with tempfile.TemporaryDirectory() as temp:
+        store=EdgeStore(Path(temp)/'edge.db')
+        one,two=str(uuid.UUID(int=1)),str(uuid.UUID(int=2))
+        for instrument in (one,two):
+            store.identity.register_instrument('F01',instrument,actor='engineer')
+        store.identity.register('F01',VENDOR_A,'STATION_001',one,actor='engineer')
+        source=dict(aster_record(),instrument_id='STATION_001')
+        path=Path(temp)/'station.csv'
+        with path.open('w',newline='') as file:
+            writer=csv.DictWriter(file,fieldnames=source.keys())
+            writer.writeheader()
+            writer.writerow(source)
+        assert ingest_file(store,path,VENDOR_A)['accepted']==1
+        store.identity.register('F01',VENDOR_A,'STATION_001',two,actor='engineer')
+        store.identity.resolve_conflict('F01',VENDOR_A,'STATION_001',two,actor='lead')
+        assert ingest_file(store,path,VENDOR_A)['quarantined']==1
+        assert store.connection.execute('SELECT count(*) FROM outbox').fetchone()[0]==1
+        assert 'source_reassigned_instrument' in store.connection.execute(
+            'SELECT reason FROM local_quarantine').fetchone()[0]
+        store.close()
+
+
 def test_optional_metadata_survives_and_breaking_schema_drifts_quarantine():
     source = aster_record()
     source.pop('operator_id');source.pop('lot_id');source.pop('ambient_temp_c')

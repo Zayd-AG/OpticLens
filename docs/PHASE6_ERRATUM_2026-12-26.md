@@ -1,0 +1,13 @@
+# Phase 6 API benchmark correction — 2026-12-26 UTC
+
+The original Phase 6 artifact `data/phase6/api_concurrency_after_1m.json` and report remain unchanged. The benchmark counted HTTP 200 as success, although the ingestion endpoint returned `warehouse.status=unavailable` with null required fields. At concurrency 16 after the 1M ingest, **12/12 ingestion-health calls failed functionally**, despite 12/12 HTTP 200 responses. The 60-request level therefore had 60/60 HTTP successes and at most 48/60 functional successes. The ingestion responses were 534 bytes, versus 1,247 bytes for available responses at concurrency 1 and 4. The reported 3.626 requests/s, 138.269 ms median, 15,895.003 ms p95 and 16,087.121 ms p99 include those failed responses; they do not describe 60 successful investigations or a reliable ingestion-health API.
+
+The prior benchmark did not parse response schemas, application status, or required fields. `scripts/benchmark_api_model.py` now records both HTTP and functional success, and validates ingestion availability and other required response shapes. The endpoint now returns HTTP 503 for an expected warehouse outage. An unexpected programming error is reported as an internal failure. All new runs must use a new output path, state the warehouse conditions, and distinguish transport success from functional success. The original artifact's SHA-256 is preserved in the Phase 6 integrity manifest.
+
+This correction does not alter the accepted scope of Phase 6. It narrows the interpretation of its API performance claim. The affected after-1M concurrency 1 and 4 ingestion responses were available in the stored artifact. A corrected before/after live run remains required to establish performance improvement under equivalent 1M warehouse conditions.
+
+## Follow-up check: overview responses (2026-12-26)
+
+The harness did not check the ingestion section of `/dashboard/overview`, so an unavailable section could have counted as a functional success. It now counts as a failure.
+
+Stored overview responses were inspected in both Phase 6 API results, all three Phase 7B results and both Phase 7B.2 results: 204 responses. Bodies were not stored, so the evidence is response size. An unavailable ingestion section makes the response about 22 bytes shorter at this attempt count. Within each file, every overview response has the same size (570, 571 or 574 bytes), which is consistent with available ingestion. **No functional-success claim changes**, and no original result was edited. The original finding above, 12 of 12 unavailable `/dashboard/ingestion` responses at concurrency 16, stands.

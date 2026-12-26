@@ -1,4 +1,5 @@
 import json
+import base64
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -71,6 +72,35 @@ class NormalizeTests(unittest.TestCase):
         row, _, _ = normalize(self.raw, self.key, "measurements.raw.v1", 0, 16,
                               self.kafka_time - timedelta(hours=1), self.validator)
         self.assertIn("future_device_time", row["validation_reasons"])
+
+    def test_bad_record_cannot_block_later_offsets(self):
+        variants = [
+            dict(self.event, device_time=1767225600),
+            dict(self.event, device_time="0001-01-01T00:00:00+14:00"),
+            dict(self.event, metric_code=["optical_transmission"]),
+            dict(self.event, schema_version=[1]),
+            dict(self.event, source_record="unexpected"),
+            dict(self.event, unit="unexpected_unit"),
+            dict(self.event, instrument_id=None),
+            dict(self.event, metric_code="\ud800"),
+        ]
+        payloads = [json.dumps(item).encode() for item in variants]
+        payloads.extend([b"{broken", b"[1,2,3]", None, self.raw])
+        results = [normalize(raw, self.key, "measurements.raw.v1", 0, offset,
+                             self.kafka_time, self.validator)
+                   for offset, raw in enumerate(payloads)]
+        self.assertEqual(sum(row["validation_status"] == "valid" for row, _, _ in results), 1)
+        self.assertEqual(sum(row["validation_status"] == "invalid" for row, _, _ in results),
+                         len(payloads) - 1)
+        self.assertEqual(results[-1][1], "measurements.normalized.v1")
+        for raw, (row, topic, derived) in zip(payloads, results):
+            self.assertEqual(base64.b64decode(row["raw_payload"]), raw or b"")
+            canonical_json(clickhouse_row(row))
+            canonical_json(derived)
+            if raw is None:
+                self.assertIn("null_kafka_value", row["validation_reasons"])
+            elif topic == "measurements.invalid.v1":
+                self.assertTrue(row["validation_reasons"])
 
 
 if __name__ == "__main__":

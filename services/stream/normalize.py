@@ -13,6 +13,7 @@ from typing import Any
 
 from services.edge.vendors import adapt, canonical_json
 from services.simulator.simulator import METRIC_BY_CODE, NAMESPACE
+from services.stream.sink import CH_COLUMNS
 
 VALIDATION_VERSION = 1  # canonical decision contract remains v1 for raw v1/v2
 MAX_RAW_BYTES = 16 * 1024
@@ -23,6 +24,8 @@ FUTURE_SKEW = timedelta(minutes=5)
 def _utc(value: datetime | str) -> datetime:
     if isinstance(value, str):
         value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if not isinstance(value, datetime):
+        raise TypeError("timestamp must be a datetime or ISO string")
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
     return value.astimezone(timezone.utc)
@@ -47,7 +50,7 @@ def _normalized_fields(event: dict[str, Any], value: str) -> dict[str, Any]:
     )} | {"value_decimal": value}
 
 
-def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset: int,
+def _normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset: int,
               kafka_time: datetime, validator: Any,
               headers: list[tuple[str, bytes]] | None = None) -> tuple[dict[str, Any], str, dict[str, Any]]:
     """Return (ClickHouse attempt, derived topic, derived event). Never drop an input offset."""
@@ -64,7 +67,7 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
             reasons.append("not_json_object")
         else:
             event = parsed
-    except (UnicodeDecodeError, json.JSONDecodeError):
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError):
         reasons.append("malformed_json")
     source_version = event.get("schema_version")
     if headers is not None and ("contract_version", str(source_version).encode()) not in headers:
@@ -104,7 +107,7 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
         try:
             device_time = _utc(event["device_time"])
             collector_time = _utc(event["collector_time"])
-        except (KeyError, ValueError, TypeError):
+        except (KeyError, ValueError, TypeError, OverflowError):
             reasons.append("invalid_timestamp")
     if device_time and not 1970 <= device_time.year <= 2200:
         reasons.append("warehouse_time_range")
@@ -128,7 +131,8 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
         if (_parsed_uuid(event.get("reference_id")) is None or event.get("product_id") is not None
                 or event.get("lot_id") is not None or event.get("recipe_id") != "REF"):
             reasons.append("invalid_reference_context")
-    metric = METRIC_BY_CODE.get(event.get("metric_code"))
+    metric_code = event.get("metric_code")
+    metric = METRIC_BY_CODE.get(metric_code) if isinstance(metric_code, str) else None
     value = None
     if metric:
         try:
@@ -156,7 +160,7 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
                 reasons.append("source_hash_mismatch")
             if any(event.get(name) != expected.get(name) for name in expected):
                 reasons.append("vendor_normalization_mismatch")
-        except (ValueError, KeyError, TypeError) as exc:
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
             reasons.append("vendor_source_invalid")
     if device_time and device_time > ingested + FUTURE_SKEW:
         reasons.append("future_device_time")
@@ -203,7 +207,7 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
         "recipe_id": event.get("recipe_id") if isinstance(event.get("recipe_id"), str) else None,
         "operator_id": _parsed_uuid(event.get("operator_id")),
         "ambient_temp_c": ambient,
-        "metric_code": event.get("metric_code") if isinstance(event.get("metric_code"), str) else None,
+        "metric_code": _safe_text(metric_code) if isinstance(metric_code, str) else None,
         "value_normalized": normalized_value, "canonical_unit": metric.unit if valid and metric else None,
         "reference_id": _parsed_uuid(event.get("reference_id")),
         "late_arrival": int(late),
@@ -233,6 +237,55 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
     return row, "measurements.invalid.v1", derived
 
 
+def _safe_text(value: str) -> str:
+    """Keep the original bytes in raw_payload; make decoded columns UTF-8 safe."""
+    return value.encode("utf-8", "backslashreplace").decode("utf-8")
+
+
+def _quarantine(raw: bytes, topic: str, partition: int, offset: int,
+                kafka_time: datetime, reason: str) -> tuple[dict[str, Any], str, dict[str, Any]]:
+    attempt_id = f"{topic}:{partition}:{offset}"
+    ingested = _iso(kafka_time)
+    payload_hash = hashlib.sha256(raw).hexdigest()
+    row = dict.fromkeys(CH_COLUMNS)
+    row.update(attempt_id=attempt_id, payload_hash=payload_hash,
+               raw_payload=base64.b64encode(raw).decode("ascii"),
+               raw_payload_encoding="base64", kafka_topic=topic,
+               kafka_partition=partition, kafka_offset=offset,
+               kafka_ingest_time=ingested, schema_version=0,
+               validation_version=VALIDATION_VERSION, validation_status="invalid",
+               validation_reasons=[reason], late_arrival=0)
+    derived = {"schema_version": 1,
+               "event_id": str(uuid.uuid5(NAMESPACE, f"invalid:{attempt_id}:1")),
+               "attempt_id": attempt_id, "measurement_id": None,
+               "instrument_id": None, "raw_topic": topic,
+               "raw_partition": partition, "raw_offset": offset,
+               "kafka_ingest_time": ingested, "payload_hash": payload_hash,
+               "validation_version": VALIDATION_VERSION, "reasons": [reason]}
+    return row, "measurements.invalid.v1", derived
+
+
+def normalize(raw: bytes | None, key: bytes | None, topic: str, partition: int,
+              offset: int, kafka_time: datetime, validator: Any,
+              headers: list[tuple[str, bytes]] | None = None
+              ) -> tuple[dict[str, Any], str, dict[str, Any]]:
+    """Quarantine a bad record without preventing later offsets in the batch."""
+    if raw is None:
+        return _quarantine(b"", topic, partition, offset, kafka_time, "null_kafka_value")
+    try:
+        row, destination, derived = _normalize(raw, key, topic, partition, offset,
+                                                kafka_time, validator, headers)
+        for column in ("factory_id", "product_id", "lot_id", "recipe_id", "metric_code"):
+            if isinstance(row.get(column), str):
+                row[column] = _safe_text(row[column])
+        return row, destination, derived
+    except Exception:
+        # This boundary is per Kafka record. Sink failures remain outside it and
+        # still fail the microbatch, preserving replay semantics.
+        return _quarantine(raw, topic, partition, offset, kafka_time,
+                           "normalizer_error")
+
+
 def raw_validator(contract_dir: Path) -> Any:
     import jsonschema
     schemas = {version: jsonschema.Draft202012Validator(json.loads(
@@ -241,5 +294,6 @@ def raw_validator(contract_dir: Path) -> Any:
     class VersionedValidator:
         def iter_errors(self, event):
             version = event.get("schema_version")
-            yield from schemas[version if version in schemas and not isinstance(version,bool) else 1].iter_errors(event)
+            yield from schemas[version if isinstance(version, int) and not isinstance(version, bool)
+                               and version in schemas else 1].iter_errors(event)
     return VersionedValidator()

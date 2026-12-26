@@ -44,9 +44,11 @@ def main() -> None:
             "measurements.normalized.v1": [], "measurements.invalid.v1": [],
         }
         for item in batch.select("key", "value", "topic", "partition", "offset", "timestamp", "headers").toLocalIterator():
-            row, topic, derived = normalize(bytes(item.value), bytes(item.key) if item.key else None,
+            row, topic, derived = normalize(bytes(item.value) if item.value is not None else None,
+                                            bytes(item.key) if item.key is not None else None,
                                             item.topic, item.partition, item.offset, item.timestamp,
-                                            validator, [(h.key, bytes(h.value)) for h in (item.headers or [])])
+                                            validator, [(h.key, bytes(h.value) if h.value is not None else b"")
+                                                        for h in (item.headers or [])])
             rows.append(row)
             key = row["instrument_id"] or row["attempt_id"]
             outputs[topic].append((key, canonical_json(derived).decode("utf-8")))

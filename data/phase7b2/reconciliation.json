@@ -1,0 +1,23 @@
+{
+  "corrected_scale": {
+    "attempts": 1723565,
+    "canonical": 1000000,
+    "duplicates": 723565,
+    "conflicts": 0,
+    "invalid": 0,
+    "factory_attempts": 574523,
+    "factory_canonical": 333334,
+    "instrument_page_rows": 100,
+    "first_measurement_attempts": 2,
+    "empty_date_count": 0
+  },
+  "identity_topic": {
+    "physical_attempts": 14,
+    "invalid": 2,
+    "late": 13,
+    "canonical": 3,
+    "genuine_conflicts": 4,
+    "instrument_history_contains_recollection": true,
+    "factory_id": "0027834d-ffe8-55bb-be33-043ffd336c13"
+  }
+}

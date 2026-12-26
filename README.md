@@ -2,6 +2,8 @@
 
 OptiTrace is an independent synthetic optical manufacturing engineering project. It is not an official Meta project and has no real factory deployment or validation. Phases 1–5B are accepted for the synthetic MVP: the local data stack and simulator, durable ingestion, deterministic statistics, bounded investigation and calibration management, a FastAPI/React dashboard, and data-quality and capability extensions. Feature development for this synthetic MVP is complete. Forecasting is experimental and read-only; the unsuccessful change-point experiment is excluded from operational decisions.
 
+Phase 6 synthetic benchmarking and the Phase 7A independent audit are owner-accepted. Phases 7B, 7B.2 and 7C (remediation and independent verification) are also owner-accepted, for a synthetic local-first portfolio project and not for production deployment. Application development is frozen; publication has not been authorized. Accepted limitations and final test results are in [the Phase 7C report](docs/PHASE7C_VERIFICATION.md). The authoritative operational attribution path is the deterministic investigation worker. Historical Phase 3/4 evaluation figures describe other code states and must not be applied to the current worker; see `docs/PHASE7_REMEDIATION.md`. Do not publish the existing Git history before reviewing `docs/PUBLICATION_PRIVACY_REVIEW.md`.
+
 ## Requirements
 
 - Windows with WSL2 and Docker Desktop, or Linux with Docker Compose v2.
@@ -32,7 +34,7 @@ bash scripts/migrate.sh
 docker compose ps
 ```
 
-The migration commands are rerunnable. They create the PostgreSQL schema, ClickHouse attempt table and views, and `measurements.raw.v1` with 24 Kafka partitions. PostgreSQL is reachable on `127.0.0.1:5432`, ClickHouse HTTP/native on `127.0.0.1:8123`/`9000`, and Kafka on `127.0.0.1:19092`; containers use `kafka:9092` for broker access. Named volumes preserve data across `docker compose down`. `docker compose down -v` deletes those volumes and all their data, so use it only when a reset is intended. Keep the Kafka cluster ID in `.env` stable while its volume exists.
+The migration commands apply all ordered PostgreSQL and ClickHouse migrations and create `measurements.raw.v1` with 24 Kafka partitions. They are rerunnable on a compatible database. Migration 009 rejects preexisting duplicate open maintenance tasks; review those tasks with an authorized operator before retrying rather than silently deleting them. PostgreSQL is reachable on `127.0.0.1:5432`, ClickHouse HTTP/native on `127.0.0.1:8123`/`9000`, and Kafka on `127.0.0.1:19092`; containers use `kafka:9092` for broker access. Named volumes preserve data across `docker compose down`. `docker compose down -v` deletes those volumes and all their data, so use it only when a reset is intended. Keep the Kafka cluster ID in `.env` stable while its volume exists.
 
 Check PostgreSQL with `docker compose exec postgres pg_isready -U optitrace -d optitrace`, ClickHouse with `docker compose exec clickhouse sh -c 'clickhouse-client --user "$CLICKHOUSE_USER" --password "$CLICKHOUSE_PASSWORD" --query "SELECT count() FROM optitrace.measurement_attempts"'`, and Kafka with `docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic measurements.raw.v1`. Change the PostgreSQL user/database if `.env` differs. Health checks are also visible in `docker compose ps`.
 
@@ -56,7 +58,7 @@ Default-scale dataset:
 python -m services.simulator --config configs/large.json --operational-dir data/operational/large --truth-dir data/restricted_truth/large
 ```
 
-The generator refuses existing output directories to avoid accidental overwrite. `data/` is ignored by Git. Operational output contains `measurements.ndjson`, `metadata.json`, and `manifest.json`. Restricted truth output contains `faults.json`, sparse `event_labels.ndjson`, and its own manifest. **Never mount `data/restricted_truth` into an API or agent container.** A missing operational manifest means generation did not finish; discard that partial directory before rerunning. Data is generated to files only in this phase; it is not sent to Kafka or loaded into either database.
+The generator refuses existing output directories to avoid accidental overwrite. Generated operational and restricted-truth directories under `data/` are ignored by Git; small evaluation and benchmark summaries are tracked. Operational output contains `measurements.ndjson`, `metadata.json`, and `manifest.json`. Restricted truth output contains `faults.json`, sparse `event_labels.ndjson`, and its own manifest. **Never mount `data/restricted_truth` into an API or agent container.** A missing operational manifest means generation did not finish; discard that partial directory before rerunning. Data is generated to files only in this phase; it is not sent to Kafka or loaded into either database.
 
 Verify a completed run by streaming through its event identities, references, checksums, ranges, and separate truth labels:
 
@@ -103,7 +105,9 @@ Remove-Item Env:OPTITRACE_INTEGRATION
 docker compose up -d --wait
 ```
 
-It checks rerunnable PostgreSQL/ClickHouse migrations, required tables/views, and PostgreSQL foreign-key enforcement against actual containers. Docker must be installed and running. Tests do not assert streaming or analytics behavior, which has not been implemented.
+Identity and scan-outcome tests on throwaway containers are described in [isolated tests](docs/ISOLATED_IDENTITY_TESTS.md).
+
+The Compose test checks rerunnable PostgreSQL/ClickHouse migrations, required tables/views, and PostgreSQL foreign-key enforcement against actual containers. Docker must be installed and running. Tests do not assert streaming or analytics behavior, which has not been implemented.
 
 See [Phase 2 ingestion commands and recovery design](docs/INGESTION.md), [Phase 2 report](docs/PHASE2_REPORT.md), [architecture](docs/ARCHITECTURE.md), [contracts](docs/CONTRACTS.md), [implementation plan](docs/IMPLEMENTATION.md), [evaluation plan](docs/EVALUATION.md), [Phase 1 decisions](docs/PHASE1_DECISIONS.md), and the [Phase 1 acceptance report](docs/PHASE1_REPORT.md).
 

@@ -1,0 +1,14 @@
+{
+  "topic": "phase7b2.identity.e4bed47d8523",
+  "attempts": 14,
+  "valid": 12,
+  "quarantined": 2,
+  "canonical": 3,
+  "genuine_conflicts": 4,
+  "time_only_recollections": 2,
+  "kafka_duplicate_deliveries": 1,
+  "checkpoint_replay": "no additional attempts",
+  "alias_reassignment": "rejected",
+  "distinct_instruments_not_merged": 2,
+  "late_attempts": 13
+}

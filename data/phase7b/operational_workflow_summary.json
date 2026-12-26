@@ -1,0 +1,173 @@
+{
+  "abstention_rate": 0.6049382716049383,
+  "abstentions": 98,
+  "accuracy": 0.41358024691358025,
+  "cases": 162,
+  "classified_accuracy": 0.765625,
+  "clean_false_alert_rate": 0.0,
+  "clean_false_alerts": 0,
+  "completed": 162,
+  "confusion": {
+    "combined_faults": {
+      "combined_faults": 4,
+      "environmental_effect": 0,
+      "instrument_bias": 0,
+      "instrument_drift": 0,
+      "insufficient_evidence": 11,
+      "job_failure": 0,
+      "manufacturing_batch": 1,
+      "measurement_noise": 0,
+      "no_signal": 2,
+      "operator_bias": 0
+    },
+    "environmental_effect": {
+      "combined_faults": 0,
+      "environmental_effect": 6,
+      "instrument_bias": 0,
+      "instrument_drift": 0,
+      "insufficient_evidence": 9,
+      "job_failure": 0,
+      "manufacturing_batch": 0,
+      "measurement_noise": 0,
+      "no_signal": 3,
+      "operator_bias": 0
+    },
+    "instrument_bias": {
+      "combined_faults": 0,
+      "environmental_effect": 0,
+      "instrument_bias": 6,
+      "instrument_drift": 1,
+      "insufficient_evidence": 10,
+      "job_failure": 0,
+      "manufacturing_batch": 0,
+      "measurement_noise": 0,
+      "no_signal": 1,
+      "operator_bias": 0
+    },
+    "instrument_drift": {
+      "combined_faults": 0,
+      "environmental_effect": 0,
+      "instrument_bias": 0,
+      "instrument_drift": 6,
+      "insufficient_evidence": 9,
+      "job_failure": 0,
+      "manufacturing_batch": 0,
+      "measurement_noise": 0,
+      "no_signal": 3,
+      "operator_bias": 0
+    },
+    "insufficient_evidence": {
+      "combined_faults": 0,
+      "environmental_effect": 0,
+      "instrument_bias": 0,
+      "instrument_drift": 0,
+      "insufficient_evidence": 18,
+      "job_failure": 0,
+      "manufacturing_batch": 0,
+      "measurement_noise": 0,
+      "no_signal": 0,
+      "operator_bias": 0
+    },
+    "manufacturing_batch": {
+      "combined_faults": 0,
+      "environmental_effect": 0,
+      "instrument_bias": 0,
+      "instrument_drift": 0,
+      "insufficient_evidence": 11,
+      "job_failure": 0,
+      "manufacturing_batch": 7,
+      "measurement_noise": 0,
+      "no_signal": 0,
+      "operator_bias": 0
+    },
+    "measurement_noise": {
+      "combined_faults": 0,
+      "environmental_effect": 0,
+      "instrument_bias": 1,
+      "instrument_drift": 0,
+      "insufficient_evidence": 10,
+      "job_failure": 0,
+      "manufacturing_batch": 0,
+      "measurement_noise": 4,
+      "no_signal": 3,
+      "operator_bias": 0
+    },
+    "no_signal": {
+      "combined_faults": 0,
+      "environmental_effect": 0,
+      "instrument_bias": 0,
+      "instrument_drift": 0,
+      "insufficient_evidence": 10,
+      "job_failure": 0,
+      "manufacturing_batch": 0,
+      "measurement_noise": 0,
+      "no_signal": 8,
+      "operator_bias": 0
+    },
+    "operator_bias": {
+      "combined_faults": 0,
+      "environmental_effect": 0,
+      "instrument_bias": 0,
+      "instrument_drift": 0,
+      "insufficient_evidence": 10,
+      "job_failure": 0,
+      "manufacturing_batch": 0,
+      "measurement_noise": 0,
+      "no_signal": 0,
+      "operator_bias": 8
+    }
+  },
+  "correct": 67,
+  "coverage": 0.3950617283950617,
+  "incorrect_attribution": 15,
+  "instrument_drift_recall": 0.3333333333333333,
+  "observable_drift_cases": 4,
+  "observable_drift_recall": 1.0,
+  "per_class": {
+    "combined_faults": {
+      "precision": 1.0,
+      "recall": 0.2222222222222222,
+      "support": 18
+    },
+    "environmental_effect": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "support": 18
+    },
+    "instrument_bias": {
+      "precision": 0.8571428571428571,
+      "recall": 0.3333333333333333,
+      "support": 18
+    },
+    "instrument_drift": {
+      "precision": 0.8571428571428571,
+      "recall": 0.3333333333333333,
+      "support": 18
+    },
+    "insufficient_evidence": {
+      "precision": 0.1836734693877551,
+      "recall": 1.0,
+      "support": 18
+    },
+    "manufacturing_batch": {
+      "precision": 0.875,
+      "recall": 0.3888888888888889,
+      "support": 18
+    },
+    "measurement_noise": {
+      "precision": 1.0,
+      "recall": 0.2222222222222222,
+      "support": 18
+    },
+    "no_signal": {
+      "precision": 0.4,
+      "recall": 0.4444444444444444,
+      "support": 18
+    },
+    "operator_bias": {
+      "precision": 1.0,
+      "recall": 0.4444444444444444,
+      "support": 18
+    }
+  }
+}

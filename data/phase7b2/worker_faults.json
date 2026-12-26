@@ -1,0 +1,40 @@
+{
+  "after_snapshot": {
+    "recovery_after_restart_seconds": 5.83,
+    "attempts": 1,
+    "runs": 1,
+    "open_attempts": 0,
+    "worker_survived": true
+  },
+  "before_result_commit": {
+    "recovery_after_restart_seconds": 5.829,
+    "attempts": 1,
+    "runs": 1,
+    "open_attempts": 0,
+    "worker_survived": true
+  },
+  "supervisor_terminated_child": {
+    "forced_lease_recovery_seconds": 3.048,
+    "worker_starts": 2,
+    "attempts": 2,
+    "runs": 1,
+    "open_attempts": 0
+  },
+  "competing_and_stale": {
+    "stale_owner_rejected": true,
+    "attempts": 2,
+    "runs": 1,
+    "open_attempts": 0
+  },
+  "simulated_lost_commit_reply": {
+    "first_commit_succeeded": true,
+    "attempts": 1,
+    "runs": 1,
+    "open_attempts": 0
+  },
+  "repeated_lease_exhaustion": {
+    "attempts": 4,
+    "failed_audits": 1,
+    "open_attempts": 0
+  }
+}

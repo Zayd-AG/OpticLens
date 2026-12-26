@@ -30,6 +30,7 @@ web/.vite/
 /data/restricted_truth/
 /data/phase4/**/results.jsonl
 /data/phase6/**/progress.jsonl
+/data/phase7b/*smoke*.jsonl
 *.zip
 *.tar
 *.tar.gz

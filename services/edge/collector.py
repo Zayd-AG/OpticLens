@@ -40,6 +40,7 @@ class EdgeStore:
         self.connection.execute("PRAGMA foreign_keys=ON")
         self.connection.executescript((Path(__file__).parent / "migrations" / "001_outbox.sql").read_text())
         self.connection.executescript((Path(__file__).parent / "migrations" / "002_identity.sql").read_text())
+        self.connection.executescript((Path(__file__).parent / "migrations" / "003_source_identity.sql").read_text())
         self.identity = IdentityRegistry(self.connection)
 
     def close(self) -> None:
@@ -50,6 +51,10 @@ class EdgeStore:
         collector_time = collector_time or utc_now()
         # Identity and source hash are derived before we add a collector timestamp.
         event, source_hash = adapt(vendor, source, collector_time, self.identity.resolve)
+        prior_source = self.connection.execute("""SELECT instrument_id FROM outbox
+            WHERE source_hash=? LIMIT 1""",(source_hash,)).fetchone()
+        if prior_source and prior_source[0] != event["instrument_id"]:
+            raise ValueError("source_reassigned_instrument; explicit correction required")
         prior = self.connection.execute("SELECT source_hash FROM outbox WHERE measurement_id=?",
                                         (event["measurement_id"],)).fetchone()
         if prior:
@@ -123,6 +128,10 @@ def _records(path: Path, vendor: str) -> Iterator[tuple[int, dict[str, Any], byt
         with path.open("r", encoding="utf-8-sig", newline="") as file:
             reader = csv.DictReader(file)
             for line, row in enumerate(reader, start=2):
+                if None in row:
+                    raw = json.dumps(row,default=str).encode("utf-8")
+                    yield line, {"_parse_error":"extra_csv_columns"}, raw
+                    continue
                 yield line, row, canonical_json(row)
     elif vendor in (VENDOR_B, VENDOR_REFERENCE):
         # Prism supplies one JSON object per line. A JSON array is deliberately not accepted.

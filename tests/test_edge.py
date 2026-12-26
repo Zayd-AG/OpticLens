@@ -34,6 +34,22 @@ def prism_record(sequence: int = 9, reading: str = "0.9425", metric: str = "tran
 
 
 class EdgeTests(unittest.TestCase):
+    def test_extra_csv_column_quarantines_only_that_row(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "aster.csv"
+            fields = list(aster_record())
+            with path.open("w", newline="", encoding="utf-8") as file:
+                writer = csv.writer(file)
+                writer.writerow(fields)
+                writer.writerow(list(aster_record("101").values()))
+                writer.writerow(list(aster_record("102").values()) + ["extra"])
+                writer.writerow(list(aster_record("103").values()))
+            store = EdgeStore(Path(root) / "edge.db")
+            result = ingest_file(store,path,VENDOR_A)
+            self.assertEqual(result,{"accepted":2,"duplicate":0,"quarantined":1})
+            self.assertEqual(store.counts()["local_quarantine"],1)
+            store.close()
+
     def test_vendor_units_and_identity(self):
         a, _ = adapt(VENDOR_A, aster_record(), "2026-01-01T00:00:01Z")
         b, _ = adapt(VENDOR_B, prism_record(), "2026-01-01T00:00:01Z")

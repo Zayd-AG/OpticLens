@@ -1,0 +1,20 @@
+# Isolated test stack. Use with compose.yaml and a separate project name.
+# It never uses the demo ports (5432, 8123, 9000, 19092) or the demo volumes.
+services:
+  postgres:
+    ports: !override ["127.0.0.1:${OPTITRACE_ISOLATED_POSTGRES_PORT:-15432}:5432"]
+    restart: "no"
+  clickhouse:
+    ports: !override ["127.0.0.1:${OPTITRACE_ISOLATED_CLICKHOUSE_PORT:-18123}:8123"]
+    restart: "no"
+  kafka:
+    ports: !override ["127.0.0.1:${OPTITRACE_ISOLATED_KAFKA_PORT:-29092}:19092"]
+    restart: "no"
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:${OPTITRACE_ISOLATED_KAFKA_PORT:-29092}
+
+volumes:
+  # Spark connector packages only, kept between runs to avoid repeat downloads.
+  spark_ivy_data:
+    name: optitrace_isolated_ivy
+    external: true

@@ -22,6 +22,8 @@ pytestmark = [pytest.mark.integration,
 
 
 def _dsn():
+    if os.getenv("OPTITRACE_WORKFLOW_DSN"):
+        return os.environ["OPTITRACE_WORKFLOW_DSN"]
     values = {}
     for line in Path(".env").read_text().splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
@@ -42,10 +44,8 @@ def test_workflow_is_scoped_versioned_idempotent_and_audited(monkeypatch):
         admin.execute(f'CREATE DATABASE "{database}"')
     dsn = make_conninfo(admin_dsn, dbname=database)
     with psycopg.connect(dsn) as setup:
-        setup.execute(Path("infra/postgres/migrations/001_core.sql").read_text())
-        setup.execute(Path("infra/postgres/migrations/002_workflow_idempotency.sql").read_text())
-        setup.execute(Path("infra/postgres/migrations/003_calibration_schedule.sql").read_text())
-        setup.execute(Path("infra/postgres/migrations/004_hybrid_agent_method.sql").read_text())
+        for migration in sorted(Path("infra/postgres/migrations").glob("*.sql")):
+            setup.execute(migration.read_text())
     with psycopg.connect(dsn) as conn:
         conn.execute("INSERT INTO factories(id,code,name) VALUES (%s,%s,%s)",
                      (factory, "P4" + uuid.uuid4().hex[:10], "Phase 4 test"))
@@ -198,6 +198,11 @@ def test_workflow_is_scoped_versioned_idempotent_and_audited(monkeypatch):
                                   ModelReply(json.dumps(candidate), (), 10, 10)]),
             ("hybrid", [ModelReply(json.dumps(candidate), (), 10, 10)]),
         ):
+            if method in ("fixed_summary_llm", "tool_calling_llm"):
+                denied = client.post(f"/investigations/{inv_id}/agent-report",
+                    json=dict(window, method=method), headers=headers)
+                assert denied.status_code == 422
+                continue
             monkeypatch.setattr(module, "from_environment", lambda replies=replies: MockProvider(replies))
             recorded = client.post(f"/investigations/{inv_id}/agent-report",
                 json=dict(window, method=method), headers=headers)
@@ -218,7 +223,7 @@ def test_workflow_is_scoped_versioned_idempotent_and_audited(monkeypatch):
         assert rejected.json()["report"]["ranked_hypotheses"][0]["cause_code"] == "instrument_drift"
         with psycopg.connect(dsn) as conn:
             assert conn.execute("SELECT count(*) FROM investigation_agent_runs WHERE investigation_id=%s",
-                                (inv_id,)).fetchone()[0] == 5
+                                (inv_id,)).fetchone()[0] == 3
 
         with psycopg.connect(dsn) as conn:
             count = conn.execute("""SELECT count(*) FROM audit_records

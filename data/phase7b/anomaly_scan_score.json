@@ -1,0 +1,16 @@
+{
+  "reports": 86,
+  "by_truth": {
+    "instrument_bias": 16,
+    "combined_faults": 13,
+    "measurement_noise": 4,
+    "operator_bias": 7,
+    "instrument_drift": 12,
+    "insufficient_evidence": 15,
+    "environmental_effect": 12,
+    "no_signal": 2,
+    "manufacturing_batch": 5
+  },
+  "clean_cases_with_report": 2,
+  "clean_report_rate": 0.1111111111111111
+}

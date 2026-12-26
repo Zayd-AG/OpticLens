@@ -1,10 +1,21 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import App from './App'
+import App, { screeningText } from './App'
 
 afterEach(()=>{cleanup();vi.unstubAllGlobals()})
 
 const page=(items:unknown[]=[])=>({items,limit:25,offset:0,has_more:false})
+
+describe('screening outcome',()=>{
+  const at='2025-12-01T00:00:00Z'
+  it('never presents an aborted, skipped, failed or missing scan as clean',()=>{
+    expect(screeningText({outcome:'completed',detail:null,finished_at:at})).toContain('All candidate cohorts were screened')
+    expect(screeningText({outcome:'completed_with_skips',detail:null,finished_at:at})).toContain('not screened')
+    expect(screeningText({outcome:'aborted',detail:'cohort_cap_exceeded',finished_at:at})).toContain('none were screened')
+    expect(screeningText({outcome:'failed',detail:'TimeoutError',finished_at:at})).toContain('Coverage is unknown')
+    expect(screeningText(undefined)).toContain('not a clean result')
+  })
+})
 
 describe('dashboard shell',()=>{
   it('requires a token and navigates with real API response shapes',async()=>{

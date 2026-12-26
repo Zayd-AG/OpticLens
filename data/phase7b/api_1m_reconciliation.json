@@ -1,0 +1,9 @@
+{
+  "attempts": 1755075,
+  "canonical_measurements": 1031507,
+  "window_canonical_measurements": 1000000,
+  "duplicate_deliveries": 723566,
+  "conflicts": 1,
+  "api_status": "available",
+  "reconciled": true
+}

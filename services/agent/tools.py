@@ -191,7 +191,10 @@ class ToolGateway:
 
     def _calibration_certification(self):
         now = _time(self.snapshot.incident.end)
-        signed = [c for c in self.snapshot.calibrations if c.get("signed_off_at")]
+        metric_ids = {str(c["id"]) for c in self.snapshot.certificates
+                      if c.get("metric_code") == self.snapshot.incident.metric_code}
+        signed = [c for c in self.snapshot.calibrations if c.get("signed_off_at")
+                  and str(c.get("reference_id")) in metric_ids]
         latest = signed[0] if signed else None
         cert = next((c for c in self.snapshot.certificates
                      if latest and str(c["id"]) == str(latest["reference_id"])), None)

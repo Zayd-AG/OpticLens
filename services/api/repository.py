@@ -14,7 +14,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .workflow import transition, validate_evidence
-from .calibration import certification_status, validate_schedule
+from .calibration import aggregate_certification, validate_schedule
 
 
 class Missing(LookupError):
@@ -185,6 +185,14 @@ class Repository:
                     raise ValueError("investigation must be open or resolved")
                 if not action_code or len(action_code) > 80:
                     raise ValueError("invalid action code")
+                cur.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))",
+                            (f"maintenance:{investigation_id}:{action_code}",))
+                existing = cur.execute("""SELECT * FROM maintenance_tasks WHERE
+                    investigation_id=%s AND action_code=%s AND
+                    status IN ('proposed','approved','in_progress') FOR UPDATE""",
+                    (investigation_id,action_code)).fetchone()
+                if existing:
+                    return existing
                 new_id = uuid.uuid4()
                 row = cur.execute("""INSERT INTO maintenance_tasks
                     (id,instrument_id,investigation_id,action_code,due_at)
@@ -260,10 +268,13 @@ class Repository:
                 signed_off_at FROM calibration_events WHERE instrument_id=%s
                 ORDER BY performed_at DESC LIMIT 100""", (instrument_id,)).fetchall()
             ids = [x["reference_id"] for x in calibrations]
-            certificates = cur.execute("""SELECT id,valid_from,valid_to FROM reference_artefacts
+            certificates = cur.execute("""SELECT id,metric_code,valid_from,valid_to FROM reference_artefacts
                 WHERE id=ANY(%s)""", (ids,)).fetchall() if ids else []
-            return certification_status(calibrations, certificates,
-                                        datetime.now(timezone.utc), alert_days)
+            needed = cur.execute("""SELECT metric_code FROM instrument_reference_tolerances
+              WHERE instrument_id=%s""",(instrument_id,)).fetchall()
+            return aggregate_certification(calibrations, certificates,
+                                           {x["metric_code"] for x in needed},
+                                           datetime.now(timezone.utc), alert_days)
 
     def create_availability(self, operator_id: uuid.UUID, start: datetime, end: datetime,
                             allowed: set[uuid.UUID], actor: uuid.UUID | None,

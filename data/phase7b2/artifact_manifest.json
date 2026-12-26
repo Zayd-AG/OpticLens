@@ -1,0 +1,14 @@
+{
+  "scope": "Phase 7B.2 new synthetic artifacts and reproducibility inputs; original frozen manifests unchanged",
+  "sha256": {
+    "data/phase7b2/api_1m_cold16.json": "264e1168604e4305a02758354ba05e1cc87ffa8026d29a1279954586a3f449be",
+    "data/phase7b2/api_1m_mixed.json": "ad6c84da1787b2dbf127507228d5bb30df7fe242957d5a2261b3567253a05fd3",
+    "data/phase7b2/identity_real_stack.json": "f3949a1cec01548425caba619a76e5e16a88838e7ad3514d248c8facb2ed5a29",
+    "data/phase7b2/reconciliation.json": "b47f41b440f5de38417a4baf2578f4e23e4bc35e1b9834c0d555946db873b65d",
+    "data/phase7b2/worker_faults.json": "70a90a6f3d69085e2bdf7dae0cdb620a42cb1d814d2f48d8e81af6e310191df4",
+    "infra/clickhouse/migrations/005_material_identity.sql": "c08865c193ac399ee076f2d7f6e86f0c430972d1b662470636e8d5d40da25dbe",
+    "scripts/check_phase7b2_identity.py": "1dd0451c3341bd01b183fc5b2fde7f9925e2d1410b282648a8af017b51c829c3",
+    "scripts/check_phase7b2_worker_faults.py": "c8f2eca6c73a25f1f873321d1561440948f4e28c07232b7228aaea888805aaf2",
+    "scripts/seed_phase7b2_scale.py": "b106476bf23cd5a888ffe3512b0f56342b898215789756b3ff7a16accf6d2c98"
+  }
+}

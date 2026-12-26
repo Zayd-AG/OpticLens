@@ -6,14 +6,21 @@ delegate to the Phase 3 implementations; this module does not fit new models.
 from __future__ import annotations
 
 import json
+import logging
 import os
+import threading
+import time
 import uuid
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from http.client import HTTPException as HTTPProtocolError
 from statistics import mean
 from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
@@ -25,11 +32,24 @@ from services.analysis.gauge import crossed_anova
 from services.analysis.improved import cusum, reference_residuals
 from services.analysis.spc import fit_individuals, screen
 from services.analysis.environment import regress
-from .calibration import certification_status
+from .calibration import aggregate_certification
 from .app import Principal, principal, repo, require
 from .repository import Missing, Repository, _jsonable
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
+log = logging.getLogger(__name__)
+_ingestion_lock = threading.Lock()
+# ClickHouse error codes that mean "cannot serve now", not "the query is wrong":
+# TIMEOUT_EXCEEDED, TOO_MANY_SIMULTANEOUS_QUERIES, SOCKET_TIMEOUT, NETWORK_ERROR.
+_CH_UNAVAILABLE_CODES = frozenset({"159", "202", "209", "210"})
+
+
+class WarehouseUnavailable(ConnectionError):
+    """ClickHouse could not be reached or could not serve; the API maps this to 503.
+
+    A query that ClickHouse rejects stays an HTTPError, so an application bug
+    is still reported as 500.
+    """
 
 
 class Window(BaseModel):
@@ -70,13 +90,31 @@ def _ch(query: str, params: dict, timeout: int = 8) -> list[dict]:
         data=(query + " FORMAT JSONEachRow").encode(),
         headers={"X-ClickHouse-User": os.getenv("CLICKHOUSE_USER", "optitrace"),
                  "X-ClickHouse-Key": os.getenv("CLICKHOUSE_PASSWORD", "")})
-    with urlopen(request, timeout=timeout + 2) as response:
-        return [json.loads(line) for line in response.read().splitlines()]
+    try:
+        with urlopen(request, timeout=timeout + 2) as response:
+            body = response.read()
+    except HTTPError as exc:
+        code = exc.headers.get("X-ClickHouse-Exception-Code") if exc.headers else None
+        if exc.code in {502, 503, 504} or code in _CH_UNAVAILABLE_CODES:
+            raise WarehouseUnavailable("analytical warehouse unavailable") from exc
+        raise
+    except (OSError, HTTPProtocolError) as exc:  # URLError and TimeoutError are OSErrors
+        raise WarehouseUnavailable("analytical warehouse unavailable") from exc
+    return [json.loads(line) for line in body.splitlines()]
 
 
 def _pg(db: Repository, query: str, params: tuple = ()) -> list[dict]:
     with db._connect() as conn:
         return _jsonable(conn.execute(query, params).fetchall())
+
+
+def _screening_status(db: Repository) -> dict:
+    """Last automatic scan outcome, so no reports is not read as nothing found."""
+    try:
+        rows = _pg(db, "SELECT outcome,detail,finished_at FROM anomaly_scan_status")
+    except psycopg.errors.UndefinedTable:  # migration 011 not applied
+        rows = []
+    return rows[0] if rows else {"outcome": "not_recorded", "detail": None, "finished_at": None}
 
 
 def _where(scope: list[str], column: str = "factory_id") -> str:
@@ -153,7 +191,8 @@ def overview(factory_id: uuid.UUID | None = None, start: datetime | None = None,
                      "invalid_attempts": None}
     return {"scope": {"factory_id": str(factory_id) if factory_id else None,
                        "start": begin, "end": stop}, "operational": items,
-            "recent_anomalies": anomalies, "ingestion": ingestion,
+            "recent_anomalies": anomalies, "anomaly_screening": _screening_status(db),
+            "ingestion": ingestion,
             "ingestion_window": "last_24_hours", "generated_at": datetime.now(timezone.utc).isoformat()}
 
 
@@ -207,7 +246,7 @@ def measurements(instrument_id: uuid.UUID, metric_code: str = Query(..., max_len
     instrument = _instrument(db, instrument_id, caller)
     begin, stop = _window(start, end)
     rows = _ch("""SELECT measurement_id,device_time,product_id,lot_id,metric_code,value_normalized value,
-      canonical_unit unit,reference_id,delivery_attempts FROM optitrace.canonical_measurements_v1
+      canonical_unit unit,reference_id,delivery_attempts FROM optitrace.canonical_measurements_v2
       WHERE instrument_id={instrument:UUID} AND factory_id={factory:String} AND metric_code={metric:String}
       AND device_time>=parseDateTime64BestEffort({start:String}) AND device_time<parseDateTime64BestEffort({end:String})
       ORDER BY device_time DESC,measurement_id LIMIT {limit:UInt32} OFFSET {offset:UInt32}""",
@@ -241,7 +280,7 @@ def batch_quality(batch_id: uuid.UUID, start: datetime | None = None, end: datet
     factory_code = _pg(db,"SELECT code FROM factories WHERE id=%s",(batch[0]["factory_id"],))[0]["code"]
     rows = _ch("""SELECT metric_code,canonical_unit unit,count() n,avg(value_normalized) mean,
       min(value_normalized) min,max(value_normalized) max,max(device_time) data_through
-      FROM optitrace.canonical_measurements_v1 WHERE factory_id={factory:String} AND lot_id={lot:String}
+      FROM optitrace.canonical_measurements_v2 WHERE factory_id={factory:String} AND lot_id={lot:String}
       AND device_time>=parseDateTime64BestEffort({start:String}) AND device_time<parseDateTime64BestEffort({end:String})
       GROUP BY metric_code,canonical_unit ORDER BY metric_code LIMIT 100""",
       {"factory": factory_code, "lot": batch[0]["batch_code"], "start": begin, "end": stop})
@@ -259,7 +298,7 @@ def references(instrument_id: uuid.UUID, metric_code: str = Query(..., max_lengt
        FROM reference_artefacts r JOIN metrics m ON m.code=r.metric_code WHERE r.metric_code=%s
        AND r.valid_from<%s AND r.valid_to>%s LIMIT 100""", (metric_code, stop, begin))
     rows = _ch("""SELECT measurement_id,instrument_id,metric_code,canonical_unit unit,reference_id,device_time,
-      value_normalized value_decimal,ambient_temp_c FROM optitrace.canonical_analysis_v1
+      value_normalized value_decimal,ambient_temp_c FROM optitrace.canonical_analysis_v3
       WHERE instrument_id={instrument:UUID} AND factory_id={factory:String} AND metric_code={metric:String}
       AND isNotNull(reference_id) AND device_time>=parseDateTime64BestEffort({start:String})
       AND device_time<parseDateTime64BestEffort({end:String}) ORDER BY device_time DESC LIMIT 500""",
@@ -283,11 +322,17 @@ def statistics(instrument_id: uuid.UUID, metric_code: str = Query(..., max_lengt
     item = _instrument(db, instrument_id, caller)
     begin, stop = _window(start, end)
     rows = _ch("""SELECT measurement_id,device_time,value_normalized value,canonical_unit unit,product_id,lot_id,
-      operator_id,ambient_temp_c FROM optitrace.canonical_analysis_v1 WHERE instrument_id={instrument:UUID}
+      operator_id,ambient_temp_c FROM optitrace.canonical_analysis_v3 WHERE instrument_id={instrument:UUID}
       AND factory_id={factory:String} AND metric_code={metric:String} AND isNull(reference_id)
       AND device_time>=parseDateTime64BestEffort({start:String}) AND device_time<parseDateTime64BestEffort({end:String})
-      ORDER BY device_time,measurement_id LIMIT 1000""", {"instrument": str(instrument_id),
+      ORDER BY device_time DESC,measurement_id DESC LIMIT 1001""", {"instrument": str(instrument_id),
       "factory": item["factory_code"], "metric": metric_code, "start": begin, "end": stop})
+    if len(rows) > 1000:
+        return {"status":"bounded_cohort","n_at_least":len(rows),
+                "reason":"more than 1000 readings; narrow the time range",
+                "scope":{"start":begin,"end":stop},"control":None,"ewma":None,
+                "cusum":None,"environment":None,"points":[],"limitations":["analysis refused to truncate readings"]}
+    rows.reverse()
     values = [float(x["value"]) for x in rows]
     result = {"n": len(values), "unit": rows[0]["unit"] if rows else None,
               "data_through": rows[-1]["device_time"] if rows else None,
@@ -336,7 +381,7 @@ def process_capability(instrument_id: uuid.UUID, metric_code: str = Query(..., m
     scope = {"start": begin, "end": stop, "instrument_id": str(instrument_id),
              "metric_code": metric_code}
     rows = _ch("""SELECT measurement_id,device_time,value_normalized value,
-      canonical_unit unit,recipe_id FROM optitrace.canonical_analysis_v2
+      canonical_unit unit,recipe_id FROM optitrace.canonical_analysis_v3
       WHERE instrument_id={instrument:UUID} AND factory_id={factory:String}
       AND metric_code={metric:String} AND isNull(reference_id)
       AND device_time>=parseDateTime64BestEffort({start:String})
@@ -368,8 +413,17 @@ def process_capability(instrument_id: uuid.UUID, metric_code: str = Query(..., m
         return {**base, "specification": spec, "reason": "recorded stable baseline period unavailable"}
     cutoff = reports[0]["baseline_end"]
     baseline = [float(x["value"]) for x in rows if x["device_time"].replace(" ","T") < cutoff.replace(" ","T")]
-    values = [float(x["value"]) for x in rows]
-    result = capability(values, baseline,
+    current = [float(x["value"]) for x in rows if x["device_time"].replace(" ","T") >= cutoff.replace(" ","T")]
+    if len(current) < 8:
+        return {**base,"baseline_end":cutoff,"specification":spec,
+                "reason":"at least 8 readings after the stable baseline are required"}
+    # The cumulative stability screen has not been validated for long windows.
+    # This bounds the operational claim without changing the accepted formula.
+    if len(rows) > 100:
+        return {**base,"status":"unsupported_scope","baseline_end":cutoff,
+                "specification":spec,
+                "reason":"capability stability screening is unvalidated above 100 readings; narrow the window"}
+    result = capability(current, baseline,
                         lower=float(spec["lower_limit"]) if spec["lower_limit"] is not None else None,
                         upper=float(spec["upper_limit"]) if spec["upper_limit"] is not None else None)
     return {**base, "status": result.status, "reason": result.reason,
@@ -411,11 +465,14 @@ def gauge(instrument_id: uuid.UUID, metric_code: str = Query(..., max_length=100
     item = _instrument(db, instrument_id, caller)
     begin, stop = _window(start, end)
     rows = _ch("""SELECT product_id,operator_id,value_normalized value,canonical_unit unit
-      FROM optitrace.canonical_analysis_v1 WHERE instrument_id={instrument:UUID} AND factory_id={factory:String}
+      FROM optitrace.canonical_analysis_v3 WHERE instrument_id={instrument:UUID} AND factory_id={factory:String}
       AND metric_code={metric:String} AND isNotNull(product_id) AND isNotNull(operator_id) AND isNull(reference_id)
       AND device_time>=parseDateTime64BestEffort({start:String}) AND device_time<parseDateTime64BestEffort({end:String})
-      ORDER BY device_time LIMIT 5000""", {"instrument": str(instrument_id), "factory": item["factory_code"],
+      ORDER BY device_time LIMIT 5001""", {"instrument": str(instrument_id), "factory": item["factory_code"],
       "metric": metric_code, "start": begin, "end": stop})
+    if len(rows) > 5000:
+        return {"status":"bounded_cohort","reason":"more than 5000 gauge readings; narrow the time range",
+                "sample_size_at_least":len(rows),"result":None}
     try:
         result = asdict(crossed_anova([(str(x["product_id"]), str(x["operator_id"]), float(x["value"])) for x in rows]))
     except ValueError as exc:
@@ -433,30 +490,42 @@ def agreement(instrument_id: uuid.UUID, peer_id: uuid.UUID, metric_code: str = Q
     if item["factory_id"] != peer["factory_id"]:
         raise ValueError("matched instruments must share a factory")
     begin, stop = _window(start, end)
-    rows = _ch("""SELECT instrument_id,product_id,value_normalized value,canonical_unit unit FROM optitrace.canonical_analysis_v1
+    rows = _ch("""SELECT instrument_id,product_id,device_time,value_normalized value,canonical_unit unit FROM optitrace.canonical_analysis_v3
       WHERE factory_id={factory:String} AND metric_code={metric:String} AND instrument_id IN ({left:UUID},{right:UUID})
       AND isNotNull(product_id) AND isNull(reference_id) AND device_time>=parseDateTime64BestEffort({start:String})
-      AND device_time<parseDateTime64BestEffort({end:String}) ORDER BY device_time LIMIT 10000""",
+      AND device_time<parseDateTime64BestEffort({end:String}) ORDER BY device_time LIMIT 10001""",
       {"factory": item["factory_code"], "metric": metric_code, "left": str(instrument_id),
        "right": str(peer_id), "start": begin, "end": stop})
-    pairs: dict[str, dict[str, float]] = {}
+    if len(rows) > 10000:
+        return {"status":"bounded_cohort","reason":"more than 10000 agreement readings; narrow the time range",
+                "sample_size_at_least":len(rows),"result":None}
+    pairs: dict[str, dict[str, dict]] = {}
     for row in rows:
-        pairs.setdefault(row["product_id"], {})[row["instrument_id"]] = float(row["value"])
-    matched = [(p[str(instrument_id)], p[str(peer_id)]) for p in pairs.values()
-               if str(instrument_id) in p and str(peer_id) in p]
+        pairs.setdefault(row["product_id"], {})[row["instrument_id"]] = row
+    matched = []
+    excluded_distant = 0
+    for part in pairs.values():
+        if str(instrument_id) not in part or str(peer_id) not in part:
+            continue
+        left, right = part[str(instrument_id)], part[str(peer_id)]
+        left_at = datetime.fromisoformat(left["device_time"].replace(" ","T").replace("Z","+00:00"))
+        right_at = datetime.fromisoformat(right["device_time"].replace(" ","T").replace("Z","+00:00"))
+        if abs(left_at-right_at) > timedelta(hours=1):
+            excluded_distant += 1
+            continue
+        matched.append((float(left["value"]), float(right["value"])))
     if len(matched) < 3:
-        return {"status": "insufficient_pairs", "n": len(matched)}
+        return {"status": "insufficient_pairs", "n": len(matched),
+                "excluded_temporally_distant":excluded_distant,"maximum_pair_gap_minutes":60}
     return {"status": "available", "result": asdict(matched_agreement(matched)),
-            "unit": rows[0]["unit"], "pairs": matched[:200]}
+            "unit": rows[0]["unit"], "pairs": matched[:200],
+            "excluded_temporally_distant":excluded_distant,"maximum_pair_gap_minutes":60}
 
 
-@router.get("/ingestion")
-def ingestion(factory_id: uuid.UUID | None = None, start: datetime | None = None,
-              end: datetime | None = None, caller: Principal = Depends(principal),
-              db: Repository = Depends(repo)):
-    require(caller, "viewer")
-    begin, stop = _window(start, end)
-    scope = _codes(db, _scope(factory_id, caller))
+@lru_cache(maxsize=64)
+def _ingestion_data(begin: str, stop: str, scoped: tuple[str, ...], bucket: int) -> dict:
+    """Cache a warehouse snapshot briefly; the caller coalesces concurrent reads."""
+    scope = list(scoped)
     condition = _where(scope)
     try:
         rows = _ch("""SELECT count() attempts,uniqExact(attempt_id) unique_attempts,
@@ -467,8 +536,8 @@ def ingestion(factory_id: uuid.UUID | None = None, start: datetime | None = None
           max(ingested_at) last_ingest FROM optitrace.measurement_attempts
           WHERE ingested_at>=parseDateTime64BestEffort({start:String}) AND ingested_at<parseDateTime64BestEffort({end:String})"""
           + condition, {"start": begin, "end": stop, "factories": scope})
-        conflicts = (_ch("SELECT count() n FROM optitrace.measurement_conflicts_v1", {})[0]["n"]
-                     if not scope else _ch("""SELECT count() n FROM optitrace.measurement_conflicts_v1
+        conflicts = (_ch("SELECT count() n FROM optitrace.measurement_conflicts_v2", {})[0]["n"]
+                     if not scope else _ch("""SELECT count() n FROM optitrace.measurement_conflicts_v2
                        WHERE measurement_id IN (SELECT measurement_id FROM optitrace.measurement_attempts
                        WHERE factory_id IN ({factories:Array(String)}))""",{"factories":scope})[0]["n"])
         reasons = _ch("""SELECT reason,count() n FROM (SELECT arrayJoin(validation_reasons) reason
@@ -480,9 +549,19 @@ def ingestion(factory_id: uuid.UUID | None = None, start: datetime | None = None
           countIf(isNull(operator_id)) missing_operator,
           countIf(isNull(lot_id) AND isNull(reference_id)) missing_batch,
           countIf(isNull(ambient_temp_c)) missing_environment
-          FROM optitrace.canonical_analysis_v1 WHERE
-          device_time>=parseDateTime64BestEffort({start:String}) AND
-          device_time<parseDateTime64BestEffort({end:String})""" + condition,
+          FROM (SELECT any(operator_id) operator_id,any(lot_id) lot_id,
+            any(reference_id) reference_id,any(ambient_temp_c) ambient_temp_c,
+            any(device_time) device_time,any(factory_id) factory_id
+            FROM optitrace.material_attempts_v2 WHERE measurement_id IN (
+              SELECT DISTINCT measurement_id FROM optitrace.measurement_attempts
+              WHERE validation_version=1 AND isNotNull(measurement_id)
+              AND device_time>=parseDateTime64BestEffort({start:String})
+              AND device_time<parseDateTime64BestEffort({end:String})""" + condition + """
+            ) GROUP BY measurement_id
+            HAVING uniqExact(material_key_v2)=1
+            AND uniqExact(validation_status)=1 AND any(validation_status)='valid')
+          WHERE device_time>=parseDateTime64BestEffort({start:String})
+          AND device_time<parseDateTime64BestEffort({end:String})""" + condition,
           {"start":begin,"end":stop,"factories":scope})[0]
         drift = _ch("""SELECT countIf(arrayExists(x -> x IN
           ('unsupported_schema_version','missing_required_field','unexpected_null',
@@ -496,13 +575,26 @@ def ingestion(factory_id: uuid.UUID | None = None, start: datetime | None = None
         data = {"status": "available", **rows[0], "quarantine_reasons": reasons,
                 "duplicate_attempts": rows[0]["attempts"] - rows[0]["unique_attempts"],
                 "conflicts_global": conflicts,"metadata_completeness":metadata,
-                "schema_drift":drift}
-    except Exception:
-        data = {"status": "unavailable", "attempts": None, "unique_attempts": None,
-                "invalid_attempts": None, "duplicate_attempts": None, "conflicts_global": None,
-                "duplicate_deliveries":None,"late_attempts":None,
-                "last_ingest": None,"quarantine_reasons": [],
-                "metadata_completeness":None,"schema_drift":None}
+                "schema_drift":drift,"snapshot_at":datetime.now(timezone.utc).isoformat()}
+    except (URLError, TimeoutError, OSError) as exc:
+        log.warning("ingestion warehouse unavailable: %s",type(exc).__name__)
+        raise HTTPException(503,"analytical warehouse unavailable") from exc
+    return data
+
+
+@router.get("/ingestion")
+def ingestion(factory_id: uuid.UUID | None = None, start: datetime | None = None,
+              end: datetime | None = None, caller: Principal = Depends(principal),
+              db: Repository = Depends(repo)):
+    require(caller, "viewer")
+    # A bounded default window must share one key across concurrent requests.
+    # Explicit end times retain their exact semantics.
+    bucket = int(time.time() // 15)
+    aligned_end = end or datetime.fromtimestamp(bucket * 15, timezone.utc)
+    begin, stop = _window(start, aligned_end)
+    scope = _codes(db, _scope(factory_id, caller))
+    with _ingestion_lock:
+        data = _ingestion_data(begin, stop, tuple(scope), bucket)
     return {"warehouse": data, "collector_backlog": {"status": "unavailable"},
             "stream_lag": {"status": "unavailable"}, "processing_failures": {"status": "unavailable"},
             "scope": {"factory_id": str(factory_id) if factory_id else None, "start": begin, "end": stop}}
@@ -553,29 +645,32 @@ def calibration(factory_id: uuid.UUID | None = None, alert_days: int = Query(30,
     require(caller,"viewer")
     ids=[uuid.UUID(x) for x in _scope(factory_id,caller)] or None
     with db._connect() as conn:
-        rows=conn.execute("""SELECT i.id,i.serial,i.factory_id,c.id calibration_id,c.reference_id,
-          c.performed_at,c.result,c.signed_off_at,r.id certificate_id,r.valid_from,r.valid_to
-          FROM instruments i LEFT JOIN LATERAL (
-            SELECT id,reference_id,performed_at,result,signed_off_at FROM calibration_events
-            WHERE instrument_id=i.id AND signed_off_at IS NOT NULL ORDER BY performed_at DESC LIMIT 1
-          ) c ON true LEFT JOIN reference_artefacts r ON r.id=c.reference_id
+        rows=conn.execute("""SELECT i.id,i.serial,i.factory_id FROM instruments i
           WHERE (%s::uuid[] IS NULL OR i.factory_id=ANY(%s::uuid[]))
-          ORDER BY r.valid_to ASC NULLS LAST,i.serial LIMIT %s OFFSET %s""",
+          ORDER BY i.serial,i.id LIMIT %s OFFSET %s""",
           (ids,ids,limit+1,offset)).fetchall()
+        selected=[row["id"] for row in rows[:limit]]
+        calibrations=conn.execute("""SELECT id,instrument_id,reference_id,performed_at,result,
+          signed_off_at FROM calibration_events WHERE instrument_id=ANY(%s::uuid[])
+          AND signed_off_at IS NOT NULL ORDER BY performed_at DESC""",(selected,)).fetchall() if selected else []
+        certificate_ids=list({row["reference_id"] for row in calibrations})
+        certificates=conn.execute("""SELECT id,metric_code,valid_from,valid_to FROM reference_artefacts
+          WHERE id=ANY(%s::uuid[])""",(certificate_ids,)).fetchall() if certificate_ids else []
+        needed=conn.execute("""SELECT instrument_id,metric_code FROM instrument_reference_tolerances
+          WHERE instrument_id=ANY(%s::uuid[])""",(selected,)).fetchall() if selected else []
     now=datetime.now(timezone.utc)
     items=[]
-    for row in rows:
-        calibration_row=({"id":row["calibration_id"],"reference_id":row["reference_id"],
-                          "performed_at":row["performed_at"],"result":row["result"],
-                          "signed_off_at":row["signed_off_at"]} if row["calibration_id"] else None)
-        certificate_row=({"id":row["certificate_id"],"valid_from":row["valid_from"],
-                          "valid_to":row["valid_to"]} if row["certificate_id"] else None)
-        result=certification_status([calibration_row] if calibration_row else [],
-                                    [certificate_row] if certificate_row else [],now,alert_days)
+    for row in rows[:limit]:
+        selected_cal=[x for x in calibrations if x["instrument_id"]==row["id"]]
+        selected_refs={x["reference_id"] for x in selected_cal}
+        selected_certs=[x for x in certificates if x["id"] in selected_refs]
+        required={x["metric_code"] for x in needed if x["instrument_id"]==row["id"]}
+        result=aggregate_certification(selected_cal,selected_certs,required,now,alert_days)
         items.append({"instrument_id":str(row["id"]),"serial":row["serial"],
-                      "factory_id":str(row["factory_id"]),"last_calibration_at":row["performed_at"].isoformat()
-                      if row["performed_at"] else None,**result})
-    return _page(items,limit,offset)
+                      "factory_id":str(row["factory_id"]),
+                      "last_calibration_at":selected_cal[0]["performed_at"].isoformat()
+                      if selected_cal else None,**result})
+    return Page(items=items,limit=limit,offset=offset,has_more=len(rows)>limit)
 
 
 @router.get("/technicians", response_model=Page)

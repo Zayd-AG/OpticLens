@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import logging
 import secrets
 import uuid
 from dataclasses import asdict, dataclass
@@ -18,12 +19,13 @@ import psycopg
 
 from .repository import Conflict, Forbidden, Missing, Repository
 from .workflow import InvalidTransition, deterministic_draft
-from services.agent.investigate import deterministic, run_model
+from services.agent.investigate import deterministic
 from services.agent.hybrid import run_hybrid
 from services.agent.providers import from_environment
 from services.agent.tools import Incident, load_snapshot
 
 app = FastAPI(title="OptiTrace workflow", version="0.1.0")
+log = logging.getLogger(__name__)
 
 
 def _error(request: Request, status: int, code: str, message: str):
@@ -100,9 +102,13 @@ async def trace_and_errors(request: Request, call_next):
             status, code, message = 409, "conflict", "technician schedule overlaps existing entry"
         elif isinstance(exc, (ValueError, InvalidTransition)):
             status, code, message = 422, "invalid_request", str(exc)
-        else:
-            # Never disclose DSNs or SQL details in an API response.
+        elif isinstance(exc, (psycopg.OperationalError, psycopg.InterfaceError,
+                              ConnectionError, TimeoutError)):
             status, code, message = 503, "dependency_unavailable", "workflow dependency unavailable"
+            log.warning("request %s dependency failure: %s", request.state.request_id, type(exc).__name__)
+        else:
+            status, code, message = 500, "internal_error", "internal application error"
+            log.error("request %s internal failure: %s", request.state.request_id, type(exc).__name__)
         response = JSONResponse({"error": {"code": code, "message": message,
                                             "request_id": str(request.state.request_id)}}, status_code=status)
     response.headers["X-Request-ID"] = str(request.state.request_id)
@@ -232,8 +238,8 @@ def agent_report(investigation_id: uuid.UUID, body: AgentReportRequest,
                  request: Request, caller: Principal = Depends(principal),
                  db: Repository = Depends(repo)):
     require(caller, "investigator")
-    if body.method not in {"deterministic_rule", "fixed_summary_llm", "tool_calling_llm", "hybrid"}:
-        raise ValueError("unknown investigation method")
+    if body.method not in {"deterministic_rule", "hybrid"}:
+        raise ValueError("operational investigation method must preserve deterministic attribution")
     inv = db.get_investigation(investigation_id, set(caller.factories))
     report = db.get_report(uuid.UUID(inv["anomaly_report_id"]), set(caller.factories))
     incident = Incident(str(report["id"]), str(inv["factory_id"]),
@@ -251,9 +257,7 @@ def agent_report(investigation_id: uuid.UUID, body: AgentReportRequest,
         payload["hybrid_error_message"] = hybrid.error_message
         payload["deterministic_cause_code"] = hybrid.deterministic_report.ranked_hypotheses[0]["cause_code"]
     else:
-        result = deterministic(snapshot) if provider is None else run_model(
-            snapshot, provider, tool_calling=body.method == "tool_calling_llm")
-        payload = asdict(result)
+        payload = asdict(deterministic(snapshot))
     return db.save_agent_report(investigation_id, payload,
         provider.config.provider if provider else None, set(caller.factories),
         caller.actor, request_id(request))

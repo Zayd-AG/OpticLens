@@ -27,7 +27,37 @@ def percentile(values: list[float], q: float) -> float | None:
     return round(values[lo]+(values[min(lo+1,len(values)-1)]-values[lo])*(at-lo),3)
 
 
-async def api_run(base: str, token: str) -> dict:
+def functional_result(path: str, status: int, body: object) -> tuple[bool, str | None]:
+    """HTTP success alone does not establish a usable dashboard result."""
+    if status != 200:
+        return False, "http_error"
+    if not isinstance(body, dict):
+        return False, "invalid_schema"
+    if path == '/dashboard/ingestion':
+        warehouse = body.get('warehouse')
+        if not isinstance(warehouse, dict) or warehouse.get('status') != 'available':
+            return False, "warehouse_unavailable"
+        if not all(isinstance(warehouse.get(key), (int, float)) for key in
+                   ('attempts', 'unique_attempts', 'invalid_attempts')):
+            return False, "missing_required_ingestion_fields"
+        if not isinstance(warehouse.get('metadata_completeness'), dict):
+            return False, "missing_metadata_summary"
+    elif path == '/dashboard/overview':
+        if not isinstance(body.get('operational'), dict):
+            return False, "missing_operational_summary"
+        ingestion = body.get('ingestion')
+        if not isinstance(ingestion, dict) or ingestion.get('status') != 'available':
+            return False, "overview_ingestion_unavailable"
+    elif path.startswith('/dashboard/instruments/'):
+        if 'id' not in body:
+            return False, "missing_instrument"
+    elif path.startswith('/dashboard/instruments') or path.startswith('/dashboard/calibration-alerts'):
+        if not isinstance(body.get('items'), list):
+            return False, "missing_page_items"
+    return True, None
+
+
+async def api_run(base: str, token: str, levels: tuple[int,...] = (1,4,16)) -> dict:
     headers={'Authorization':'Bearer '+token}
     async with httpx.AsyncClient(base_url=base,headers=headers,timeout=20.0) as client:
         factories=(await client.get('/dashboard/factories')).json()['items']
@@ -38,7 +68,7 @@ async def api_run(base: str, token: str) -> dict:
             paths.append('/dashboard/instruments/'+str(instruments[0]['id']))
         result={'factories':len(factories),'sample_instrument_id':str(instruments[0]['id']) if instruments else None,
                 'paths':paths,'levels':{}}
-        for concurrency in (1,4,16):
+        for concurrency in levels:
             semaphore=asyncio.Semaphore(concurrency)
             observations=[]
             async def request(i: int):
@@ -47,9 +77,15 @@ async def api_run(base: str, token: str) -> dict:
                     started=time.perf_counter()
                     try:
                         response=await client.get(path)
+                        try:
+                            body=response.json()
+                        except ValueError:
+                            body=None
+                        functional, reason=functional_result(path,response.status_code,body)
                         observations.append({'path':path,'status':response.status_code,
                           'ms':round((time.perf_counter()-started)*1000,3),
-                          'bytes':len(response.content)})
+                          'bytes':len(response.content), 'functional_success':functional,
+                          'functional_failure_reason':reason})
                     except Exception as exc:
                         observations.append({'path':path,'error':type(exc).__name__,
                           'ms':round((time.perf_counter()-started)*1000,3)})
@@ -61,6 +97,9 @@ async def api_run(base: str, token: str) -> dict:
               'requests_per_second':round(len(observations)/elapsed,3),'p50_ms':percentile(times,.5),
               'p95_ms':percentile(times,.95),'p99_ms':percentile(times,.99),
               'non_200':sum(x.get('status')!=200 for x in observations),
+              'http_successes':sum(x.get('status')==200 for x in observations),
+              'functional_successes':sum(x.get('functional_success') is True for x in observations),
+              'functional_failures':sum(x.get('functional_success') is not True for x in observations),
               'observations':observations}
         return result
 
@@ -99,7 +138,10 @@ def ollama_run(base: str) -> dict:
         try:
             reply=post('/api/chat',{'model':'qwen3:14b','stream':False,'messages':[
                 {'role':'user','content':prompt}],
-                'options':{'temperature':0,'num_ctx':8192,'num_predict':256}},timeout=300)
+                'think':False,
+                'options':{'temperature':0,
+                           'num_ctx':int(os.getenv('OPTITRACE_MODEL_CONTEXT_TOKENS','8192')),
+                           'num_predict':int(os.getenv('OPTITRACE_MODEL_MAX_OUTPUT_TOKENS','1024'))}},timeout=300)
             elapsed=time.perf_counter()-started
             result['runs'].append({'status':'completed','wall_seconds':round(elapsed,3),
                 'prompt_eval_count':reply.get('prompt_eval_count'),'eval_count':reply.get('eval_count'),
@@ -109,6 +151,9 @@ def ollama_run(base: str) -> dict:
                 'tokens_per_second':round(reply['eval_count']/(reply['eval_duration']/1e9),3)
                     if reply.get('eval_count') and reply.get('eval_duration') else None,
                 'output_chars':len(reply.get('message',{}).get('content','')),
+                'reasoning_chars':len(reply.get('message',{}).get('thinking','')),
+                'done_reason':reply.get('done_reason'),
+                'think':False,
                 'gpu_before':before,'gpu_after':gpu_probe()})
         except Exception as exc:
             result['runs'].append({'status':'failed','error_type':type(exc).__name__,

@@ -37,7 +37,7 @@ def canonical_rows(url: str, user: str, password: str, factory: str, metric: str
     # String parameters are bound by ClickHouse, not interpolated into SQL.
     query = """SELECT measurement_id, instrument_id, factory_id, device_time,
         product_id, lot_id, metric_code, value_normalized, canonical_unit, reference_id
-        FROM optitrace.canonical_measurements_v1
+        FROM optitrace.canonical_measurements_v2
         WHERE factory_id = {factory:String} AND metric_code = {metric:String}
           AND device_time >= parseDateTime64BestEffort({start:String})
           AND device_time < parseDateTime64BestEffort({end:String})
@@ -80,7 +80,7 @@ def canonical_analysis_rows(url: str, user: str, password: str, factory: str,
     query = """SELECT measurement_id, instrument_id, factory_id, device_time,
         product_id, lot_id, metric_code, value_normalized, canonical_unit,
         reference_id, operator_id, ambient_temp_c
-        FROM optitrace.canonical_analysis_v1
+        FROM optitrace.canonical_analysis_v3
         WHERE factory_id={factory:String}
           AND device_time >= parseDateTime64BestEffort({start:String})
           AND device_time < parseDateTime64BestEffort({end:String})

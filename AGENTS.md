@@ -92,8 +92,11 @@ accepted with the genuine Phase 5 source archive as the initial Git commit
 and the current accepted Phase 5B/6 source as the second import commit.
 The four isolated Compose migration checks passed during the supplemental
 Phase 5B benchmark gate. The owner accepted the Phase 7A independent audit in
-`docs/PHASE7_REVIEW.md`. Phase 7B requires a separate owner specification and
-authorization.
+`docs/PHASE7_REVIEW.md`. The owner accepted Phases 7B, 7B.2 and 7C, including
+the final corrections, on 2026-12-26 for a synthetic, local-first portfolio
+project. The decisions, limits and claims not to make are in
+`docs/PHASE7C_VERIFICATION.md`. Preserve both audit commits and every frozen
+evaluation and benchmark result, including unfavorable ones.
 
 ## Benchmarking rules
 
@@ -112,8 +115,10 @@ have been accepted for the synthetic MVP. The owner explicitly authorized
 Phase 5 dashboard implementation and accepted it for the synthetic MVP.
 Phase 5B was explicitly authorized and accepted for the synthetic MVP.
 Phase 6 and Phase 6B are owner-accepted for the synthetic local-stack
-scope. The Phase 7A audit is owner-accepted. Preserve its findings; no fix is
-authorized until the owner authorizes Phase 7B.
+scope. The Phase 7A audit and Phases 7B, 7B.2 and 7C are owner-accepted.
+Application development is frozen unless a confirmed release-blocking defect is
+found. Do not begin Phase 8, create a remote, push or publish without explicit
+owner authorization.
 
 ## Change discipline
 
