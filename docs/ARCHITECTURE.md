@@ -1,5 +1,15 @@
 # OptiTrace architecture
 
+## Accepted Phase 5B quality extensions — synthetic MVP
+
+The accepted Phase 5 source snapshot and SHA-256 manifest are the regression baseline. Phase 5B leaves Phase 3 and Phase 4 decision code and evaluation artifacts intact. The edge SQLite identity registry maps exact `(factory, source vendor, source station ID)` aliases to a registered canonical physical instrument ID. It stores the original source identifier and audited registration/conflict/resolution decisions. Unknown or ambiguous aliases quarantine; a matching spelling by itself never merges instruments. The raw V1 contract still ingests, while raw V2 carries nullable optional metadata and bounded source provenance. The stream normalizer validates the declared version before writing attempts; the original payload and quarantine reason survive incompatible changes.
+
+PostgreSQL owns engineering specification limits, instrument residual tolerances and a daily calibration alert ledger. ClickHouse retains canonical measurements and the additive recipe-aware analytical view `canonical_analysis_v2`. The FastAPI routes compose these inputs and call deterministic `services/analysis` functions; they do not implement separate statistical formulas. The existing PostgreSQL background worker runs the alert scan under a transaction advisory lock. Unique alert fingerprints, a run ledger and retry on partial source unavailability prevent duplicate alerts and allow restart recovery. This scan never changes maintenance approval state.
+
+The owner accepted Cp/Cpk, exact station identity normalization, missing metadata handling, schema validation, scheduled calibration alerts and dashboard reconciliation for the synthetic MVP. The reference forecast remains **experimental and read-only**. It uses chronological rolling-origin validation and returns an abstention for inadequate history, irregular cadence, abrupt change or an already measured tolerance breach. It does not classify confirmed drift, initiate maintenance or feed the deterministic scheduler. The frozen evaluation missed 14 of 27 eligible future tolerance crossings and abstained on 56 of 120 cases; preserve these limits. The retrospective change-point estimator remains an unsuccessful experimental diagnostic, excluded from operational decisions after a 30% synthetic clean false-alert rate. The dashboard shows data completeness, quarantine and schema incidents from canonical/attempt data, and marks unavailable measurements unavailable. Phase 5B does not add another service or data store. No further statistical or model tuning is authorized by this acceptance.
+
+Feature development for the synthetic MVP is complete. The accepted Phase 5 source archive, its SHA-256 manifest, prior evaluation artifacts, Phase 5B development diagnostic and frozen final evaluation are preserved. The owner subsequently authorized Phase 6 benchmarks; the four previously skipped isolated Compose migration checks passed during its supplemental Phase 5B validation gate. Performance and reliability results are documented in `PHASE6_REPORT.md` for owner review. Phase 6 has not been accepted, and the investigation worker outage remains a Phase 7 independent review finding without an implemented fix.
+
 ## Scope and design position
 
 OptiTrace is an independent, local-first engineering project. Its initial target is **1 million synthetic measurements from 80 instruments in 3 factories**; 10 million is a stretch evaluation target, not a performance claim. The platform must preserve offline measurements, distinguish measurement-system faults from product faults using independent evidence, and leave an auditable investigation trail. It is not an official Meta project.
@@ -51,7 +61,7 @@ tests/{unit,contract,integration,fault,evaluation}/
 .github/workflows/
 ```
 
-Phase 1 created the local `compose.yaml`, migrations, raw-event schema, simulator, configs, and tests. Phase 2 added `services/edge`, `services/stream`, the Spark Compose profile, derived event contracts, and fault tests. API, statistics, agent, and web packages remain future work. The implemented edge and stream currently import shared simulator identity/metric constants; extracting a standalone contracts package is a later compatibility task, since changing the namespace or metric table would alter identity/validation.
+Phase 1 created the local `compose.yaml`, migrations, raw-event schema, simulator, configs, and tests. Phase 2 added `services/edge`, `services/stream`, the Spark Compose profile, derived event contracts, and fault tests. Phases 3–5 implemented and accepted deterministic statistics, bounded agent investigation, and the operational API/dashboard for the synthetic MVP. Phase 5B adds the quality and forecast extensions below. The implemented edge and stream currently import shared simulator identity/metric constants; extracting a standalone contracts package is a later compatibility task, since changing the namespace or metric table would alter identity/validation.
 
 ## End-to-end data and identity
 
@@ -164,7 +174,8 @@ remain preserved.
 
 Phase 4 acceptance is limited to the local synthetic MVP and does not
 establish real factory accuracy or deployment readiness. The owner subsequently
-specified and accepted Phase 5 for the synthetic MVP; Phase 5B remains pending.
+specified and accepted Phases 5 and 5B for the synthetic MVP. Forecasting
+remains experimental and the change-point experiment is not operational.
 
 ## Phase 5 operational dashboard
 

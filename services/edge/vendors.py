@@ -8,7 +8,7 @@ import math
 import uuid
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
-from typing import Any
+from typing import Any, Callable
 
 from services.simulator.simulator import NAMESPACE
 
@@ -83,16 +83,18 @@ def normalize_value(metric: str, reading: Any, unit: str) -> tuple[str, str]:
 
 def source_fields(vendor: str, source: dict[str, Any]) -> dict[str, Any]:
     if vendor == VENDOR_A:
-        missing = [name for name in SOURCE_FIELDS_A if name not in source]
+        optional = {"operator_id", "lot_id", "ambient_temp_c"}
+        missing = [name for name in SOURCE_FIELDS_A if name not in source and name not in optional]
         if missing:
             raise ValueError(f"missing Aster fields: {','.join(missing)}")
-        if set(source) != set(SOURCE_FIELDS_A):
+        if set(source) - set(SOURCE_FIELDS_A) - {"firmware_revision"}:
             raise ValueError("unexpected Aster fields")
         return dict(source)
     if vendor == VENDOR_B:
         expected = {"factory", "instrument", "boot", "sequence", "cycle", "timestamp",
                     "part", "batch", "recipe", "operator", "measurement", "temperature_c"}
-        if set(source) != expected:
+        optional = {"batch", "operator", "temperature_c"}
+        if (expected - optional) - set(source) or set(source) - expected - {"firmware_revision"}:
             raise ValueError("Prism fields must match documented schema")
         if not isinstance(source["measurement"], dict) or set(source["measurement"]) != {"kind", "value", "unit"}:
             raise ValueError("Prism measurement must contain kind, value and unit")
@@ -101,17 +103,39 @@ def source_fields(vendor: str, source: dict[str, Any]) -> dict[str, Any]:
         expected = {"factory_id", "instrument_id", "boot_id", "sample_seq", "cycle_id",
                     "device_time", "reference_id", "operator_id", "metric_code", "reading",
                     "unit", "ambient_temp_c"}
-        if set(source) != expected:
+        optional = {"operator_id", "ambient_temp_c"}
+        if (expected - optional) - set(source) or set(source) - expected - {"firmware_revision"}:
             raise ValueError("reference source fields do not match certified_reference_json_v1")
         return dict(source)
     raise ValueError(f"unsupported vendor: {vendor}")
 
 
-def adapt(vendor: str, source: dict[str, Any], collector_time: str) -> tuple[dict[str, Any], str]:
+def _optional_uuid(value: Any, field: str) -> str | None:
+    return None if value is None or value == "" else _uuid(value, field)
+
+
+def _optional_temp(value: Any) -> str | None:
+    return None if value is None or value == "" else format(
+        _decimal(value, "ambient_temp_c").quantize(Decimal("0.001"), rounding=ROUND_HALF_EVEN), ".3f")
+
+
+def adapt(vendor: str, source: dict[str, Any], collector_time: str,
+          resolve_alias: Callable[[str,str,str],str] | None = None) -> tuple[dict[str, Any], str]:
     source = source_fields(vendor, source)
     source_hash = hashlib.sha256(canonical_json(source)).hexdigest()
+    factory = source.get("factory_id") if vendor != VENDOR_B else source.get("factory")
+    raw_instrument = source.get("instrument_id") if vendor != VENDOR_B else source.get("instrument")
+    if raw_instrument is None or raw_instrument == "":
+        raise ValueError("missing_instrument_identifier")
+    try:
+        instrument_id = _uuid(raw_instrument, "instrument_id")
+        source_station_id = None
+    except ValueError:
+        if resolve_alias is None:
+            raise ValueError("unknown_station_alias")
+        instrument_id = _uuid(resolve_alias(str(factory), vendor, str(raw_instrument)), "resolved instrument_id")
+        source_station_id = str(raw_instrument)
     if vendor == VENDOR_A:
-        instrument_id = _uuid(source["instrument_id"], "instrument_id")
         if not str(source["session_id"]).strip():
             raise ValueError("session_id must be nonempty")
         boot_id = str(uuid.uuid5(NAMESPACE, f"aster:{instrument_id}:{source['session_id']}"))
@@ -122,13 +146,11 @@ def adapt(vendor: str, source: dict[str, Any], collector_time: str) -> tuple[dic
         event_fields = {
             "factory_id": source["factory_id"], "cycle_id": _uuid(source["cycle_id"], "cycle_id"),
             "device_time": _time(source["device_time"]), "product_id": source["product_id"],
-            "lot_id": source["lot_id"], "recipe_id": source["recipe_id"],
-            "operator_id": _uuid(source["operator_id"], "operator_id"),
-            "ambient_temp_c": format(_decimal(source["ambient_temp_c"], "ambient_temp_c").quantize(
-                Decimal("0.001"), rounding=ROUND_HALF_EVEN), ".3f"),
+            "lot_id": source.get("lot_id") or None, "recipe_id": source["recipe_id"],
+            "operator_id": _optional_uuid(source.get("operator_id"), "operator_id"),
+            "ambient_temp_c": _optional_temp(source.get("ambient_temp_c")),
         }
     elif vendor == VENDOR_B:
-        instrument_id = _uuid(source["instrument"], "instrument")
         boot_id = _uuid(source["boot"], "boot")
         sequence = source["sequence"]
         metric = {"transmission": "optical_transmission", "alignment": "alignment_error",
@@ -138,13 +160,11 @@ def adapt(vendor: str, source: dict[str, Any], collector_time: str) -> tuple[dic
         event_fields = {
             "factory_id": source["factory"], "cycle_id": _uuid(source["cycle"], "cycle"),
             "device_time": _time(source["timestamp"]), "product_id": source["part"],
-            "lot_id": source["batch"], "recipe_id": source["recipe"],
-            "operator_id": _uuid(source["operator"], "operator"),
-            "ambient_temp_c": format(_decimal(source["temperature_c"], "temperature_c").quantize(
-                Decimal("0.001"), rounding=ROUND_HALF_EVEN), ".3f"),
+            "lot_id": source.get("batch") or None, "recipe_id": source["recipe"],
+            "operator_id": _optional_uuid(source.get("operator"), "operator"),
+            "ambient_temp_c": _optional_temp(source.get("temperature_c")),
         }
     else:
-        instrument_id = _uuid(source["instrument_id"], "instrument_id")
         boot_id = _uuid(source["boot_id"], "boot_id")
         sequence = source["sample_seq"]
         metric = source["metric_code"]
@@ -154,17 +174,20 @@ def adapt(vendor: str, source: dict[str, Any], collector_time: str) -> tuple[dic
             "factory_id": source["factory_id"], "cycle_id": _uuid(source["cycle_id"], "cycle_id"),
             "device_time": _time(source["device_time"]), "product_id": None, "lot_id": None,
             "recipe_id": "REF", "reference_id": _uuid(source["reference_id"], "reference_id"),
-            "operator_id": _uuid(source["operator_id"], "operator_id"),
-            "ambient_temp_c": format(_decimal(source["ambient_temp_c"], "ambient_temp_c").quantize(
-                Decimal("0.001"), rounding=ROUND_HALF_EVEN), ".3f"),
+            "operator_id": _optional_uuid(source.get("operator_id"), "operator_id"),
+            "ambient_temp_c": _optional_temp(source.get("ambient_temp_c")),
         }
     if isinstance(sequence, bool) or not str(sequence).isdigit() or int(sequence) < 0:
         raise ValueError("sample sequence must be a nonnegative integer")
     sequence = int(sequence)
     normalized_value, canonical_unit = normalize_value(metric, reading, unit)
     measurement_id = str(uuid.uuid5(NAMESPACE, f"{instrument_id}:{boot_id}:{sequence}"))
+    optional_missing = (event_fields.get("operator_id") is None or
+                        event_fields.get("ambient_temp_c") is None or
+                        (vendor != VENDOR_REFERENCE and event_fields.get("lot_id") is None))
     event = {
-        "schema_version": 1, "measurement_id": measurement_id,
+        "schema_version": 2 if source_station_id or optional_missing or "firmware_revision" in source else 1,
+        "measurement_id": measurement_id,
         "instrument_id": instrument_id, "boot_id": boot_id, "sample_seq": sequence,
         "collector_time": collector_time,
         "metric_code": metric, "value_decimal": normalized_value, "unit": canonical_unit,
@@ -172,4 +195,8 @@ def adapt(vendor: str, source: dict[str, Any], collector_time: str) -> tuple[dic
         "source_vendor": vendor, "source_record": source, "source_hash": source_hash,
         **event_fields,
     }
+    if source_station_id:
+        event["source_station_id"] = source_station_id
+    if "firmware_revision" in source:
+        event["extensions"] = {"firmware_revision": source["firmware_revision"]}
     return event, source_hash

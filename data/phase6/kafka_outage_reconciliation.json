@@ -1,0 +1,17 @@
+{
+  "original_attempt": "data\\phase6\\kafka_outage_recovery.json",
+  "topic": "phase6.kafka.outage.21c0f902d6",
+  "original_attempt_status": "failed",
+  "original_spark_exit_code": 0,
+  "spark_log_exists": true,
+  "warehouse": {
+    "attempts": 1,
+    "valid": 1,
+    "ids": 1
+  },
+  "edge_pending_during_outage": 1,
+  "edge_acked_after_recovery": 1,
+  "kafka_offsets": 1,
+  "verified": true,
+  "at": "2026-12-25T22:56:59.561385+00:00"
+}

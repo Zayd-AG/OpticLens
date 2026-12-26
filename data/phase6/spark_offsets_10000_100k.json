@@ -1,0 +1,21 @@
+{
+  "topic": "phase6.offsets10000.a8abb6b452",
+  "checkpoint": "phase6_offsets10000_a8abb6b452",
+  "max_offsets_per_trigger": 10000,
+  "source_edge_db": "data\\phase6\\scale_100000_5a185611dd\\edge.db",
+  "baseline_topic": "phase6.scale.100000.5a185611dd",
+  "baseline_spark_seconds": 133.16274590000103,
+  "started_at": "2026-12-25T22:53:38.009976+00:00",
+  "status": "failed",
+  "publish_seconds": 1.548,
+  "published": 100000,
+  "publish_errors": [],
+  "kafka_offsets": 100000,
+  "spark_seconds": 51.636,
+  "spark_exit_code": 0,
+  "failure": {
+    "type": "ValueError",
+    "message": "'data\\\\phase6\\\\spark_offsets_10000_100k.spark.log' is not in the subpath of '<LOCAL_PROJECT>'"
+  },
+  "ended_at": "2026-12-25T22:54:32.542877+00:00"
+}

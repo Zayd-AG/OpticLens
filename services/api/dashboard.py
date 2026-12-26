@@ -18,6 +18,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from services.analysis.agreement import matched_agreement
+from services.analysis.capability import capability
+from services.analysis.forecast import ReferencePoint, forecast
 from services.analysis.ewma import ewma
 from services.analysis.gauge import crossed_anova
 from services.analysis.improved import cusum, reference_residuals
@@ -263,6 +265,10 @@ def references(instrument_id: uuid.UUID, metric_code: str = Query(..., max_lengt
       AND device_time<parseDateTime64BestEffort({end:String}) ORDER BY device_time DESC LIMIT 500""",
       {"instrument": str(instrument_id), "factory": item["factory_code"], "metric": metric_code,
        "start": begin, "end": stop})
+    for row in rows:
+        stamp = row["device_time"].replace(" ","T")
+        if datetime.fromisoformat(stamp.replace("Z","+00:00")).tzinfo is None:
+            row["device_time"] = stamp + "Z"
     residuals, exclusions = reference_residuals(rows, certs)
     return {"readings": rows, "residuals": [asdict(x) for x in residuals],
             "exclusions": exclusions, "certificates": certs,
@@ -317,6 +323,84 @@ def statistics(instrument_id: uuid.UUID, metric_code: str = Query(..., max_lengt
     if len(paired) >= 8 and len({x for x, _ in paired}) >= 3:
         result["environment"] = asdict(regress([y for _, y in paired], {"temperature_c": [x for x, _ in paired]}))
     return result
+
+
+@router.get("/instruments/{instrument_id}/capability")
+def process_capability(instrument_id: uuid.UUID, metric_code: str = Query(..., max_length=100),
+                       start: datetime | None = None, end: datetime | None = None,
+                       caller: Principal = Depends(principal), db: Repository = Depends(repo)):
+    """Only use a recorded stable baseline and an effective engineering spec."""
+    require(caller, "viewer")
+    item = _instrument(db, instrument_id, caller)
+    begin, stop = _window(start, end)
+    scope = {"start": begin, "end": stop, "instrument_id": str(instrument_id),
+             "metric_code": metric_code}
+    rows = _ch("""SELECT measurement_id,device_time,value_normalized value,
+      canonical_unit unit,recipe_id FROM optitrace.canonical_analysis_v2
+      WHERE instrument_id={instrument:UUID} AND factory_id={factory:String}
+      AND metric_code={metric:String} AND isNull(reference_id)
+      AND device_time>=parseDateTime64BestEffort({start:String})
+      AND device_time<parseDateTime64BestEffort({end:String})
+      ORDER BY device_time,measurement_id LIMIT 5001""",
+      {"instrument": str(instrument_id), "factory": item["factory_code"],
+       "metric": metric_code, "start": begin, "end": stop})
+    base = {"status": "insufficient_evidence", "n": len(rows), "unit": rows[0]["unit"] if rows else None,
+            "scope": scope, "capability": None, "specification": None,
+            "baseline_end": None}
+    if len(rows) > 5000:
+        return {**base, "reason": "cohort exceeds bounded 5000-reading analysis window"}
+    recipes = {x["recipe_id"] for x in rows}
+    if len(recipes) != 1 or None in recipes:
+        return {**base, "reason": "one identified recipe is required"}
+    recipe = next(iter(recipes))
+    specs = _pg(db,"""SELECT id,revision,lower_limit,upper_limit,effective_from,effective_to
+      FROM product_specifications WHERE recipe_id=%s AND metric_code=%s
+      AND effective_from<=%s AND (effective_to IS NULL OR effective_to>=%s)
+      ORDER BY effective_from DESC LIMIT 2""",(recipe,metric_code,begin,stop))
+    if len(specs) != 1:
+        return {**base, "reason": "one engineering specification effective for the entire window is required"}
+    spec = specs[0]
+    reports = _pg(db,"""SELECT evidence_json->>'baseline_end' baseline_end
+      FROM anomaly_reports WHERE instrument_id=%s AND metric_code=%s
+      AND evidence_json ? 'baseline_end' AND window_start<%s AND window_end>%s
+      ORDER BY window_end DESC LIMIT 1""",(instrument_id,metric_code,stop,begin))
+    if not reports or not reports[0]["baseline_end"]:
+        return {**base, "specification": spec, "reason": "recorded stable baseline period unavailable"}
+    cutoff = reports[0]["baseline_end"]
+    baseline = [float(x["value"]) for x in rows if x["device_time"].replace(" ","T") < cutoff.replace(" ","T")]
+    values = [float(x["value"]) for x in rows]
+    result = capability(values, baseline,
+                        lower=float(spec["lower_limit"]) if spec["lower_limit"] is not None else None,
+                        upper=float(spec["upper_limit"]) if spec["upper_limit"] is not None else None)
+    return {**base, "status": result.status, "reason": result.reason,
+            "baseline_end": cutoff, "specification": spec, "capability": result.asdict()}
+
+
+@router.get("/instruments/{instrument_id}/forecast")
+def reference_forecast(instrument_id: uuid.UUID, metric_code: str = Query(..., max_length=100),
+                       horizon_steps: int = Query(5, ge=1, le=30),
+                       start: datetime | None = None, end: datetime | None = None,
+                       caller: Principal = Depends(principal), db: Repository = Depends(repo)):
+    require(caller, "viewer")
+    _instrument(db,instrument_id,caller)
+    begin, stop = _window(start,end)
+    tolerances = _pg(db,"""SELECT tolerance,effective_from,configured_by
+      FROM instrument_reference_tolerances WHERE instrument_id=%s AND metric_code=%s
+      AND effective_from<=%s""",(instrument_id,metric_code,stop))
+    if not tolerances:
+        return {"status":"no_configured_tolerance","reason":"no engineering calibration tolerance",
+                "n":0,"scope":{"start":begin,"end":stop},"forecast":None}
+    evidence = references(instrument_id,metric_code,start,end,caller,db)
+    if len(evidence["readings"]) >= 500:
+        return {"status":"bounded_cohort","reason":"reference cohort reaches the 500-reading query limit",
+                "n":len(evidence["residuals"]),"scope":evidence["scope"],"forecast":None}
+    points = [ReferencePoint(datetime.fromisoformat(x["device_time"].replace(" ","T").replace("Z","+00:00")),
+                             float(x["residual"])) for x in evidence["residuals"]]
+    result = forecast(points,float(tolerances[0]["tolerance"]),horizon_steps=horizon_steps)
+    return {"status":result.status,"reason":result.reason,"n":result.n,
+            "scope":evidence["scope"],"unit":evidence["readings"][0]["unit"] if evidence["readings"] else None,
+            "tolerance":tolerances[0],"excluded_references":evidence["exclusions"],
+            "forecast":result.asdict(),"classification":"forecast_only_not_confirmed_drift"}
 
 
 @router.get("/instruments/{instrument_id}/gauge")
@@ -378,23 +462,47 @@ def ingestion(factory_id: uuid.UUID | None = None, start: datetime | None = None
         rows = _ch("""SELECT count() attempts,uniqExact(attempt_id) unique_attempts,
           countIf(validation_status='invalid') invalid_attempts,
           countIf(validation_status='time_untrusted') time_untrusted_attempts,
+          countIf(isNotNull(measurement_id))-uniqExactIf(measurement_id,isNotNull(measurement_id)) duplicate_deliveries,
+          countIf(late_arrival=1) late_attempts,
           max(ingested_at) last_ingest FROM optitrace.measurement_attempts
           WHERE ingested_at>=parseDateTime64BestEffort({start:String}) AND ingested_at<parseDateTime64BestEffort({end:String})"""
           + condition, {"start": begin, "end": stop, "factories": scope})
         conflicts = (_ch("SELECT count() n FROM optitrace.measurement_conflicts_v1", {})[0]["n"]
-                     if not scope else None)
+                     if not scope else _ch("""SELECT count() n FROM optitrace.measurement_conflicts_v1
+                       WHERE measurement_id IN (SELECT measurement_id FROM optitrace.measurement_attempts
+                       WHERE factory_id IN ({factories:Array(String)}))""",{"factories":scope})[0]["n"])
         reasons = _ch("""SELECT reason,count() n FROM (SELECT arrayJoin(validation_reasons) reason
           FROM optitrace.measurement_attempts WHERE validation_status='invalid'
           AND ingested_at>=parseDateTime64BestEffort({start:String})
           AND ingested_at<parseDateTime64BestEffort({end:String})""" + condition + ") GROUP BY reason ORDER BY n DESC LIMIT 20",
           {"start":begin,"end":stop,"factories":scope})
+        metadata = _ch("""SELECT count() measurements,
+          countIf(isNull(operator_id)) missing_operator,
+          countIf(isNull(lot_id) AND isNull(reference_id)) missing_batch,
+          countIf(isNull(ambient_temp_c)) missing_environment
+          FROM optitrace.canonical_analysis_v1 WHERE
+          device_time>=parseDateTime64BestEffort({start:String}) AND
+          device_time<parseDateTime64BestEffort({end:String})""" + condition,
+          {"start":begin,"end":stop,"factories":scope})[0]
+        drift = _ch("""SELECT countIf(arrayExists(x -> x IN
+          ('unsupported_schema_version','missing_required_field','unexpected_null',
+           'type_changed','numeric_type_changed','changed_measurement_unit',
+           'renamed_field','unexpected_field','missing_measurement_unit'),validation_reasons)) incidents,
+          countIf(schema_version=2 AND validation_status='valid') compatible_v2_attempts
+          FROM optitrace.measurement_attempts WHERE
+          ingested_at>=parseDateTime64BestEffort({start:String}) AND
+          ingested_at<parseDateTime64BestEffort({end:String})""" + condition,
+          {"start":begin,"end":stop,"factories":scope})[0]
         data = {"status": "available", **rows[0], "quarantine_reasons": reasons,
                 "duplicate_attempts": rows[0]["attempts"] - rows[0]["unique_attempts"],
-                "conflicts_global": conflicts}
+                "conflicts_global": conflicts,"metadata_completeness":metadata,
+                "schema_drift":drift}
     except Exception:
         data = {"status": "unavailable", "attempts": None, "unique_attempts": None,
                 "invalid_attempts": None, "duplicate_attempts": None, "conflicts_global": None,
-                "last_ingest": None,"quarantine_reasons": []}
+                "duplicate_deliveries":None,"late_attempts":None,
+                "last_ingest": None,"quarantine_reasons": [],
+                "metadata_completeness":None,"schema_drift":None}
     return {"warehouse": data, "collector_backlog": {"status": "unavailable"},
             "stream_lag": {"status": "unavailable"}, "processing_failures": {"status": "unavailable"},
             "scope": {"factory_id": str(factory_id) if factory_id else None, "start": begin, "end": stop}}
@@ -482,6 +590,20 @@ def technicians(factory_id: uuid.UUID | None = None, limit: int = Query(25, ge=1
       WHERE (%s::uuid[] IS NULL OR o.factory_id=ANY(%s::uuid[])) ORDER BY o.operator_code LIMIT %s OFFSET %s""",
       (ids, ids, limit + 1, offset))
     return _page(rows, limit, offset)
+
+
+@router.get("/calibration-alerts", response_model=Page)
+def calibration_alerts(factory_id: uuid.UUID | None = None,
+                       limit: int = Query(25,ge=1,le=100),offset: int = Query(0,ge=0,le=10000),
+                       caller: Principal = Depends(principal),db: Repository = Depends(repo)):
+    require(caller,"viewer")
+    ids=[uuid.UUID(x) for x in _scope(factory_id,caller)] or None
+    rows=_pg(db,"""SELECT a.id,a.instrument_id,a.task_id,a.kind,a.observed_at,a.local_date,
+      a.details,a.created_at,i.serial,i.factory_id FROM calibration_alerts a
+      JOIN instruments i ON i.id=a.instrument_id WHERE
+      (%s::uuid[] IS NULL OR i.factory_id=ANY(%s::uuid[]))
+      ORDER BY a.created_at DESC,a.id LIMIT %s OFFSET %s""",(ids,ids,limit+1,offset))
+    return _page(rows,limit,offset)
 
 
 @router.get("/audit", response_model=Page)

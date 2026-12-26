@@ -49,6 +49,13 @@ def seed(limit_per_factory: int = 6) -> dict:
         conn.execute("SET statement_timeout='10000ms'")
         conn.execute("""INSERT INTO metrics(code,canonical_unit,decimal_scale,min_value,max_value,direction)
           VALUES ('optical_transmission','percent',4,0,100,'higher') ON CONFLICT(code) DO NOTHING""")
+        # Explicit synthetic demonstration limits; they are not inferred from control limits.
+        conn.execute("""INSERT INTO product_specifications
+          (id,recipe_id,metric_code,lower_limit,upper_limit,effective_from,revision)
+          VALUES (%s,'R01','optical_transmission',93,95,%s,'phase5b-synthetic-demo')
+          ON CONFLICT(id) DO NOTHING""",(
+          uuid.uuid5(uuid.NAMESPACE_URL,'phase5b:synthetic-spec:R01:transmission'),
+          datetime(2020,1,1,tzinfo=timezone.utc)))
         for code in ("F901","F902","F903"):
             fid = uuid.uuid5(uuid.NAMESPACE_URL,"optitrace:dashboard:"+code)
             conn.execute("INSERT INTO factories(id,code,name) VALUES (%s,%s,%s) ON CONFLICT(id) DO NOTHING",
@@ -66,6 +73,11 @@ def seed(limit_per_factory: int = 6) -> dict:
                 conn.execute("""INSERT INTO instrument_metric_capability
                   (instrument_id,metric_code,recipe_id,effective_from) VALUES (%s,'optical_transmission','synthetic-v1',%s)
                   ON CONFLICT DO NOTHING""",(instrument,base-timedelta(days=60)))
+                conn.execute("""INSERT INTO instrument_reference_tolerances
+                  (instrument_id,metric_code,tolerance,effective_from,configured_by)
+                  VALUES (%s,'optical_transmission',0.30,%s,'synthetic_seed')
+                  ON CONFLICT(instrument_id,metric_code) DO NOTHING""",
+                  (instrument,datetime(2020,1,1,tzinfo=timezone.utc)))
                 counts["instruments"]+=1
             for operator,label in ((case["primary_operator"],"lead"),(case["secondary_operator"],"backup")):
                 conn.execute("INSERT INTO operators(id,factory_id,operator_code) VALUES (%s,%s,%s) ON CONFLICT(id) DO NOTHING",

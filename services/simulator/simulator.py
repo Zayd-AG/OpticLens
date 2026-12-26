@@ -130,6 +130,7 @@ class SimulatorConfig:
     reference_missing_fraction: float = 0.0
     reference_expired_fraction: float = 0.0
     reference_uncertainty_multiplier: float = 0.5
+    metadata_defects: dict[str, float] = field(default_factory=dict)
     faults: tuple[Fault, ...] = field(default_factory=tuple)
 
     @classmethod
@@ -167,6 +168,14 @@ class SimulatorConfig:
         for name in ("reference_missing_fraction", "reference_expired_fraction"):
             if not isinstance(values[name], (int, float)) or not 0 <= values[name] <= 1:
                 raise ValueError(f"{name} must be between zero and one")
+        allowed_defects = {"missing_operator", "missing_batch", "missing_instrument",
+                           "missing_unit", "missing_environment", "missing_calibration_reference",
+                           "unknown_station_alias"}
+        defects = values["metadata_defects"]
+        if not isinstance(defects, dict) or set(defects) - allowed_defects or any(
+                not isinstance(rate,(int,float)) or isinstance(rate,bool) or not math.isfinite(rate)
+                or not 0 <= rate <= 1 for rate in defects.values()):
+            raise ValueError("metadata_defects requires known names with rates from zero to one")
         if not math.isfinite(values["reference_uncertainty_multiplier"]) or values["reference_uncertainty_multiplier"] <= 0:
             raise ValueError("reference_uncertainty_multiplier must be positive and finite")
         start = datetime.fromisoformat(values["start_time"].replace("Z", "+00:00"))
@@ -196,6 +205,43 @@ def _json_line(value: dict[str, Any]) -> bytes:
 
 def _timestamp(value: datetime) -> str:
     return value.astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
+def _metadata_defect(event: dict[str, Any], rates: dict[str, float], rng: random.Random,
+                     *, reference: bool = False) -> list[str]:
+    """Mutate only emitted operational metadata; never infer or fill a value."""
+    applied = []
+    for name, rate in sorted(rates.items()):
+        if name == "missing_calibration_reference" and not reference:
+            continue
+        if reference and name == "missing_batch":
+            continue
+        if rng.random() >= rate:
+            continue
+        applied.append(name)
+        if name == "missing_operator":
+            event["operator_id"] = None
+            event["schema_version"] = 2
+        elif name == "missing_batch":
+            event["lot_id"] = None
+            event["schema_version"] = 2
+        elif name == "missing_instrument":
+            event.pop("instrument_id", None)
+            event["schema_version"] = 2
+        elif name == "missing_unit":
+            event.pop("unit", None)
+            event["schema_version"] = 2
+        elif name == "missing_environment":
+            event["ambient_temp_c"] = None
+            event["schema_version"] = 2
+        elif name == "missing_calibration_reference":
+            event["reference_id"] = None
+            event["schema_version"] = 2
+        elif name == "unknown_station_alias":
+            event["source_station_id"] = "UNKNOWN-" + str(event.get("instrument_id") or "missing")[:8]
+            event["instrument_id"] = None
+            event["schema_version"] = 2
+    return applied
 
 
 def _metadata(config: SimulatorConfig) -> dict[str, Any]:
@@ -318,6 +364,7 @@ def generate(config: SimulatorConfig, operational_dir: Path, truth_dir: Path) ->
     truth_hash = hashlib.sha256()
     labeled_count = 0
     matched_count = 0
+    defect_counts = {name: 0 for name in config.metadata_defects}
     next_match: tuple[int, int, int, int, Metric] | None = None
     with (operational_dir / "measurements.ndjson").open("wb") as events, (truth_dir / "event_labels.ndjson").open("wb") as labels_out:
         for index in range(config.measurements):
@@ -371,6 +418,10 @@ def generate(config: SimulatorConfig, operational_dir: Path, truth_dir: Path) ->
                 "unit": metric.unit, "device_status": "ok", "reference_id": None,
                 "supersedes_measurement_id": None,
             }
+            if config.metadata_defects:
+                for name in _metadata_defect(event, config.metadata_defects,
+                                             _stable_rng(config.seed, f"metadata:{index}")):
+                    defect_counts[name] += 1
             encoded = _json_line(event)
             events.write(encoded)
             event_hash.update(encoded)
@@ -449,6 +500,11 @@ def generate(config: SimulatorConfig, operational_dir: Path, truth_dir: Path) ->
                             "unit": metric.unit, "device_status": "ok", "reference_id": artefact_id,
                             "supersedes_measurement_id": None,
                         }
+                        if config.metadata_defects:
+                            for name in _metadata_defect(event, config.metadata_defects,
+                                                         _stable_rng(config.seed, f"reference-metadata:{day}:{instrument_index}:{metric.code}"),
+                                                         reference=True):
+                                defect_counts[name] += 1
                         output.write(_json_line(event))
                         reference_count += 1
                         if labels_ref:
@@ -475,6 +531,8 @@ def generate(config: SimulatorConfig, operational_dir: Path, truth_dir: Path) ->
         "events_sha256": event_hash.hexdigest(),
         "metadata_sha256": hashlib.sha256((operational_dir / "metadata.json").read_bytes()).hexdigest(),
     }
+    if config.metadata_defects:
+        operational_manifest["metadata_defects"] = defect_counts
     if config.reference_every_days:
         operational_manifest["reference_measurements"] = reference_count
         operational_manifest["reference_frequency_days"] = config.reference_every_days

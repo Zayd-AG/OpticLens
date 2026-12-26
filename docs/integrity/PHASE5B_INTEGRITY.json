@@ -1,0 +1,15 @@
+{
+  "phase": "5B",
+  "acceptance": "owner_accepted_synthetic_mvp",
+  "checked_at_utc": "2026-12-25T21:36:35.9256223Z",
+  "phase3_4_artifacts_checked": 25,
+  "phase3_4_mismatches": [],
+  "phase5_screenshots_checked": 6,
+  "phase5_screenshot_mismatches": [],
+  "phase5_source_archive_sha256": "b309ae16ac96a003aa56f31cbcd9bf716310868c4dbb9f20c7201fba690d1451",
+  "phase5b_final_evaluation_sha256": "be9095a6fae4e701bc8318c27a9ae55d652aaf7226d58141bff0ca0fae531daa",
+  "phase5b_development_diagnostic_sha256": "aeb224b72de0965dbd418ddec8783c8830c318d16292d9203f08c47c9e4b5fb6",
+  "forecasting": "experimental_read_only",
+  "change_point": "excluded_from_operational_decisions",
+  "phase6": "not_authorized"
+}

@@ -1,0 +1,42 @@
+{
+  "topic": "phase6.kafka.outage.21c0f902d6",
+  "checkpoint": "phase6_kafka_outage_21c0f902d6",
+  "edge_db": "data\\phase6\\kafka_outage_21c0f902d6.db",
+  "started_at": "2026-12-25T22:56:02.124327+00:00",
+  "status": "failed",
+  "ingest_status": "accepted",
+  "before_stop_counts": {
+    "pending": 1,
+    "local_quarantine": 0
+  },
+  "broker_stop_seconds": 1.46,
+  "publish_during_outage": {
+    "queued": 1,
+    "acked": 0,
+    "failed": 1
+  },
+  "failure_detection_seconds": 2.022,
+  "during_outage_counts": {
+    "pending": 1,
+    "local_quarantine": 0
+  },
+  "broker_recovery_seconds": 4.015,
+  "publish_after_recovery": {
+    "queued": 1,
+    "acked": 1,
+    "failed": 0
+  },
+  "ack_after_recovery_seconds": 1.037,
+  "after_recovery_counts": {
+    "acked": 1,
+    "local_quarantine": 0
+  },
+  "kafka_offsets": 1,
+  "spark_seconds": 6.972,
+  "spark_exit_code": 0,
+  "failure": {
+    "type": "ValueError",
+    "message": "'data\\\\phase6\\\\kafka_outage_recovery.spark.log' is not in the subpath of '<LOCAL_PROJECT>'"
+  },
+  "ended_at": "2026-12-25T22:56:19.008849+00:00"
+}

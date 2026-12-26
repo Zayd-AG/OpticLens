@@ -1,0 +1,84 @@
+{
+  "in_memory": [
+    {
+      "instruments": 100,
+      "tasks": 100,
+      "alerts_generated": 400,
+      "rule_latency": {
+        "samples_ms": [
+          0.8842,
+          0.853,
+          0.85
+        ],
+        "median_ms": 0.853,
+        "min_ms": 0.85,
+        "max_ms": 0.8842
+      }
+    },
+    {
+      "instruments": 1000,
+      "tasks": 1000,
+      "alerts_generated": 4000,
+      "rule_latency": {
+        "samples_ms": [
+          10.4885,
+          9.2358,
+          9.08
+        ],
+        "median_ms": 9.2358,
+        "min_ms": 9.08,
+        "max_ms": 10.4885
+      }
+    },
+    {
+      "instruments": 5000,
+      "tasks": 5000,
+      "alerts_generated": 20000,
+      "rule_latency": {
+        "samples_ms": [
+          41.0196,
+          51.913,
+          36.7307
+        ],
+        "median_ms": 41.0196,
+        "min_ms": 36.7307,
+        "max_ms": 51.913
+      }
+    }
+  ],
+  "live_postgres": {
+    "scan_date_utc": "2035-01-01",
+    "first_result": {
+      "status": "succeeded",
+      "created": 2
+    },
+    "first_execution_ms": 83.007,
+    "concurrent_results": [
+      {
+        "status": "already_completed",
+        "created": 0
+      },
+      {
+        "status": "busy",
+        "created": 0
+      }
+    ],
+    "two_concurrent_calls_wall_ms": 10.8085,
+    "repeat_result": {
+      "status": "already_completed",
+      "created": 0
+    },
+    "repeat_execution_ms": 14.3689,
+    "expired_lease_recovery_result": {
+      "status": "succeeded",
+      "created": 0
+    },
+    "expired_lease_recovery_ms": 101.0079,
+    "alert_count_before": 176,
+    "alert_count_after": 178,
+    "alerts_inserted": 2,
+    "duplicate_fingerprints": 0,
+    "maintenance_tasks_before": 10,
+    "maintenance_tasks_after": 10
+  }
+}

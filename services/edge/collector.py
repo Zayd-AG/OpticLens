@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from .vendors import VENDOR_A, VENDOR_B, VENDOR_REFERENCE, adapt, canonical_json
+from .identity import IdentityRegistry
 
 LOGGER = logging.getLogger("optitrace.edge")
 TOPIC = "measurements.raw.v1"
@@ -38,6 +39,8 @@ class EdgeStore:
         self.connection.execute("PRAGMA synchronous=FULL")
         self.connection.execute("PRAGMA foreign_keys=ON")
         self.connection.executescript((Path(__file__).parent / "migrations" / "001_outbox.sql").read_text())
+        self.connection.executescript((Path(__file__).parent / "migrations" / "002_identity.sql").read_text())
+        self.identity = IdentityRegistry(self.connection)
 
     def close(self) -> None:
         self.connection.close()
@@ -46,7 +49,7 @@ class EdgeStore:
                collector_time: str | None = None) -> str:
         collector_time = collector_time or utc_now()
         # Identity and source hash are derived before we add a collector timestamp.
-        event, source_hash = adapt(vendor, source, collector_time)
+        event, source_hash = adapt(vendor, source, collector_time, self.identity.resolve)
         prior = self.connection.execute("SELECT source_hash FROM outbox WHERE measurement_id=?",
                                         (event["measurement_id"],)).fetchone()
         if prior:
@@ -187,8 +190,10 @@ def publish_due(store: EdgeStore, bootstrap: str, batch_size: int = 100, timeout
 
     for measurement_id, instrument_id, payload in rows:
         try:
+            version = json.loads(payload)["schema_version"]
             producer.produce(topic, value=payload, key=instrument_id.encode("utf-8"),
-                             headers={"contract_version": b"1"}, on_delivery=callback(measurement_id))
+                             headers={"contract_version": str(version).encode()},
+                             on_delivery=callback(measurement_id))
         except (BufferError, RuntimeError) as exc:
             store.failed(measurement_id, str(exc))
             completed.add(measurement_id)

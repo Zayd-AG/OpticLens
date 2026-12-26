@@ -76,9 +76,23 @@ Read `docs/ARCHITECTURE.md`, `docs/CONTRACTS.md`, `docs/IMPLEMENTATION.md`, and 
   no execution or approval authority.
 - Do not give the LLM arbitrary SQL or shell execution access.
 
-The owner accepted Phase 5 for the synthetic MVP after reviewing the reported
-implementation and validation. Do not begin Phase 5B or Phase 6 without an
-explicit owner specification and authorization for that work.
+The owner accepted Phases 5 and 5B for the synthetic MVP. Feature development
+for this synthetic MVP is complete. Accepted Phase 5B capabilities are Cp/Cpk,
+station identity normalization, missing-metadata handling, schema validation,
+scheduled calibration alerts and dashboard-to-source reconciliation.
+Forecasting remains experimental and read-only; it must not automatically
+trigger maintenance. Preserve its missed crossings, abstentions and frozen
+evaluation. Preserve the unsuccessful change-point experiment and keep it out
+of operational decision-making. Do not perform additional statistical or
+model tuning under this acceptance. Preserve the accepted Phase 5 source
+snapshot, its SHA-256 manifest and all previously accepted evaluation files.
+The owner accepted Phase 6 within the synthetic local-stack benchmarking
+scope, with the reported limitations and unresolved findings. Phase 6B is
+accepted with the genuine Phase 5 source archive as the initial Git commit
+and the current accepted Phase 5B/6 source as the second import commit.
+The four isolated Compose migration checks passed during the supplemental
+Phase 5B benchmark gate. Phase 7A requires a separate owner specification
+and authorization.
 
 ## Benchmarking rules
 
@@ -95,7 +109,10 @@ authorized edge collection and streaming ingestion; see `docs/INGESTION.md`.
 Phase 3 deterministic analytics and Phase 4 investigation/calibration work
 have been accepted for the synthetic MVP. The owner explicitly authorized
 Phase 5 dashboard implementation and accepted it for the synthetic MVP.
-Phase 5B and Phase 6 have not been authorized.
+Phase 5B was explicitly authorized and accepted for the synthetic MVP.
+Phase 6 and Phase 6B are owner-accepted for the synthetic local-stack
+scope. Preserve the investigation worker outage finding for independent
+Phase 7 review. No speculative worker fix is authorized.
 
 ## Change discipline
 
@@ -114,3 +131,25 @@ After every implementation phase, report:
 7. Concepts the project owner should understand for interviews.
 
 Stop after this report and wait for approval before starting the next phase.
+
+## Git milestone policy
+
+- Each authorized implementation phase ends with a reviewable Git diff.
+- Do not commit a phase until the project owner accepts it. After acceptance,
+  create a local commit that represents that accepted milestone.
+- Keep unrelated changes out of phase commits and preserve benchmark and
+  evaluation evidence, with hashes and reproduction instructions for excluded
+  large artifacts.
+- Never automatically push to a remote repository. Never publish private files
+  or secrets. Never rewrite accepted Git history without owner approval.
+- The Phase 5 and current Phase 5B/6 commits are post-development source
+  imports, not claims that earlier phase commits existed. Phase 6 acceptance
+  is limited to the documented synthetic local-stack benchmarks.
+
+## Canonical checkout after Phase 6B
+
+Work on the Git checkout in `$env:USERPROFILE\Documents\Codex\OpticLens`
+for Phase 7 review and any subsequently authorized implementation. The
+original `<LOCAL_PROJECT>` is a preserved backup and local artifact source. Do not
+edit it as a second source tree. Consult `docs/CANONICAL_WORKSPACE.md` before
+starting work; never infer Phase 7A authorization from this repository setup.

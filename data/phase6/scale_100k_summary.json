@@ -1,0 +1,864 @@
+{
+  "size": 100000,
+  "topic": "phase6.scale.100000.5a185611dd",
+  "checkpoint": "phase6_scale_100000_5a185611dd",
+  "session": "phase6-scale-100000-5a185611dd",
+  "source_path": "data\\operational\\large_acceptance\\measurements.ndjson",
+  "source_manifest_sha256_expected": "0db1a155b4834057c2c96852b3889ffcfabc4034b967f452a47fb0b026221fca",
+  "started_at": "2026-12-25T22:02:39.033783+00:00",
+  "run_directory": "data\\phase6\\scale_100000_5a185611dd",
+  "status": "completed",
+  "stages": {
+    "storage_before": {
+      "kafka": 3173860055,
+      "clickhouse": 348837521,
+      "postgres": 67851237
+    },
+    "topic_created": {
+      "topic": "phase6.scale.100000.5a185611dd",
+      "partitions": 24
+    },
+    "edge_progress": {
+      "accepted": 100000,
+      "last_10000_seconds": 24.74507160000212
+    },
+    "edge_complete": {
+      "seconds": 122.31297430000268,
+      "events_per_second": 817.5747550274216,
+      "source_prefix_sha256": "2c32549e4825561f93f759bbfa0a717f60792adc3a8ba7a309880c15bbaacd2e",
+      "outbox_counts": {
+        "pending": 100000,
+        "local_quarantine": 0
+      },
+      "sqlite_bytes": 213999616
+    },
+    "publish_progress": {
+      "batches": 20,
+      "acked_total": 100000,
+      "last_batch": {
+        "queued": 5000,
+        "acked": 5000,
+        "failed": 0
+      }
+    },
+    "publish_complete": {
+      "seconds": 79.5334060999885,
+      "events_per_second": 1257.3333006042913,
+      "batches": 20,
+      "outbox_counts": {
+        "acked": 100000,
+        "local_quarantine": 0
+      },
+      "kafka_offsets": 100000
+    },
+    "spark_complete": {
+      "seconds": 133.16274590000103,
+      "exit_code": 0,
+      "log": "data\\phase6\\scale_100000_5a185611dd\\spark.log"
+    },
+    "warehouse_reconciliation": {
+      "attempts": {
+        "attempts": 100000,
+        "valid": 100000,
+        "invalid": 0,
+        "distinct_ids": 100000,
+        "collector_to_warehouse_ms": [
+          231179.39,
+          246930.53,
+          249047.17
+        ]
+      },
+      "canonical_count": 100000,
+      "all_equal_expected": true
+    },
+    "storage_after": {
+      "kafka": 3881994824,
+      "clickhouse": 712079375,
+      "postgres": 67851237
+    }
+  },
+  "resource_samples": [
+    {
+      "at": "2026-12-25T22:02:39.034516+00:00",
+      "disk_free_bytes": 81413566464,
+      "docker": [
+        {
+          "BlockIO": "0B / 274MB",
+          "CPUPerc": "5.90%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.09%",
+          "MemUsage": "742.4MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 12.1MB",
+          "CPUPerc": "244.60%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.33%",
+          "MemUsage": "560.2MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "187"
+        },
+        {
+          "BlockIO": "0B / 582kB",
+          "CPUPerc": "1.51%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.06MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.31MB / 2.57MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:02:55.377186+00:00",
+      "disk_free_bytes": 81347674112,
+      "docker": [
+        {
+          "BlockIO": "0B / 286MB",
+          "CPUPerc": "9.18%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.88%",
+          "MemUsage": "693.1MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 12.6MB",
+          "CPUPerc": "0.61%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.67%",
+          "MemUsage": "400.5MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 582kB",
+          "CPUPerc": "0.00%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.37MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.32MB / 2.58MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:03:12.447007+00:00",
+      "disk_free_bytes": 81278447616,
+      "docker": [
+        {
+          "BlockIO": "0B / 293MB",
+          "CPUPerc": "2.61%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.91%",
+          "MemUsage": "699.7MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 12.8MB",
+          "CPUPerc": "60.46%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.68%",
+          "MemUsage": "404.4MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 582kB",
+          "CPUPerc": "0.45%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.62MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.34MB / 2.6MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:03:29.516037+00:00",
+      "disk_free_bytes": 81259151360,
+      "docker": [
+        {
+          "BlockIO": "0B / 296MB",
+          "CPUPerc": "13.65%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.21%",
+          "MemUsage": "772.4MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 13.1MB",
+          "CPUPerc": "2.22%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.70%",
+          "MemUsage": "408.6MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 582kB",
+          "CPUPerc": "0.41%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.5MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.35MB / 2.62MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:03:46.408947+00:00",
+      "disk_free_bytes": 81241075712,
+      "docker": [
+        {
+          "BlockIO": "0B / 305MB",
+          "CPUPerc": "4.63%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.88%",
+          "MemUsage": "692.3MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 13.3MB",
+          "CPUPerc": "0.97%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.70%",
+          "MemUsage": "408.3MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 582kB",
+          "CPUPerc": "1.38%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.12%",
+          "MemUsage": "28.91MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.36MB / 2.63MB",
+          "PIDs": "8"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:04:03.488295+00:00",
+      "disk_free_bytes": 81224634368,
+      "docker": [
+        {
+          "BlockIO": "0B / 315MB",
+          "CPUPerc": "16.24%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.18%",
+          "MemUsage": "763.4MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 13.5MB",
+          "CPUPerc": "0.83%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.71%",
+          "MemUsage": "411.3MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 582kB",
+          "CPUPerc": "0.46%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.33MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.37MB / 2.65MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:04:20.569689+00:00",
+      "disk_free_bytes": 81215016960,
+      "docker": [
+        {
+          "BlockIO": "0B / 326MB",
+          "CPUPerc": "2.40%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.89%",
+          "MemUsage": "694.5MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 13.8MB",
+          "CPUPerc": "0.85%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.72%",
+          "MemUsage": "413.2MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 582kB",
+          "CPUPerc": "0.00%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.35MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.39MB / 2.67MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:04:37.449142+00:00",
+      "disk_free_bytes": 81199730688,
+      "docker": [
+        {
+          "BlockIO": "0B / 329MB",
+          "CPUPerc": "14.96%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.13%",
+          "MemUsage": "753.3MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 14MB",
+          "CPUPerc": "0.84%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.73%",
+          "MemUsage": "415.7MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "1.51kB / 126B",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.01%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.71MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.4MB / 2.68MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:04:54.525697+00:00",
+      "disk_free_bytes": 81193865216,
+      "docker": [
+        {
+          "BlockIO": "0B / 334MB",
+          "CPUPerc": "4.18%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.90%",
+          "MemUsage": "697.1MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 14.3MB",
+          "CPUPerc": "1.17%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.80%",
+          "MemUsage": "432MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "6.5MB / 17.8kB",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.00%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.95MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.41MB / 2.7MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:05:11.595273+00:00",
+      "disk_free_bytes": 81193447424,
+      "docker": [
+        {
+          "BlockIO": "0B / 341MB",
+          "CPUPerc": "5.71%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.91%",
+          "MemUsage": "699.4MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 14.5MB",
+          "CPUPerc": "0.64%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "1.89%",
+          "MemUsage": "454MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "19.4MB / 43.7kB",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.00%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.26MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.42MB / 2.71MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:05:28.660408+00:00",
+      "disk_free_bytes": 81194430464,
+      "docker": [
+        {
+          "BlockIO": "0B / 361MB",
+          "CPUPerc": "2.83%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.91%",
+          "MemUsage": "699.4MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 46.9MB",
+          "CPUPerc": "15.81%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.17%",
+          "MemUsage": "521.3MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "58.5MB / 174kB",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.42%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.64MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.43MB / 2.73MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:05:45.510389+00:00",
+      "disk_free_bytes": 81194229760,
+      "docker": [
+        {
+          "BlockIO": "0B / 365MB",
+          "CPUPerc": "2.48%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.91%",
+          "MemUsage": "698.6MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 47.3MB",
+          "CPUPerc": "0.58%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.32%",
+          "MemUsage": "558.5MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "97.5MB / 303kB",
+          "PIDs": "127"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.46%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "27.16MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.45MB / 2.74MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:06:02.580866+00:00",
+      "disk_free_bytes": 81194225664,
+      "docker": [
+        {
+          "BlockIO": "0B / 401MB",
+          "CPUPerc": "2.38%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "2.88%",
+          "MemUsage": "692.9MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "489kB / 2.39MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 144MB",
+          "CPUPerc": "4.79%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.32%",
+          "MemUsage": "557.8MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "130MB / 444kB",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.43%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "25.91MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.46MB / 2.76MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:06:19.667990+00:00",
+      "disk_free_bytes": 81198026752,
+      "docker": [
+        {
+          "BlockIO": "0B / 401MB",
+          "CPUPerc": "4.16%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.17%",
+          "MemUsage": "760.8MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "24.9MB / 2.42MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 145MB",
+          "CPUPerc": "26.11%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.53%",
+          "MemUsage": "607.7MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "137MB / 31.1MB",
+          "PIDs": "147"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.00%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.03MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.47MB / 2.78MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:06:36.577304+00:00",
+      "disk_free_bytes": 81198014464,
+      "docker": [
+        {
+          "BlockIO": "0B / 402MB",
+          "CPUPerc": "15.33%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.27%",
+          "MemUsage": "786MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "65.5MB / 2.46MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 145MB",
+          "CPUPerc": "2.18%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.52%",
+          "MemUsage": "604.8MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "149MB / 57.6MB",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.00%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.29MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.48MB / 2.79MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:06:53.647456+00:00",
+      "disk_free_bytes": 81197645824,
+      "docker": [
+        {
+          "BlockIO": "0B / 424MB",
+          "CPUPerc": "3.96%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.17%",
+          "MemUsage": "762.6MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "106MB / 2.51MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 167MB",
+          "CPUPerc": "153.95%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.97%",
+          "MemUsage": "714.4MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "160MB / 78.8MB",
+          "PIDs": "159"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.42%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "25.79MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.49MB / 2.81MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:07:10.714495+00:00",
+      "disk_free_bytes": 81199407104,
+      "docker": [
+        {
+          "BlockIO": "0B / 568MB",
+          "CPUPerc": "3.86%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.05%",
+          "MemUsage": "733.9MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "147MB / 2.55MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 167MB",
+          "CPUPerc": "3.27%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.68%",
+          "MemUsage": "643.1MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "171MB / 106MB",
+          "PIDs": "126"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.41%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "25.98MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.51MB / 2.83MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:07:27.603918+00:00",
+      "disk_free_bytes": 81199472640,
+      "docker": [
+        {
+          "BlockIO": "0B / 600MB",
+          "CPUPerc": "84.73%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "5.53%",
+          "MemUsage": "1.297GiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "190MB / 2.98MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 167MB",
+          "CPUPerc": "20.86%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.74%",
+          "MemUsage": "658MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "184MB / 123MB",
+          "PIDs": "127"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.00%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "25.98MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.52MB / 2.84MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:07:44.707940+00:00",
+      "disk_free_bytes": 81199341568,
+      "docker": [
+        {
+          "BlockIO": "0B / 638MB",
+          "CPUPerc": "13.75%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.45%",
+          "MemUsage": "828.1MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "233MB / 3.03MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 196MB",
+          "CPUPerc": "1.59%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.86%",
+          "MemUsage": "688.4MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "196MB / 146MB",
+          "PIDs": "127"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.42%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.06MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.53MB / 2.86MB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T22:08:01.799410+00:00",
+      "disk_free_bytes": 81198329856,
+      "docker": [
+        {
+          "BlockIO": "0B / 667MB",
+          "CPUPerc": "4.14%",
+          "Container": "optitrace-clickhouse-1",
+          "ID": "47d99eb20cce",
+          "MemPerc": "3.32%",
+          "MemUsage": "797.3MiB / 23.47GiB",
+          "Name": "optitrace-clickhouse-1",
+          "NetIO": "258MB / 3.05MB",
+          "PIDs": "774"
+        },
+        {
+          "BlockIO": "0B / 196MB",
+          "CPUPerc": "1.03%",
+          "Container": "optitrace-kafka-1",
+          "ID": "d22d363c3592",
+          "MemPerc": "2.96%",
+          "MemUsage": "712.3MiB / 23.47GiB",
+          "Name": "optitrace-kafka-1",
+          "NetIO": "203MB / 153MB",
+          "PIDs": "127"
+        },
+        {
+          "BlockIO": "0B / 586kB",
+          "CPUPerc": "0.44%",
+          "Container": "optitrace-postgres-1",
+          "ID": "5ef8d11011c1",
+          "MemPerc": "0.11%",
+          "MemUsage": "26.33MiB / 23.47GiB",
+          "Name": "optitrace-postgres-1",
+          "NetIO": "1.54MB / 2.87MB",
+          "PIDs": "6"
+        }
+      ]
+    }
+  ],
+  "total_seconds": 337.8882758999971,
+  "ended_at": "2026-12-25T22:08:16.922816+00:00"
+}

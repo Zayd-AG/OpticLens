@@ -1,0 +1,229 @@
+{
+  "purpose": "Excluded local generated data, raw evaluation streams, logs, and databases. These are preserved in the existing local project, not Git.",
+  "reproduction": [
+    "docs/PHASE1_REPORT.md",
+    "docs/PHASE2_REPORT.md",
+    "docs/PHASE3_REPORT.md",
+    "docs/PHASE4_REPORT.md",
+    "docs/PHASE5_REPORT.md",
+    "docs/PHASE5B_REPORT.md",
+    "docs/PHASE6_REPORT.md"
+  ],
+  "files": [
+    {
+      "path": "data/operational/demo/manifest.json",
+      "bytes": 399,
+      "sha256": "69b0ec7db70bd7526df3d0c297a03ed8a678ba911b62a1524cb10cddc98d4d49"
+    },
+    {
+      "path": "data/operational/demo/measurements.ndjson",
+      "bytes": 964814,
+      "sha256": "9fcac8f4f32f31f150b4575bb78c06849cf02d3a184a8af0b18c48e0c2ac1e63"
+    },
+    {
+      "path": "data/operational/demo/metadata.json",
+      "bytes": 19853,
+      "sha256": "c2320d1357ee5c756b46481667d221002c30d99099648b7b74416ae9176ebc97"
+    },
+    {
+      "path": "data/operational/fault_demo/manifest.json",
+      "bytes": 399,
+      "sha256": "be8c6b9a33a72f6ac491db5cf90efb7a7f4a8ed8c74d43bc8e5f6675a793dad1"
+    },
+    {
+      "path": "data/operational/fault_demo/measurements.ndjson",
+      "bytes": 964814,
+      "sha256": "a22878959b11f6b27da8d7a74414b40358b6098c59bcf9a68fc0c79ab53b4060"
+    },
+    {
+      "path": "data/operational/fault_demo/metadata.json",
+      "bytes": 20864,
+      "sha256": "080f989a32fd7dae2028e0b6b707cf238b6879b50a4da7bebf1981464d5fad74"
+    },
+    {
+      "path": "data/operational/large_acceptance/manifest.json",
+      "bytes": 407,
+      "sha256": "4ead439b215eda35b4a17cef44c22291e92e2b3cbfd1d6011895bbdbd34d0d75"
+    },
+    {
+      "path": "data/operational/large_acceptance/measurements.ndjson",
+      "bytes": 645108801,
+      "sha256": "0db1a155b4834057c2c96852b3889ffcfabc4034b967f452a47fb0b026221fca"
+    },
+    {
+      "path": "data/operational/large_acceptance/metadata.json",
+      "bytes": 2852370,
+      "sha256": "a6c0063efab919b0360d370526bb8f9d4441a8e5cda92421bb0c0e1847030f4f"
+    },
+    {
+      "path": "data/operational/smoke10k/manifest.json",
+      "bytes": 403,
+      "sha256": "9aed4cf9bf01b6d9e90847780627fb1d1e9738b49efa9337bbf27a52b6e5e948"
+    },
+    {
+      "path": "data/operational/smoke10k/measurements.ndjson",
+      "bytes": 6431410,
+      "sha256": "b3cb7f64cc1f6a6e8b4b4d6bc23471d30239d2149ae8702ca4bed06674145eb4"
+    },
+    {
+      "path": "data/operational/smoke10k/metadata.json",
+      "bytes": 2852370,
+      "sha256": "a6c0063efab919b0360d370526bb8f9d4441a8e5cda92421bb0c0e1847030f4f"
+    },
+    {
+      "path": "data/phase2/edge_manual.db",
+      "bytes": 24576,
+      "sha256": "3f5f4950203bab64c1fc93931f019e7b143c0836b64911db21e9541daedf8dbb"
+    },
+    {
+      "path": "data/phase2/spark_manual.log",
+      "bytes": 78846,
+      "sha256": "49060285ead6cb832cd6ed70d3cd8ceaf8959f8064c75d491a065a8589423396"
+    },
+    {
+      "path": "data/phase2/spark_manual_retry.log",
+      "bytes": 82970,
+      "sha256": "0169c9db85b1b88716f680d3d3cde633e8d09489991dc035f11e615375b90e66"
+    },
+    {
+      "path": "data/phase2/spark_manual_retry2.log",
+      "bytes": 61370,
+      "sha256": "22ab428bf0d4542c04532332eb608ae0783ef896190daf4a6a24ce0eb667e93b"
+    },
+    {
+      "path": "data/phase4/final_hybrid_qwen3_14b_v1/results.jsonl",
+      "bytes": 14375086,
+      "sha256": "7e26de591779d356f4fd5626e148934065d40f26f11b261ac85586b30962c916"
+    },
+    {
+      "path": "data/phase4/final_local_qwen3_14b/results.jsonl",
+      "bytes": 3941562,
+      "sha256": "57c06acff8f1aa400ccf1ec574c52189bef1f8c08ed2798f11e6ccfc232fa4fd"
+    },
+    {
+      "path": "data/phase4/final_local_qwen3_14b_v2/results.jsonl",
+      "bytes": 8130425,
+      "sha256": "bc48e8cb4dab1677922e924255f5e0c4422f3d19c39cb2f85265803947370ce7"
+    },
+    {
+      "path": "data/phase6/kafka_outage_21c0f902d6.db",
+      "bytes": 53248,
+      "sha256": "4d42237b6f0c140bfa6efb48d3f1045f49560d1a65cd83ba58b0bad15e41888d"
+    },
+    {
+      "path": "data/phase6/kafka_outage_recovery.spark.log",
+      "bytes": 29805,
+      "sha256": "539358cfc047f4dc514196f7f1422e42813d01601d185ff60bb2b12ea3dd7770"
+    },
+    {
+      "path": "data/phase6/scale_1000000_34f4a63ac8/edge.db",
+      "bytes": 2142924800,
+      "sha256": "e99d44adef6ddd1107ec692526547307dfe5847cd8b2a9a6b066f827a50f2d9e"
+    },
+    {
+      "path": "data/phase6/scale_1000000_34f4a63ac8/progress.jsonl",
+      "bytes": 17963,
+      "sha256": "f722b64621283fcb70c7d702d135709724e7d445f14248abba1177c523079afe"
+    },
+    {
+      "path": "data/phase6/scale_1000000_34f4a63ac8/spark.log",
+      "bytes": 162272,
+      "sha256": "51db2f6df1f66ff813bc9478987fc092296be5ac05803ea3aaa595b4d35421df"
+    },
+    {
+      "path": "data/phase6/scale_100000_5a185611dd/edge.db",
+      "bytes": 214327296,
+      "sha256": "abea3a79ed2ccf280f4573cb0fbda7ec089f7c4e652441e9b59b9ad0684bd99c"
+    },
+    {
+      "path": "data/phase6/scale_100000_5a185611dd/progress.jsonl",
+      "bytes": 3079,
+      "sha256": "9d125181ebb74233bbb63982faba41cbdf9a25f04bc3f3b8f364ea795299f348"
+    },
+    {
+      "path": "data/phase6/scale_100000_5a185611dd/spark.log",
+      "bytes": 42930,
+      "sha256": "88e61cdbf8426cd1417a3f50b4b08dc45a525601fae51e191a9eb77c4be405df"
+    },
+    {
+      "path": "data/phase6/spark_offsets_10000_100k.spark.log",
+      "bytes": 32546,
+      "sha256": "dde2d01942c3485b5d7cf844f5de40f46123d57d70f826bcb114a74e5405a812"
+    },
+    {
+      "path": "data/phase6/spark_offsets_10000_100k_v2.spark.log",
+      "bytes": 32544,
+      "sha256": "76aacfc8fd15ccef9e1aa4455ca34808c083ba8321ddd9c47763134e1fcffee5"
+    },
+    {
+      "path": "data/phase6/worker_postgres_outage_worker_failure.log",
+      "bytes": 943,
+      "sha256": "169885fb1290d76d42ecb372b98cd77e0505ffe4b46e8d5ba17eb150499b89f2"
+    },
+    {
+      "path": "data/phase6/worker_postgres_outage_worker_recovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/restricted_truth/demo/event_labels.ndjson",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/restricted_truth/demo/faults.json",
+      "bytes": 45,
+      "sha256": "fab341416228c479ed924e292a5cabbb57128f4a3cb669f0e5d7d9b51ce7f52f"
+    },
+    {
+      "path": "data/restricted_truth/demo/manifest.json",
+      "bytes": 224,
+      "sha256": "a9cb4c13cc4cc47654111215b7acc58cedc0ed8b4cb8cc7acd3a16c843851b36"
+    },
+    {
+      "path": "data/restricted_truth/fault_demo/event_labels.ndjson",
+      "bytes": 39080,
+      "sha256": "c1c2ce76d06ff3ae7ed51cfee36a6186cebb53037818a1b2819badcf94684348"
+    },
+    {
+      "path": "data/restricted_truth/fault_demo/faults.json",
+      "bytes": 853,
+      "sha256": "825472200def01c419b078ff1f756722595049532234b8cb535f8ae955c741ab"
+    },
+    {
+      "path": "data/restricted_truth/fault_demo/manifest.json",
+      "bytes": 309,
+      "sha256": "dc5798a077030e79bae34d079520ac5dc04d2caa10c5390130ed60f23851e0a1"
+    },
+    {
+      "path": "data/restricted_truth/large_acceptance/event_labels.ndjson",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/restricted_truth/large_acceptance/faults.json",
+      "bytes": 45,
+      "sha256": "fab341416228c479ed924e292a5cabbb57128f4a3cb669f0e5d7d9b51ce7f52f"
+    },
+    {
+      "path": "data/restricted_truth/large_acceptance/manifest.json",
+      "bytes": 307,
+      "sha256": "7aa1e9414d7666850df4a2e95f4ae1aab50935cdf86a81f7a76d18bde57d8fca"
+    },
+    {
+      "path": "data/restricted_truth/smoke10k/event_labels.ndjson",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/restricted_truth/smoke10k/faults.json",
+      "bytes": 45,
+      "sha256": "fab341416228c479ed924e292a5cabbb57128f4a3cb669f0e5d7d9b51ce7f52f"
+    },
+    {
+      "path": "data/restricted_truth/smoke10k/manifest.json",
+      "bytes": 224,
+      "sha256": "4a684237cf7a325cdbf5fa023e9d1d5d77c7686463344ff2c3a21b59a834e17f"
+    }
+  ]
+}

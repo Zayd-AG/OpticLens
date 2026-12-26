@@ -1,0 +1,19 @@
+{
+  "clickhouse_outage_failed_run_seconds": 10.368804800004,
+  "clickhouse_recovery_seconds": 6.874678499996662,
+  "conflict_recovery_seconds": 6.8221890999993775,
+  "conflicting_measurements": 1,
+  "distinct_kafka_attempts": 9,
+  "expected_quarantined": 1,
+  "expected_unique_valid": 4,
+  "missing_valid": 0,
+  "offline_failure_detection_seconds": 2.0220351000025403,
+  "offline_replay_ack_seconds": 0.52455389998795,
+  "physical_attempt_rows": 16,
+  "physical_duplicate_rows": 7,
+  "spark_crash_seconds": 6.154500299991923,
+  "spark_restart_recovery_seconds": 7.0647000999888405,
+  "stored_quarantined": 1,
+  "stored_unique_valid": 4,
+  "topic": "optitrace.phase2.655db7f57256"
+}

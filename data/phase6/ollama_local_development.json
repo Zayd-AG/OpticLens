@@ -1,0 +1,98 @@
+{
+  "endpoint": "http://127.0.0.1:11434",
+  "model": "qwen3:14b",
+  "model_found": true,
+  "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen3",
+    "families": [
+      "qwen3"
+    ],
+    "parameter_size": "14.8B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 40960,
+    "embedding_length": 5120,
+    "runner": "ggml"
+  },
+  "gpu_before": {
+    "returncode": 0,
+    "rows": [
+      "NVIDIA GeForce RTX 5070 Ti, 16303, 1306, 0"
+    ]
+  },
+  "runs": [
+    {
+      "status": "completed",
+      "wall_seconds": 13.017,
+      "prompt_eval_count": 35,
+      "eval_count": 256,
+      "total_duration_ns": 12997460800,
+      "load_duration_ns": 9254119100,
+      "eval_duration_ns": 3358352000,
+      "tokens_per_second": 76.228,
+      "output_chars": 9,
+      "gpu_before": {
+        "returncode": 0,
+        "rows": [
+          "NVIDIA GeForce RTX 5070 Ti, 16303, 1306, 0"
+        ]
+      },
+      "gpu_after": {
+        "returncode": 0,
+        "rows": [
+          "NVIDIA GeForce RTX 5070 Ti, 16303, 11562, 96"
+        ]
+      }
+    },
+    {
+      "status": "completed",
+      "wall_seconds": 3.222,
+      "prompt_eval_count": 32,
+      "eval_count": 256,
+      "total_duration_ns": 3220058100,
+      "load_duration_ns": 5249100,
+      "eval_duration_ns": 3148989000,
+      "tokens_per_second": 81.296,
+      "output_chars": 355,
+      "gpu_before": {
+        "returncode": 0,
+        "rows": [
+          "NVIDIA GeForce RTX 5070 Ti, 16303, 11562, 96"
+        ]
+      },
+      "gpu_after": {
+        "returncode": 0,
+        "rows": [
+          "NVIDIA GeForce RTX 5070 Ti, 16303, 11562, 96"
+        ]
+      }
+    },
+    {
+      "status": "completed",
+      "wall_seconds": 3.226,
+      "prompt_eval_count": 34,
+      "eval_count": 256,
+      "total_duration_ns": 3202898300,
+      "load_duration_ns": 4368100,
+      "eval_duration_ns": 3162515000,
+      "tokens_per_second": 80.948,
+      "output_chars": 0,
+      "gpu_before": {
+        "returncode": 0,
+        "rows": [
+          "NVIDIA GeForce RTX 5070 Ti, 16303, 11562, 96"
+        ]
+      },
+      "gpu_after": {
+        "returncode": 0,
+        "rows": [
+          "NVIDIA GeForce RTX 5070 Ti, 16303, 11562, 96"
+        ]
+      }
+    }
+  ],
+  "at": "2026-12-25T22:19:41.834314+00:00",
+  "mode": "ollama"
+}

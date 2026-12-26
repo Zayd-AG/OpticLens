@@ -1,6 +1,6 @@
 # OptiTrace — local-first synthetic manufacturing investigation
 
-OptiTrace is an independent synthetic optical manufacturing engineering project. It is not an official Meta project and has no real factory deployment or validation. Phase 1 provides the local database/broker stack, schemas, and deterministic simulator. Phase 2 adds durable CSV/JSON edge collection, Kafka publication, PySpark validation, ClickHouse attempt storage, and local fault tests. Phase 3 adds deterministic statistical investigation. Phase 4 adds bounded evidence-driven investigation and audited calibration management; a dashboard remains future work.
+OptiTrace is an independent synthetic optical manufacturing engineering project. It is not an official Meta project and has no real factory deployment or validation. Phases 1–5B are accepted for the synthetic MVP: the local data stack and simulator, durable ingestion, deterministic statistics, bounded investigation and calibration management, a FastAPI/React dashboard, and data-quality and capability extensions. Feature development for this synthetic MVP is complete. Forecasting is experimental and read-only; the unsuccessful change-point experiment is excluded from operational decisions.
 
 ## Requirements
 
@@ -121,9 +121,19 @@ results and acceptance status in the [Phase 4 report](docs/PHASE4_REPORT.md),
 the [evaluation freeze](docs/PHASE4_FREEZE.md), the
 [local model manifest](docs/PHASE4_LOCAL_FREEZE.md), the
 [separate exploratory diagnostic](docs/PHASE4_EXPLORATORY_POLICY.md), and
-`.env.example`. Phase 5 is accepted for the synthetic MVP. Phase 5B and Phase 6 are not authorized.
+`.env.example`. Phases 5 and 5B are accepted for the synthetic MVP. the owner accepted the Phase 6 synthetic local-stack benchmarks documented in the [Phase 6 report](docs/PHASE6_REPORT.md), subject to its limitations. The [acceptance record](docs/PHASE6_ACCEPTANCE.md) preserves unresolved findings. Phase 7A is not authorized.
 The historical Phase 1 notes above describe the state at that time.
 
 ## Phase 5 local dashboard
 
 The owner authorized a FastAPI and React operational dashboard for the synthetic MVP. See [Phase 5 report](docs/PHASE5_REPORT.md) for setup, API, worker recovery, tests and limitations. Set a local `OPTITRACE_API_TOKEN` and an authorized `OPTITRACE_API_ACTOR_ID` in `.env`, then run `./scripts/start_dashboard.ps1` from PowerShell. Open `http://127.0.0.1:5173` and enter the token. The synthetic seed uses the existing Phase 3 warehouse acceptance case decisions and never imports hidden truth labels. The original Phase 4 model evaluation is unchanged.
+
+## Phase 5B acceptance and next validation gate
+
+[Phase 5B report](docs/PHASE5B_REPORT.md) records the accepted Cp/Cpk, station alias, metadata, schema, scheduler and reconciliation work, plus the full forecasting and change-point results. Forecasts can be inspected in the Statistical analytics view as **experimental, read-only** estimates. They do not trigger maintenance; observed drift and maintenance decisions remain governed by the accepted deterministic analysis and human approval path. The forecast missed 14 of 27 future tolerance crossings among eligible synthetic cases and abstained on 56 of 120 cases. The change-point experiment alerted on 18 of 60 clean cases and remains outside the operational API. Do not tune either method against the frozen result.
+
+The Phase 5 accepted source snapshot and manifest, described in the [Phase 5 report](docs/PHASE5_REPORT.md), remain the regression baseline, and earlier evaluation artifacts are preserved. Four older isolated Compose checks in `tests/test_migrations_integration.py` passed during the explicitly authorized supplemental Phase 5B benchmark gate. The [Phase 6 report](docs/PHASE6_REPORT.md) records those results, the subsequent scale and reliability measurements, and the worker outage finding for Phase 7 independent review. The owner accepted Phase 6 within the synthetic local-stack scope; Phase 7A still requires explicit authorization.
+
+## Canonical Git checkout
+
+Phase 6B established the local Git checkout in `$env:USERPROFILE\Documents\Codex\OpticLens` as the canonical source for future review and authorized development. The original `<LOCAL_PROJECT>` remains a backup and holds excluded local artifacts; do not develop in both trees. See [canonical workspace guidance](docs/CANONICAL_WORKSPACE.md) and the [Git history report](docs/GIT_HISTORY_REPORT.md). No GitHub remote has been created.

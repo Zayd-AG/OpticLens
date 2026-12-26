@@ -1,0 +1,49 @@
+{
+  "config": {
+    "context_tokens": 8192,
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "input_usd_per_million": null,
+    "max_output_tokens": 1024,
+    "max_total_tokens": 20000,
+    "model": "qwen3:14b",
+    "output_usd_per_million": null,
+    "provider": "ollama",
+    "seed": 1,
+    "temperature": 0.0,
+    "timeout_seconds": 90
+  },
+  "expected_cases": 162,
+  "frequencies": [
+    1,
+    4
+  ],
+  "magnitudes": [
+    0.12,
+    0.25,
+    0.45
+  ],
+  "model_metadata": {
+    "advertised_context_length": 40960,
+    "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "model": "qwen3:14b",
+    "model_size_bytes": 9276198565,
+    "ollama_version": "0.40.26",
+    "parameter_size": "14.8B",
+    "quantization": "Q4_K_M"
+  },
+  "scoring": "frozen-hybrid-v1: truth-recommendation and decision-policy proxies",
+  "seeds": [
+    9101,
+    9209,
+    9307
+  ],
+  "source_hashes": {
+    "services/agent/evaluate.py": "36461ca82a4dc0579f4b2765b4001fb84b853afdb2e417d88260ea1b33bd6930",
+    "services/agent/evaluate_hybrid.py": "6588af1e7616542443d6de30b44ed41c43afbacfd45247bb6fb841a9a8f00bd4",
+    "services/agent/hybrid.py": "90513ade96436d73497bf098b0ac63d2cabf982956b86965d2f1f9c8de2dc9cc",
+    "services/agent/investigate.py": "6f88d8000fa7d48cebaad1d462a32e023f467560ce3465f79a5cb8ec227d31db",
+    "services/agent/providers.py": "c65469b7ae6636a585e8a656e7fb8697614e6f8bf8c9d6d9e7c95fa3956b798c",
+    "services/agent/tools.py": "7dec9dc57552650be3ceb8b79f8fa43a67fadae0662fcd5e1677f1ffe40d8dab"
+  },
+  "split": "final"
+}

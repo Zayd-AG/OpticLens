@@ -203,7 +203,20 @@ def main():
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
     db=Repository()
     owner=uuid.uuid4()
+    next_calibration_scan = 0.0
     while True:
+        if time.monotonic() >= next_calibration_scan:
+            try:
+                from .scheduler import latest_reference_readings, run_daily
+                try:
+                    references = latest_reference_readings()
+                except Exception:
+                    log.exception("reference warehouse unavailable during calibration scan")
+                    references = None
+                run_daily(db,latest_references=references)
+            except Exception:
+                log.exception("calibration scan failed; worker will retry")
+            next_calibration_scan = time.monotonic() + 300
         row=claim(db,owner)
         if row:
             execute(db,row,owner)

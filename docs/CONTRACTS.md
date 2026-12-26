@@ -1,4 +1,10 @@
-# OptiTrace contracts (v1; Phase 2 ingestion subset implemented)
+# OptiTrace contracts
+
+## Phase 5B compatibility contract (under owner review)
+
+`raw_measurement.v1.schema.json` is unchanged and remains valid. `raw_measurement.v2.schema.json` retains the same durable measurement identity and adds exact source station provenance and nullable operator, lot and environmental readings. A V2 event with source provenance must include its source vendor, original record and hash together. Firmware extension fields are bounded. The edge registry requires a factory-specific, source-specific exact alias before an incoming station identifier can resolve to a canonical instrument; it preserves the source identifier for audit. An unknown, ambiguous or conflicting alias requires an explicit human registry decision and cannot be silently normalized.
+
+Version selection is explicit at stream normalization. Unsupported versions, missing required identity/unit fields, renamed required fields, unexpected null/type changes, incompatible units and invalid reference context quarantine with distinct reasons. The raw payload is retained. Optional V2 metadata remains null when absent. Existing canonical columns remain stable; the additive `canonical_analysis_v2` ClickHouse view supplies recipe context for capability analysis without changing Phase 3 `canonical_analysis_v1` reads. PostgreSQL migration 006 permits one-sided product specification limits and adds instrument reference tolerances and the calibration scheduler/alert ledger. These are additive operational contracts; Phase 3/4 frozen evaluation artifacts are unchanged.
 
 This file is the implementation contract, not a record of deployed schemas. All times are UTC RFC 3339 on the wire and `timestamptz`/`DateTime64(6, 'UTC')` in storage. IDs are UUID strings except human-readable factory, metric, product, lot, recipe, and unit codes. Decimal readings travel as strings to avoid JSON floating-point ambiguity. Reject unknown required enum values; additive optional fields require a minor schema revision. A breaking change requires a new topic or API major version and a migration plan.
 

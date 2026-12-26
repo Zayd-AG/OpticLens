@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-25T23:08:19.984551+00:00",
+  "accepted_checks": {
+    "phase3_4_evaluations": {
+      "count": 25,
+      "mismatches": []
+    },
+    "screenshots": {
+      "count": 6,
+      "mismatches": []
+    },
+    "supplemental_phase5b": {
+      "count": 6,
+      "mismatches": []
+    },
+    "accepted_archive": {
+      "count": 1,
+      "mismatches": []
+    },
+    "phase5b_final": {
+      "count": 1,
+      "mismatches": []
+    },
+    "phase5b_development": {
+      "count": 1,
+      "mismatches": []
+    }
+  },
+  "new_phase6_artifacts": {
+    "data\\phase6\\api_concurrency_after_1m.json": "c0c31b69f9cd2b842cadaa3187e0b7e041579c85cb794cdb02d5f1f4a717f584",
+    "data\\phase6\\api_concurrency_during_1m.json": "3a02535ca0545a33d50c1bfc2a8da7665133617aa1e94eaade308b85d4bc5125",
+    "data\\phase6\\kafka_outage_21c0f902d6.db": "4d42237b6f0c140bfa6efb48d3f1045f49560d1a65cd83ba58b0bad15e41888d",
+    "data\\phase6\\kafka_outage_reconciliation.json": "a9e8dc4f6769ce3655ce802bcc4792a85db99e1876beae36a2b534a47626bbe9",
+    "data\\phase6\\kafka_outage_recovery.json": "59f690e68a46453c626c11e1e31506b050de7c329e8b61b5c5db7b4d210c813a",
+    "data\\phase6\\kafka_outage_recovery.spark.log": "539358cfc047f4dc514196f7f1422e42813d01601d185ff60bb2b12ea3dd7770",
+    "data\\phase6\\ollama_local_development.json": "6c69798098922eefbaceeab5cbbd081fa8b7c74b9b7f955ab72dd19eeab776d0",
+    "data\\phase6\\phase2_fault_recovery_v2.json": "06a974abe1c344bad7c1a11250948a1ea637411dcaf1ceaec1f5408b9325b567",
+    "data\\phase6\\phase6_result_checks.json": "826ca344934a8f90097ae6e07a380acdc0f5e6075d239c83062ec6a4ce465e7a",
+    "data\\phase6\\scale_1000000_34f4a63ac8\\edge.db": "e99d44adef6ddd1107ec692526547307dfe5847cd8b2a9a6b066f827a50f2d9e",
+    "data\\phase6\\scale_1000000_34f4a63ac8\\progress.jsonl": "f722b64621283fcb70c7d702d135709724e7d445f14248abba1177c523079afe",
+    "data\\phase6\\scale_1000000_34f4a63ac8\\spark.log": "51db2f6df1f66ff813bc9478987fc092296be5ac05803ea3aaa595b4d35421df",
+    "data\\phase6\\scale_100000_5a185611dd\\edge.db": "abea3a79ed2ccf280f4573cb0fbda7ec089f7c4e652441e9b59b9ad0684bd99c",
+    "data\\phase6\\scale_100000_5a185611dd\\progress.jsonl": "9d125181ebb74233bbb63982faba41cbdf9a25f04bc3f3b8f364ea795299f348",
+    "data\\phase6\\scale_100000_5a185611dd\\spark.log": "88e61cdbf8426cd1417a3f50b4b08dc45a525601fae51e191a9eb77c4be405df",
+    "data\\phase6\\scale_100k_id_sample.json": "a9d809e29312584ee7998d698c862dfc7949563d71d748fce1cd170eec8405b1",
+    "data\\phase6\\scale_100k_id_temporal_sample.json": "e926f7632f903bba431682715fa2e6c0202c7f960300b900cde98ed83781d465",
+    "data\\phase6\\scale_100k_resources.json": "b9578b93d9a059403f3522e37cb1a3d020e4672b7069935c3dec04fbbbffe201",
+    "data\\phase6\\scale_100k_summary.json": "4793334861ce5aa91ba7befb37e417fc029f847ef50c20f436216437f51d0f4c",
+    "data\\phase6\\scale_1m_all_container_resources.jsonl": "bc6d17a70e56f6bc9980d6a0d926ac29e3f15a491bf8c2df0429c517f130b619",
+    "data\\phase6\\scale_1m_host_resources.jsonl": "8db20be022d43f5dfc81849331178d0d45163e1d48eea1c990c71768db42ed9a",
+    "data\\phase6\\scale_1m_id_temporal_sample.json": "007026f576deddabafb6eb9fd8ee5127948609cb8e650ab71f76994020d75344",
+    "data\\phase6\\scale_1m_resources.json": "8f51a75fae9c8cc7986fb18602ebeb0bf7f968b8ec8749fb1c76c1c7ee6c7bf1",
+    "data\\phase6\\scale_1m_summary.json": "a13718c0486a2b92384ac61fda370c6452629ea98cc87efc61678049f219761d",
+    "data\\phase6\\spark_offsets_10000_100k.json": "323eda2963279b741d4e3b990e5cae802f98cb1d4599b0d64d11010e6cc7734e",
+    "data\\phase6\\spark_offsets_10000_100k.spark.log": "dde2d01942c3485b5d7cf844f5de40f46123d57d70f826bcb114a74e5405a812",
+    "data\\phase6\\spark_offsets_10000_100k_v2.json": "ea67e35f4b7e155c6199fff853891d70997134a66078548b5a2d7cf61bad46e4",
+    "data\\phase6\\spark_offsets_10000_100k_v2.spark.log": "76aacfc8fd15ccef9e1aa4455ca34808c083ba8321ddd9c47763134e1fcffee5",
+    "data\\phase6\\supplemental_phase5b_core.json": "3048fe307ab71b1ef316635846f39c2c1e4395d8f48e2fc42a9ba11a12014c3b",
+    "data\\phase6\\supplemental_phase5b_core_v2.json": "49eeb551ee5705d6c007f6c9010c20599db60803437800cb10e1c59565276a6d",
+    "data\\phase6\\supplemental_phase5b_dashboard.json": "3c5f2283c4660e999b92c719cbcc5f452b9dc41a792f928c858a6b5a6e959638",
+    "data\\phase6\\supplemental_phase5b_live_capability.json": "1992e95520d8203e7693bbe78d8a6bcfa200cd72fed9583ff2cdd09f94159077",
+    "data\\phase6\\supplemental_phase5b_render.json": "c52c82a603e2ab18e7888a56acbde8fe7674531d7c03ea6d28dcfd51b1d45a10",
+    "data\\phase6\\supplemental_phase5b_scheduler.json": "f8001dd6e7693156138477a66e99d7433decc86886094519f58422d04e0d2b5b",
+    "data\\phase6\\warehouse_compare_100k.json": "055163c1dd0676ed7644314c76caf936b6c6eb25aa13e718e06c0eefd508666a",
+    "data\\phase6\\warehouse_compare_1m.json": "52da1c23fa2c0a4b88c7291a87214694247115237a4b81078ffbd4e939cb5cf8",
+    "data\\phase6\\worker_postgres_outage.json": "a20911e46b5beffc716a12fc37a3a513057b567591bde6aafa56f3883fddcc1d",
+    "data\\phase6\\worker_postgres_outage_worker_failure.log": "169885fb1290d76d42ecb372b98cd77e0505ffe4b46e8d5ba17eb150499b89f2",
+    "data\\phase6\\worker_postgres_outage_worker_recovery.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase6_documents": {
+    "docs\\PHASE6_REPORT.md": "ba1fe73eb9e518a10cfa27690fb7ff64de4266965ee8e390278ea63252bbc15a",
+    "docs\\PHASE6_BENCHMARK_FREEZE.md": "9a5eca3cd847bbbfabb989f1d5498e14ae07498d3bd6085a0c695189135429b9",
+    "docs\\PHASE6_PERFORMANCE_FREEZE.md": "c0ce595717b59aba4fd2525c1bfc18e0dca82d7c653230343b82b49068720694",
+    "docs\\ENGINEERING_LOG.md": "c3a04d98cfcde101132b54258f333359bc4c89f7c8b6a75c3fab8164e2f288d3",
+    "docs\\ARCHITECTURE.md": "e95d09b005090a655bba46cee275a2b9d3113ff47bf769d196fc563325153691",
+    "docs\\IMPLEMENTATION.md": "d304a004b6354e3ee67e67113d4efc12f36a6a3ae09bb6ae56c22b6969bf658c",
+    "AGENTS.md": "1c9b182f6b457c762045050d33f76669c22313e7518c970b993195cc1f3a506e",
+    "README.md": "7f0e09752dd6c0291ae0954280a453eb57e3ae7812343595d1a081cfcbae4674"
+  },
+  "all_accepted_match": true
+}

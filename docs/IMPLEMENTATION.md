@@ -1,5 +1,9 @@
 # OptiTrace implementation plan
 
+## Phase 5B implementation record (accepted synthetic MVP)
+
+The owner accepted Phases 5 and 5B for the synthetic MVP. The implemented extensions are described with code paths and actual validation in `PHASE5B_REPORT.md`; `PHASE5B_FREEZE.md` records the fresh evaluation protocol. The accepted Phase 5 source archive and manifest remain the regression baseline. Phase 3 statistical attribution and Phase 4 agent decisions were not replaced. The owner subsequently authorized Phase 6 benchmarks, recorded in `PHASE6_REPORT.md`, for review without Phase 6 acceptance. Current execution entry points are `scripts/start_dashboard.ps1`, `scripts/manage_station_identity.py`, `scripts/evaluate_phase5b_final.py`, the existing API and worker, and the React dashboard. PostgreSQL migration 006 and ClickHouse migration 004 are applied by the start script. Production operation, site calendars and real manufacturing statistical validation are outstanding.
+
 This is a phased specification. Phase 0 is complete and the Phase 1 local acceptance gate passed on 2026-12-24; see `docs/PHASE1_REPORT.md`. Phase 2 ingestion was separately authorized and is documented in `docs/INGESTION.md` and `docs/PHASE2_REPORT.md`. Later phases require separate approval.
 
 ## Build principles and environment
@@ -145,4 +149,4 @@ remaining model-value limitation. Phase 5 is still unauthorized.
 
 ## Phase 5 implementation decision
 
-The explicit Phase 5 specification authorized a FastAPI/React dashboard. `services/api/dashboard.py` reads validated operational and warehouse cohorts; `services/api/jobs.py` manages a PostgreSQL backed lease queue; `web/` renders six primary views. `scripts/start_dashboard.ps1` applies the queue migration, idempotently seeds local synthetic operational data, and starts API, worker and frontend. The seed takes operational decisions from existing warehouse acceptance artifacts and excludes ground truth. Dashboard values and job states come from services, not placeholder metrics. Phase 6 awaits explicit authorization.
+The explicit Phase 5 specification authorized a FastAPI/React dashboard. `services/api/dashboard.py` reads validated operational and warehouse cohorts; `services/api/jobs.py` manages a PostgreSQL backed lease queue; `web/` renders six primary views. `scripts/start_dashboard.ps1` applies the queue migration, idempotently seeds local synthetic operational data, and starts API, worker and frontend. The seed takes operational decisions from existing warehouse acceptance artifacts and excludes ground truth. Dashboard values and job states come from services, not placeholder metrics. The owner later authorized Phase 6 benchmarks; the observed PostgreSQL outage worker exit awaits Phase 7 independent review, with no speculative fix.

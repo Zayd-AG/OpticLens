@@ -1,0 +1,115 @@
+{
+  "size": 100000,
+  "topic": "phase6.scale.100000.5a185611dd",
+  "postgres_table": "phase6_compare_100000_62de255f",
+  "started_at": "2026-12-25T22:22:36.775423+00:00",
+  "status": "completed",
+  "postgres_layout": "logged heap, indexed by instrument_id after load, ANALYZE",
+  "source": "<LOCAL_PROJECT>\\data\\operational\\large_acceptance\\measurements.ndjson",
+  "queries": {
+    "count": {
+      "postgres_ms": [
+        3.558,
+        3.418,
+        3.378,
+        3.533
+      ],
+      "clickhouse_ms": [
+        22.732,
+        4.818,
+        21.012,
+        27.371
+      ],
+      "postgres_rows": [
+        [
+          "100000"
+        ]
+      ],
+      "clickhouse_rows": [
+        {
+          "n": 100000
+        }
+      ]
+    },
+    "factory_group": {
+      "postgres_ms": [
+        14.181,
+        10.429,
+        10.533,
+        10.36
+      ],
+      "clickhouse_ms": [
+        8.82,
+        28.286,
+        6.501,
+        18.582
+      ],
+      "postgres_rows": [
+        [
+          "F01",
+          "33870",
+          "59.281662"
+        ],
+        [
+          "F02",
+          "33375",
+          "58.566446"
+        ],
+        [
+          "F03",
+          "32755",
+          "58.462137"
+        ]
+      ],
+      "clickhouse_rows": [
+        {
+          "factory_id": "F01",
+          "n": 33870,
+          "mean": 59.281662
+        },
+        {
+          "factory_id": "F02",
+          "n": 33375,
+          "mean": 58.566446
+        },
+        {
+          "factory_id": "F03",
+          "n": 32755,
+          "mean": 58.462137
+        }
+      ]
+    },
+    "instrument_filter": {
+      "postgres_ms": [
+        1.703,
+        1.863,
+        1.52,
+        1.554
+      ],
+      "clickhouse_ms": [
+        7.774,
+        17.733,
+        28.206,
+        5.645
+      ],
+      "postgres_rows": [
+        [
+          "1379",
+          "57.716600"
+        ]
+      ],
+      "clickhouse_rows": [
+        {
+          "n": 1379,
+          "mean": 57.7166
+        }
+      ]
+    }
+  },
+  "postgres_copy_seconds": 0.524,
+  "postgres_index_analyze_seconds": 0.083,
+  "postgres_table_bytes": 10371072,
+  "sample_instrument": "aaada588-8a29-5935-9938-972e4514c3e0",
+  "postgres_table_dropped": true,
+  "ended_at": "2026-12-25T22:22:37.673951+00:00"
+}

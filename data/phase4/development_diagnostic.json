@@ -1,0 +1,190 @@
+{
+  "cases": 162,
+  "dataset": "phase4-heldout-synthetic-v1",
+  "magnitudes": [
+    0.12,
+    0.25,
+    0.45
+  ],
+  "methods": {
+    "deterministic_rule": {
+      "abstention_rate": 0.5679012345679012,
+      "accepted_evidence_reference_correctness": 1.0,
+      "accuracy": 0.43209876543209874,
+      "cases": 162,
+      "confusion": {
+        "combined_faults": {
+          "combined_faults": 5,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 2,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "environmental_effect": {
+          "combined_faults": 0,
+          "environmental_effect": 7,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 2,
+          "operator_bias": 0
+        },
+        "instrument_bias": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 6,
+          "instrument_drift": 2,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 0,
+          "operator_bias": 0
+        },
+        "instrument_drift": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 5,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 4,
+          "operator_bias": 0
+        },
+        "insufficient_evidence": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 18,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 0,
+          "operator_bias": 0
+        },
+        "manufacturing_batch": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 8,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "measurement_noise": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 1,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 0,
+          "measurement_noise": 5,
+          "no_signal": 3,
+          "operator_bias": 0
+        },
+        "no_signal": {
+          "combined_faults": 0,
+          "environmental_effect": 1,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 8,
+          "operator_bias": 0
+        },
+        "operator_bias": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 1,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 0,
+          "operator_bias": 8
+        }
+      },
+      "estimated_api_cost_usd": 0.0,
+      "input_tokens": 0,
+      "mean_latency_ms": 2.281686419618056,
+      "mean_tool_call_count": 10,
+      "output_tokens": 0,
+      "p95_latency_ms": 2.867700000933837,
+      "per_class": {
+        "combined_faults": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "environmental_effect": {
+          "precision": 0.875,
+          "recall": 0.3888888888888889,
+          "support": 18
+        },
+        "instrument_bias": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "support": 18
+        },
+        "instrument_drift": {
+          "precision": 0.5555555555555556,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "insufficient_evidence": {
+          "precision": 0.1956521739130435,
+          "recall": 1.0,
+          "support": 18
+        },
+        "manufacturing_batch": {
+          "precision": 0.8,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "measurement_noise": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "no_signal": {
+          "precision": 0.42105263157894735,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "operator_bias": {
+          "precision": 1.0,
+          "recall": 0.4444444444444444,
+          "support": 18
+        }
+      },
+      "unsupported_factual_claim_attempts": 0
+    },
+    "fixed_summary_llm": {
+      "status": "not_run_no_authorized_model_endpoint"
+    },
+    "tool_calling_llm": {
+      "status": "not_run_no_authorized_model_endpoint"
+    }
+  },
+  "model": null,
+  "real_model_runs": false,
+  "reference_frequencies": [
+    1,
+    4
+  ],
+  "seeds": [
+    6101,
+    6209,
+    6307
+  ],
+  "truth_boundary": "truth used only in scorer after snapshot construction"
+}

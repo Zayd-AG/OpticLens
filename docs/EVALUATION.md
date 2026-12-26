@@ -1,5 +1,9 @@
 # OptiTrace evaluation protocol
 
+## Phase 5B evaluation record
+
+The Phase 3/4 frozen case sets and scoring remain unchanged. `data/phase5b/fresh_evaluation.json` is an inspected development diagnostic; it revealed that an already observed reference tolerance breach had been conflated with a future forecast crossing. The code now abstains with `observed_tolerance_breach`. The revised protocol, seeds, methods, selection threshold and report metrics were written to `PHASE5B_FREEZE.md` before `data/phase5b/fresh_evaluation_v2.json` was generated. The latter is the fresh synthetic Phase 5B result, not a real factory validation or an independent external dataset. It includes every individual case. `PHASE5B_REPORT.md` reports errors by horizon, crossing outcomes, abstentions, and the unfavorable change-point clean false-alert rate. No final-set tuning followed the run.
+
 This is a prospective protocol, not a result report. Publish measured numbers only after running the named workload and saving raw outputs. Use seeded synthetic data with a separate truth file inaccessible to ingestion, analytics, and the investigation agent. Initial scale is 1 million measurements, 80 instruments, 3 factories; 10 million is a separate stretch run. Record exact event counts per scenario because an instrument's activity and reference cadence determine statistical power.
 
 ## Reproducible workload

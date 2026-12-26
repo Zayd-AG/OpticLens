@@ -1,5 +1,9 @@
 # Phase 2 ingestion design and operation
 
+## Phase 5B extensions (under owner review)
+
+The Phase 2 V1 path and at-least-once attempt ledger remain in place. Phase 5B edge migration 002 adds an exact alias registry scoped to factory and source vendor. `scripts/manage_station_identity.py` is the human registration/resolution entry point; the source station ID is retained, and uncertain mappings quarantine instead of using string similarity. Raw V2 permits missing operator, batch and environmental readings while retaining nulls. Missing instrument identity, measurement unit and valid reference context are breaking. Explicit schema-version dispatch records unsupported versions and incompatible field/type/unit changes as quarantined attempts, retaining the original payload. The existing canonical analytical view remains available; the additive recipe-aware view supports process capability. Ingestion health exposes canonical metadata completeness and ingest-time schema incidents. No unmeasured Kafka lag or collector backlog is presented as measured.
+
 OptiTrace is a local synthetic engineering project. Phase 2 implements a SQLite edge outbox, Kafka transport, a PySpark Structured Streaming validation job, and an append-only ClickHouse attempt ledger. It does not implement analytics, alerts, an agent, or a frontend.
 
 ## Vendor input contracts

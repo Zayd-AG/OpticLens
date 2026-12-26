@@ -248,6 +248,7 @@ def test_real_fault_recovery_and_reconciliation() -> None:
                        distinct_kafka_attempts=distinct_attempts,
                        physical_duplicate_rows=physical - distinct_attempts,
                        conflicting_measurements=conflicts)
-        output = ROOT / "data" / "phase2" / "integration_result.json"
+        output = Path(os.environ.get("OPTITRACE_PHASE2_RESULT_PATH",
+                                     str(ROOT / "data" / "phase2" / "integration_result.json")))
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(metrics, indent=2, sort_keys=True), encoding="utf-8")

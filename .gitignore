@@ -1,14 +1,41 @@
+# Local configuration and credentials
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Runtime state, dependencies, and build output
 .venv/
 .uv-cache/
-__pycache__/
 .pytest_cache/
+__pycache__/
 *.py[cod]
-data/
-*.log
-
+*.egg-info/
 web/node_modules/
 web/dist/
 web/test-results/
 web/playwright-report/
 web/.vite/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.log
+
+# Generated data and large raw evaluation output
+/data/operational/
+/data/restricted_truth/
+/data/phase4/**/results.jsonl
+/data/phase6/**/progress.jsonl
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth

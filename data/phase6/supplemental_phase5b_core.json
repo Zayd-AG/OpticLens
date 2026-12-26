@@ -1,0 +1,338 @@
+{
+  "benchmark": "phase6_supplemental_phase5b_v1",
+  "seed": 62026,
+  "data_quality": [
+    {
+      "size": 120,
+      "expected_valid_attempts": 70,
+      "expected_invalid_attempts": 50,
+      "valid_acceptance_rate": 1.0,
+      "invalid_rejection_rate": 1.0,
+      "correct_station_resolution_rate": 1.0,
+      "incorrect_station_merges": 0,
+      "quarantine_accuracy": 1.0,
+      "edge_quarantine_reasons": {
+        "unknown_station_alias": 10,
+        "ambiguous_station_alias": 10
+      },
+      "metadata_missing_among_valid_attempts": {
+        "missing_operator_id": 10,
+        "missing_lot_id": 10,
+        "missing_ambient_temp_c": 10
+      },
+      "canonical_expected": 40,
+      "canonical_actual": 40,
+      "canonical_id_mismatches": 0,
+      "parse_hash_only": {
+        "samples_ms": [
+          0.6297,
+          0.6158,
+          0.6149
+        ],
+        "median_ms": 0.6158,
+        "min_ms": 0.6149,
+        "max_ms": 0.6297
+      },
+      "full_normalize": {
+        "samples_ms": [
+          35.6135,
+          31.5465,
+          53.1188
+        ],
+        "median_ms": 35.6135,
+        "min_ms": 31.5465,
+        "max_ms": 53.1188
+      },
+      "validation_overhead_ratio_to_parse_hash_proxy": 57.832900292302696
+    },
+    {
+      "size": 1200,
+      "expected_valid_attempts": 700,
+      "expected_invalid_attempts": 500,
+      "valid_acceptance_rate": 1.0,
+      "invalid_rejection_rate": 1.0,
+      "correct_station_resolution_rate": 1.0,
+      "incorrect_station_merges": 0,
+      "quarantine_accuracy": 1.0,
+      "edge_quarantine_reasons": {
+        "unknown_station_alias": 100,
+        "ambiguous_station_alias": 100
+      },
+      "metadata_missing_among_valid_attempts": {
+        "missing_operator_id": 100,
+        "missing_lot_id": 100,
+        "missing_ambient_temp_c": 100
+      },
+      "canonical_expected": 400,
+      "canonical_actual": 400,
+      "canonical_id_mismatches": 0,
+      "parse_hash_only": {
+        "samples_ms": [
+          4.6359,
+          4.3381,
+          4.6232
+        ],
+        "median_ms": 4.6232,
+        "min_ms": 4.3381,
+        "max_ms": 4.6359
+      },
+      "full_normalize": {
+        "samples_ms": [
+          301.9463,
+          295.8481,
+          347.1646
+        ],
+        "median_ms": 301.9463,
+        "min_ms": 295.8481,
+        "max_ms": 347.1646
+      },
+      "validation_overhead_ratio_to_parse_hash_proxy": 65.31110486243296
+    },
+    {
+      "size": 6000,
+      "expected_valid_attempts": 3500,
+      "expected_invalid_attempts": 2500,
+      "valid_acceptance_rate": 1.0,
+      "invalid_rejection_rate": 1.0,
+      "correct_station_resolution_rate": 1.0,
+      "incorrect_station_merges": 0,
+      "quarantine_accuracy": 1.0,
+      "edge_quarantine_reasons": {
+        "unknown_station_alias": 500,
+        "ambiguous_station_alias": 500
+      },
+      "metadata_missing_among_valid_attempts": {
+        "missing_operator_id": 500,
+        "missing_lot_id": 500,
+        "missing_ambient_temp_c": 500
+      },
+      "canonical_expected": 2000,
+      "canonical_actual": 2000,
+      "canonical_id_mismatches": 0,
+      "parse_hash_only": {
+        "samples_ms": [
+          32.7269,
+          42.7149,
+          32.2615
+        ],
+        "median_ms": 32.7269,
+        "min_ms": 32.2615,
+        "max_ms": 42.7149
+      },
+      "full_normalize": {
+        "samples_ms": [
+          1458.2395,
+          1523.6881,
+          1471.3851
+        ],
+        "median_ms": 1471.3851,
+        "min_ms": 1458.2395,
+        "max_ms": 1523.6881
+      },
+      "validation_overhead_ratio_to_parse_hash_proxy": 44.95950120543039
+    }
+  ],
+  "forecast": {
+    "frozen_result_sha256": "be9095a6fae4e701bc8318c27a9ae55d652aaf7226d58141bff0ca0fae531daa",
+    "final_cases": 120,
+    "eligible": 64,
+    "abstained": 56,
+    "selected_or_abstained": {
+      "mean": 35,
+      "abrupt_change": 10,
+      "linear": 25,
+      "observed_tolerance_breach": 46,
+      "last": 4
+    },
+    "heldout_method_horizon": {
+      "last": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.04454487464018872,
+          "rmse": 0.05540713616011953,
+          "false_warnings": 30,
+          "crossing_hits": 53,
+          "crossing_misses": 25
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.044161911539874886,
+          "rmse": 0.05591054180079492,
+          "false_warnings": 24,
+          "crossing_hits": 41,
+          "crossing_misses": 31
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.044969619735353523,
+          "rmse": 0.05626221219943986,
+          "false_warnings": 17,
+          "crossing_hits": 31,
+          "crossing_misses": 34
+        }
+      },
+      "mean": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.07818361002806266,
+          "rmse": 0.10436534573720353,
+          "false_warnings": 0,
+          "crossing_hits": 0,
+          "crossing_misses": 78
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.08082239862041916,
+          "rmse": 0.10839366555573574,
+          "false_warnings": 0,
+          "crossing_hits": 0,
+          "crossing_misses": 72
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.08321569530504944,
+          "rmse": 0.11131723488163224,
+          "false_warnings": 0,
+          "crossing_hits": 0,
+          "crossing_misses": 65
+        }
+      },
+      "linear": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.03533368134505224,
+          "rmse": 0.046477978087271075,
+          "false_warnings": 3,
+          "crossing_hits": 15,
+          "crossing_misses": 63
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.03551477704607036,
+          "rmse": 0.04698895553957576,
+          "false_warnings": 4,
+          "crossing_hits": 13,
+          "crossing_misses": 59
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.0348512967932587,
+          "rmse": 0.04599458512137645,
+          "false_warnings": 3,
+          "crossing_hits": 9,
+          "crossing_misses": 56
+        }
+      },
+      "smooth": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.03496713504674575,
+          "rmse": 0.04345532985579475,
+          "false_warnings": 3,
+          "crossing_hits": 41,
+          "crossing_misses": 37
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.03626853772021944,
+          "rmse": 0.044841790086011676,
+          "false_warnings": 3,
+          "crossing_hits": 35,
+          "crossing_misses": 37
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.03681101172740695,
+          "rmse": 0.04574019596870604,
+          "false_warnings": 3,
+          "crossing_hits": 29,
+          "crossing_misses": 36
+        }
+      }
+    },
+    "selected_policy_future_crossing": {
+      "true_negative": 37,
+      "false_negative": 14,
+      "true_positive": 13
+    },
+    "precision": 1.0,
+    "recall": 0.48148148148148145,
+    "short_history_status": "insufficient_history",
+    "latency_30_histories": {
+      "samples_ms": [
+        244.1725,
+        230.999,
+        218.9138
+      ],
+      "median_ms": 230.999,
+      "min_ms": 218.9138,
+      "max_ms": 244.1725
+    },
+    "median_ms_per_history": 7.699966666666667,
+    "forecast_driven_maintenance_actions": 0
+  },
+  "capability": {
+    "stable_cohorts": [
+      {
+        "cohort": "synthetic_instrument",
+        "n": 40,
+        "status": "available",
+        "cp": 1.8799999999999997,
+        "cpk": 1.8799999999999997,
+        "absolute_cp_error": 0.0,
+        "absolute_cpk_error": 0.0,
+        "latency": {
+          "samples_ms": [
+            0.0306,
+            0.0289,
+            0.0284
+          ],
+          "median_ms": 0.0289,
+          "min_ms": 0.0284,
+          "max_ms": 0.0306
+        }
+      },
+      {
+        "cohort": "synthetic_batch",
+        "n": 400,
+        "status": "available",
+        "cp": 1.8799999999999997,
+        "cpk": 1.8799999999999997,
+        "absolute_cp_error": 0.0,
+        "absolute_cpk_error": 0.0,
+        "latency": {
+          "samples_ms": [
+            0.2066,
+            0.1976,
+            0.1943
+          ],
+          "median_ms": 0.1976,
+          "min_ms": 0.1943,
+          "max_ms": 0.2066
+        }
+      },
+      {
+        "cohort": "synthetic_instrument",
+        "n": 4000,
+        "status": "available",
+        "cp": 1.8799999999999997,
+        "cpk": 1.8799999999999997,
+        "absolute_cp_error": 0.0,
+        "absolute_cpk_error": 0.0,
+        "latency": {
+          "samples_ms": [
+            1.8702,
+            1.9305,
+            1.8634
+          ],
+          "median_ms": 1.8702,
+          "min_ms": 1.8634,
+          "max_ms": 1.9305
+        }
+      }
+    ],
+    "insufficient_status": "insufficient_data",
+    "unstable_status": "unstable",
+    "unstable_indices_withheld": true
+  }
+}

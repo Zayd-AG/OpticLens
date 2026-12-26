@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "primary_events": 120,
+      "expected": 222,
+      "rendered": "222",
+      "filter_to_render_ms": 2524.0275
+    },
+    {
+      "primary_events": 600,
+      "expected": 646,
+      "rendered": "646",
+      "filter_to_render_ms": 1436.3877999999995
+    },
+    {
+      "primary_events": 1200,
+      "expected": 1216,
+      "rendered": "1,216",
+      "filter_to_render_ms": 395.6288999999997
+    }
+  ]
+}

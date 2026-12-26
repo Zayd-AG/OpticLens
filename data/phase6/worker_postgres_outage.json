@@ -1,0 +1,69 @@
+{
+  "started_at": "2026-12-25T22:59:00.609009+00:00",
+  "failure_log": "data\\phase6\\worker_postgres_outage_worker_failure.log",
+  "recovery_log": "data\\phase6\\worker_postgres_outage_worker_recovery.log",
+  "status": "completed",
+  "before": {
+    "states": {
+      "failed": 1,
+      "succeeded": 14
+    },
+    "attempt_count": 17,
+    "run_count": 14,
+    "duplicate_run_jobs": 0,
+    "prior_queued_job": [
+      "629b4bdb-7d4b-477d-b907-ed8d066995a3",
+      "succeeded",
+      "1",
+      "28c41c77-0d9b-4e52-a133-cdc4945be09e",
+      "2026-12-25 21:51:19.255619+00:00",
+      "2026-12-25 21:52:24.382672+00:00"
+    ],
+    "prior_job_attempts": [
+      [
+        "1",
+        "succeeded",
+        "None",
+        "2026-12-25 21:52:24.131225+00:00",
+        "2026-12-25 21:52:24.382672+00:00"
+      ]
+    ]
+  },
+  "test_worker_pid": 24436,
+  "worker_alive_before_stop": true,
+  "postgres_stopped_at": "2026-12-25T22:59:04.080419+00:00",
+  "postgres_stop_seconds": 0.42,
+  "worker_exit_code": 1,
+  "worker_exit_after_stop_seconds": 4.257,
+  "after": {
+    "states": {
+      "failed": 1,
+      "succeeded": 14
+    },
+    "attempt_count": 17,
+    "run_count": 14,
+    "duplicate_run_jobs": 0,
+    "prior_queued_job": [
+      "629b4bdb-7d4b-477d-b907-ed8d066995a3",
+      "succeeded",
+      "1",
+      "28c41c77-0d9b-4e52-a133-cdc4945be09e",
+      "2026-12-25 21:51:19.255619+00:00",
+      "2026-12-25 21:52:24.382672+00:00"
+    ],
+    "prior_job_attempts": [
+      [
+        "1",
+        "succeeded",
+        "None",
+        "2026-12-25 21:52:24.131225+00:00",
+        "2026-12-25 21:52:24.382672+00:00"
+      ]
+    ]
+  },
+  "postgres_ready_at": "2026-12-25T22:59:09.271712+00:00",
+  "postgres_recovery_seconds": 1.355,
+  "recovery_worker_pid": 38668,
+  "recovery_worker_alive_after_3_seconds": true,
+  "ended_at": "2026-12-25T22:59:12.276651+00:00"
+}

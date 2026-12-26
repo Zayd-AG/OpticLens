@@ -1,0 +1,75 @@
+{
+  "cohorts": [
+    {
+      "cohort_type": "instrument",
+      "id": "00243ecc-18f0-5f1f-bf49-30f2808bdb41",
+      "n": 76,
+      "baseline_n": 40,
+      "study_n": 36,
+      "specification": {
+        "lower": 93,
+        "upper": 95
+      },
+      "result": {
+        "status": "available",
+        "n": 36,
+        "baseline_n": 40,
+        "mean": 93.98202716288888,
+        "within_sigma": 0.0543746052691414,
+        "cp": 6.130312701736635,
+        "cpk": 6.020133590108113,
+        "lower_specification": 93,
+        "upper_specification": 95,
+        "stability_signals": 0,
+        "reason": null,
+        "method": "individuals_moving_range_d2_1_128_v1"
+      },
+      "calculation_latency": {
+        "samples_ms": [
+          0.0299,
+          0.0274,
+          0.0268
+        ],
+        "median_ms": 0.0274,
+        "min_ms": 0.0268,
+        "max_ms": 0.0299
+      }
+    },
+    {
+      "cohort_type": "batch",
+      "id": "W00609",
+      "n": 144,
+      "baseline_n": 40,
+      "study_n": 104,
+      "specification": {
+        "lower": 93,
+        "upper": 95
+      },
+      "result": {
+        "status": "unstable",
+        "n": 104,
+        "baseline_n": 40,
+        "mean": 94.06964250118268,
+        "within_sigma": 0.035131237474995004,
+        "cp": null,
+        "cpk": null,
+        "lower_specification": 93,
+        "upper_specification": 95,
+        "stability_signals": 42,
+        "reason": "control signal or persistent run; capability indices are unreliable",
+        "method": "individuals_moving_range_d2_1_128_v1"
+      },
+      "calculation_latency": {
+        "samples_ms": [
+          0.0588,
+          0.0581,
+          0.0565
+        ],
+        "median_ms": 0.0581,
+        "min_ms": 0.0565,
+        "max_ms": 0.0588
+      }
+    }
+  ],
+  "limitation": "Batch pooling may combine instruments; indices are withheld when the stability screen fails."
+}

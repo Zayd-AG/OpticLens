@@ -1,0 +1,1128 @@
+{
+  "factories": 3,
+  "sample_instrument_id": "2c33e0b4-2032-5251-8afc-f96c04fa07de",
+  "paths": [
+    "/dashboard/overview",
+    "/dashboard/instruments?limit=25",
+    "/dashboard/ingestion",
+    "/dashboard/calibration-alerts?limit=25",
+    "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de"
+  ],
+  "levels": {
+    "1": {
+      "requests": 60,
+      "wall_seconds": 7.702,
+      "requests_per_second": 7.79,
+      "p50_ms": 43.539,
+      "p95_ms": 517.209,
+      "p99_ms": 602.63,
+      "non_200": 0,
+      "observations": [
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 67.176,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.345,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 589.107,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 13.716,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 41.617,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 42.299,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.467,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 558.54,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 15.186,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 47.939,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 62.582,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.291,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 622.089,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.93,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 46.884,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 58.241,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 14.366,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 495.844,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.089,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 44.419,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 43.439,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.682,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 431.473,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 13.217,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 44.165,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 45.007,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.74,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 492.653,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.288,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 46.692,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 58.925,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 14.179,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 500.945,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 13.393,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 43.039,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 59.714,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.454,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 502.178,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 13.585,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 44.075,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 71.826,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 17.291,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 506.739,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.52,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 43.639,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 62.6,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.649,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 489.509,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.024,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 45.311,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 57.815,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.706,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 515.034,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.009,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 42.812,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 42.16,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 14.076,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 452.879,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.135,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 44.092,
+          "bytes": 916
+        }
+      ]
+    },
+    "4": {
+      "requests": 60,
+      "wall_seconds": 3.037,
+      "requests_per_second": 19.76,
+      "p50_ms": 56.529,
+      "p95_ms": 866.764,
+      "p99_ms": 979.538,
+      "non_200": 0,
+      "observations": [
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 21.051,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 21.634,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 50.922,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 18.019,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 53.987,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 60.738,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 14.851,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 55.088,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 54.633,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 17.947,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 17.454,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 65.186,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 64.91,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 16.793,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 647.422,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 16.127,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 61.782,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 58.92,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 17.345,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 990.741,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 21.506,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 942.432,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 772.847,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 13.649,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 54.35,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 55.006,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 17.19,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 60.353,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 59.857,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 19.487,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 19.254,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 62.231,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 60.038,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 19.332,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 862.781,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 17.018,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 59.767,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 61.597,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 25.242,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 757.784,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 17.165,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 73.98,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 749.504,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 16.57,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 57.969,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 18.187,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 60.671,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 69.468,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 18.366,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 971.753,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 18.529,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 58.577,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 642.625,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 16.685,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 62.226,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 18.421,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 58.798,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 809.481,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 764.184,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 547.164,
+          "bytes": 1241
+        }
+      ]
+    },
+    "16": {
+      "requests": 60,
+      "wall_seconds": 2.89,
+      "requests_per_second": 20.762,
+      "p50_ms": 92.689,
+      "p95_ms": 2326.138,
+      "p99_ms": 2493.431,
+      "non_200": 0,
+      "observations": [
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 37.205,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 67.216,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 72.535,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 42.085,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 79.896,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 91.055,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 85.451,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 90.643,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 95.741,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 42.07,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 37.682,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 37.932,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 139.478,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 152.527,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 156.214,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 154.361,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 156.373,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 40.396,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 30.757,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 97.799,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 115.425,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 36.511,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 36.359,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 106.889,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 108.793,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 33.748,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 37.68,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 29.582,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 109.179,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 119.15,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 100.09,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 26.188,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 104.372,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 91.187,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 27.253,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 85.429,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 26.884,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 25.563,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 90.397,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 32.995,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 99.343,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 94.91,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/instruments?limit=25",
+          "status": 200,
+          "ms": 21.562,
+          "bytes": 7360
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 105.214,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/calibration-alerts?limit=25",
+          "status": 200,
+          "ms": 27.755,
+          "bytes": 12189
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 94.192,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/overview",
+          "status": 200,
+          "ms": 86.962,
+          "bytes": 570
+        },
+        {
+          "path": "/dashboard/instruments/2c33e0b4-2032-5251-8afc-f96c04fa07de",
+          "status": 200,
+          "ms": 84.537,
+          "bytes": 916
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 1803.464,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 1975.417,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 1883.939,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 1876.042,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 1947.014,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 2154.517,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 2133.082,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 2159.02,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 2323.678,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 2372.869,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 2490.944,
+          "bytes": 1241
+        },
+        {
+          "path": "/dashboard/ingestion",
+          "status": 200,
+          "ms": 2497.011,
+          "bytes": 1241
+        }
+      ]
+    }
+  },
+  "at": "2026-12-25T22:12:17.158414+00:00",
+  "mode": "api"
+}

@@ -1,0 +1,2605 @@
+{
+  "evaluation": "fresh_phase5b_synthetic_final_v2",
+  "forecast": {
+    "cases": 120,
+    "selected_or_abstained": {
+      "mean": 35,
+      "abrupt_change": 10,
+      "linear": 25,
+      "observed_tolerance_breach": 46,
+      "last": 4
+    },
+    "test_scores_by_method_horizon": {
+      "last": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.04454487464018872,
+          "rmse": 0.05540713616011953,
+          "false_warnings": 30,
+          "crossing_hits": 53,
+          "crossing_misses": 25
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.044161911539874886,
+          "rmse": 0.05591054180079492,
+          "false_warnings": 24,
+          "crossing_hits": 41,
+          "crossing_misses": 31
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.044969619735353523,
+          "rmse": 0.05626221219943986,
+          "false_warnings": 17,
+          "crossing_hits": 31,
+          "crossing_misses": 34
+        }
+      },
+      "mean": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.07818361002806266,
+          "rmse": 0.10436534573720353,
+          "false_warnings": 0,
+          "crossing_hits": 0,
+          "crossing_misses": 78
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.08082239862041916,
+          "rmse": 0.10839366555573574,
+          "false_warnings": 0,
+          "crossing_hits": 0,
+          "crossing_misses": 72
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.08321569530504944,
+          "rmse": 0.11131723488163224,
+          "false_warnings": 0,
+          "crossing_hits": 0,
+          "crossing_misses": 65
+        }
+      },
+      "linear": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.03533368134505224,
+          "rmse": 0.046477978087271075,
+          "false_warnings": 3,
+          "crossing_hits": 15,
+          "crossing_misses": 63
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.03551477704607036,
+          "rmse": 0.04698895553957576,
+          "false_warnings": 4,
+          "crossing_hits": 13,
+          "crossing_misses": 59
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.0348512967932587,
+          "rmse": 0.04599458512137645,
+          "false_warnings": 3,
+          "crossing_hits": 9,
+          "crossing_misses": 56
+        }
+      },
+      "smooth": {
+        "1": {
+          "predictions": 960,
+          "mae": 0.03496713504674575,
+          "rmse": 0.04345532985579475,
+          "false_warnings": 3,
+          "crossing_hits": 41,
+          "crossing_misses": 37
+        },
+        "3": {
+          "predictions": 832,
+          "mae": 0.03626853772021944,
+          "rmse": 0.044841790086011676,
+          "false_warnings": 3,
+          "crossing_hits": 35,
+          "crossing_misses": 37
+        },
+        "5": {
+          "predictions": 704,
+          "mae": 0.03681101172740695,
+          "rmse": 0.04574019596870604,
+          "false_warnings": 3,
+          "crossing_hits": 29,
+          "crossing_misses": 36
+        }
+      }
+    },
+    "future_crossing": {
+      "true_negative": 37,
+      "false_negative": 14,
+      "true_positive": 13
+    },
+    "individual_cases": [
+      {
+        "kind": "steady",
+        "seed": 6101,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6102,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6103,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6104,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6105,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6106,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6107,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6108,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6109,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6110,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6111,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6112,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6113,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6114,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6115,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6116,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6117,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6118,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6119,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6120,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6121,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6122,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6123,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6124,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6125,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6126,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6127,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6128,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6129,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6130,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6131,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6132,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6133,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6134,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6135,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6136,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6137,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6138,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6139,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "steady",
+        "seed": 6140,
+        "status": "available",
+        "selected_method": "mean",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6101,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6102,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6103,
+        "status": "available",
+        "selected_method": "last",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6104,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6105,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 3
+      },
+      {
+        "kind": "trend",
+        "seed": 6106,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6107,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6108,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 5
+      },
+      {
+        "kind": "trend",
+        "seed": 6109,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 5
+      },
+      {
+        "kind": "trend",
+        "seed": 6110,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6111,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6112,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6113,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6114,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6115,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 2
+      },
+      {
+        "kind": "trend",
+        "seed": 6116,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6117,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6118,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6119,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 5
+      },
+      {
+        "kind": "trend",
+        "seed": 6120,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6121,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 5
+      },
+      {
+        "kind": "trend",
+        "seed": 6122,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6123,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6124,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 3
+      },
+      {
+        "kind": "trend",
+        "seed": 6125,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6126,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6127,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 3
+      },
+      {
+        "kind": "trend",
+        "seed": 6128,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6129,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6130,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 4
+      },
+      {
+        "kind": "trend",
+        "seed": 6131,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6132,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6133,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6134,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6135,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6136,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 4
+      },
+      {
+        "kind": "trend",
+        "seed": 6137,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 5
+      },
+      {
+        "kind": "trend",
+        "seed": 6138,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 5
+      },
+      {
+        "kind": "trend",
+        "seed": 6139,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "trend",
+        "seed": 6140,
+        "status": "available",
+        "selected_method": "linear",
+        "crossing_step": 3
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6101,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6102,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6103,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6104,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6105,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6106,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6107,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6108,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6109,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6110,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6111,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6112,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6113,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6114,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6115,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6116,
+        "status": "available",
+        "selected_method": "last",
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6117,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6118,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6119,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6120,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6121,
+        "status": "abrupt_change",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6122,
+        "status": "available",
+        "selected_method": "last",
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6123,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6124,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6125,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6126,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6127,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6128,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6129,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6130,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6131,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6132,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6133,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6134,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6135,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6136,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6137,
+        "status": "available",
+        "selected_method": "last",
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6138,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6139,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      },
+      {
+        "kind": "abrupt",
+        "seed": 6140,
+        "status": "observed_tolerance_breach",
+        "selected_method": null,
+        "crossing_step": null
+      }
+    ]
+  },
+  "change_point": {
+    "cases": 180,
+    "clean_false_alert_rate": 0.3,
+    "abrupt_detection_rate": 1.0,
+    "median_detection_delay": 2.5,
+    "median_localization_error": 1,
+    "by_magnitude": {
+      "1.5": {
+        "n": 60,
+        "detected": 60
+      },
+      "2.5": {
+        "n": 60,
+        "detected": 60
+      }
+    },
+    "individual_cases": [
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7101,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7102,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7103,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7104,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 36
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7105,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7106,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7107,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7108,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 28,
+        "estimated_onset": 21
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7109,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7110,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 30,
+        "estimated_onset": 27
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7111,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 53,
+        "estimated_onset": 48
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7112,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 41
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7113,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7114,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 18,
+        "estimated_onset": 16
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7115,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 70,
+        "estimated_onset": 67
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7116,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7117,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7118,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7119,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7120,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 10,
+        "estimated_onset": 5
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7121,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7122,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 28,
+        "estimated_onset": 25
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7123,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 33,
+        "estimated_onset": 29
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7124,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7125,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7126,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7127,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7128,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7129,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7130,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7131,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7132,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7133,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 39
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7134,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 9,
+        "estimated_onset": 2
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7135,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7136,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7137,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7138,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7139,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7140,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7141,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7142,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 52,
+        "estimated_onset": 48
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7143,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7144,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 46,
+        "estimated_onset": 42
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7145,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7146,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7147,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7148,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7149,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7150,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7151,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7152,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 48,
+        "estimated_onset": 26
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7153,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 5,
+        "estimated_onset": 2
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7154,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7155,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7156,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7157,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7158,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 51,
+        "estimated_onset": 42
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7159,
+        "onset": null,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 17
+      },
+      {
+        "kind": "clean",
+        "magnitude_sigma": 0.0,
+        "seed": 7160,
+        "onset": null,
+        "status": "no_detected_change",
+        "first_alarm": null,
+        "estimated_onset": null
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7101,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 25,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7102,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 46,
+        "estimated_onset": 41
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7103,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 17
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7104,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7105,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 26,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7106,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 46,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7107,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 13,
+        "estimated_onset": 6
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7108,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 44,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7109,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 18
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7110,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 46,
+        "estimated_onset": 42
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7111,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7112,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 39
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7113,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 26,
+        "estimated_onset": 24
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7114,
+        "onset": 40,
+        "status": "detected_onset_uncertain",
+        "first_alarm": 2,
+        "estimated_onset": null
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7115,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7116,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7117,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 25,
+        "estimated_onset": 22
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7118,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 38
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7119,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 30,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7120,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7121,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 26,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7122,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 39
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7123,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 24,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7124,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 45,
+        "estimated_onset": 41
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7125,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7126,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 45,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7127,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 8,
+        "estimated_onset": 3
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7128,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 31,
+        "estimated_onset": 26
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7129,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 25,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7130,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7131,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 12
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7132,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 48,
+        "estimated_onset": 38
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7133,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 25,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7134,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 46,
+        "estimated_onset": 41
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7135,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 27,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7136,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7137,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7138,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 45,
+        "estimated_onset": 41
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7139,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 26,
+        "estimated_onset": 21
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7140,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 40,
+        "estimated_onset": 12
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7141,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 26,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7142,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 18,
+        "estimated_onset": 16
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7143,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7144,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 46,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7145,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 5,
+        "estimated_onset": 3
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7146,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 34
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7147,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 21
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7148,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 31
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7149,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 26,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7150,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7151,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7152,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 44,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7153,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7154,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 44,
+        "estimated_onset": 38
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7155,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7156,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 44,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7157,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7158,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 40,
+        "estimated_onset": 36
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7159,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 1.5,
+        "seed": 7160,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 33,
+        "estimated_onset": 2
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7101,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7102,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 16,
+        "estimated_onset": 2
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7103,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7104,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 18,
+        "estimated_onset": 15
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7105,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7106,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 44,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7107,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7108,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 20,
+        "estimated_onset": 9
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7109,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 21,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7110,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7111,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 21
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7112,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 41,
+        "estimated_onset": 39
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7113,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7114,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 16,
+        "estimated_onset": 14
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7115,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 16,
+        "estimated_onset": 12
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7116,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7117,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 5
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7118,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 9,
+        "estimated_onset": 3
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7119,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 21,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7120,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 39,
+        "estimated_onset": 29
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7121,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7122,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7123,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 18,
+        "estimated_onset": 7
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7124,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 41,
+        "estimated_onset": 35
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7125,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 21
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7126,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 48,
+        "estimated_onset": 42
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7127,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7128,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 44,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7129,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 21,
+        "estimated_onset": 18
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7130,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7131,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7132,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7133,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7134,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7135,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 20,
+        "estimated_onset": 17
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7136,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7137,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7138,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7139,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 21,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7140,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 41,
+        "estimated_onset": 39
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7141,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7142,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7143,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 21,
+        "estimated_onset": 14
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7144,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7145,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 15,
+        "estimated_onset": 11
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7146,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7147,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7148,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7149,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7150,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 41,
+        "estimated_onset": 39
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7151,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 19
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7152,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 35,
+        "estimated_onset": 33
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7153,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 9,
+        "estimated_onset": 7
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7154,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7155,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 23,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7156,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 41
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7157,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 24,
+        "estimated_onset": 21
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7158,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 42,
+        "estimated_onset": 40
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7159,
+        "onset": 20,
+        "status": "detected",
+        "first_alarm": 22,
+        "estimated_onset": 20
+      },
+      {
+        "kind": "abrupt",
+        "magnitude_sigma": 2.5,
+        "seed": 7160,
+        "onset": 40,
+        "status": "detected",
+        "first_alarm": 43,
+        "estimated_onset": 39
+      }
+    ]
+  }
+}

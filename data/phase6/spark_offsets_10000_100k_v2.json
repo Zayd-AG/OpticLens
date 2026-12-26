@@ -1,0 +1,24 @@
+{
+  "topic": "phase6.offsets10000.59c74ec0e1",
+  "checkpoint": "phase6_offsets10000_59c74ec0e1",
+  "max_offsets_per_trigger": 10000,
+  "source_edge_db": "data\\phase6\\scale_100000_5a185611dd\\edge.db",
+  "baseline_topic": "phase6.scale.100000.5a185611dd",
+  "baseline_spark_seconds": 133.16274590000103,
+  "started_at": "2026-12-25T22:54:51.712589+00:00",
+  "status": "completed",
+  "publish_seconds": 1.455,
+  "published": 100000,
+  "publish_errors": [],
+  "kafka_offsets": 100000,
+  "spark_seconds": 52.141,
+  "spark_exit_code": 0,
+  "spark_log": "data\\phase6\\spark_offsets_10000_100k_v2.spark.log",
+  "warehouse": {
+    "attempts": 100000,
+    "valid": 100000,
+    "distinct_ids": 100000
+  },
+  "speedup_vs_baseline": 2.554,
+  "ended_at": "2026-12-25T22:55:46.627103+00:00"
+}

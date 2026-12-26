@@ -1,0 +1,36 @@
+{
+  "all_aggregate_metrics_equal": true,
+  "cases": 2187,
+  "coverage": {
+    "improved_no_reference": {
+      "abstention_rate": 1.0,
+      "attributed_false_alert_rate": 0.0,
+      "classification_coverage": 0.0,
+      "eligible_recall_drift": 0.0,
+      "observable_drift_coverage": 0.205761316872428,
+      "overall_recall_drift": 0.0
+    },
+    "improved_reference": {
+      "abstention_rate": 0.6255144032921811,
+      "attributed_false_alert_rate": 0.012345679012345678,
+      "classification_coverage": 0.3744855967078189,
+      "eligible_recall_drift": 0.92,
+      "observable_drift_coverage": 0.205761316872428,
+      "overall_recall_drift": 0.2880658436213992
+    },
+    "original": {
+      "abstention_rate": 0.638774577046182,
+      "attributed_false_alert_rate": 0.012345679012345678,
+      "classification_coverage": 0.361225422953818,
+      "eligible_recall_drift": 0.6,
+      "observable_drift_coverage": 0.205761316872428,
+      "overall_recall_drift": 0.12345679012345678
+    }
+  },
+  "detector_source_has_no_truth_file_access": true,
+  "eligible_cases_from_predicate": 50,
+  "no_truth_like_fields_in_operational_rows": true,
+  "operational_rows_audited": 421174,
+  "per_case_prediction_mismatches": 0,
+  "truth_file_outside_operational_directory": true
+}

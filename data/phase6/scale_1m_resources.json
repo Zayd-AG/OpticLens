@@ -1,0 +1,48 @@
+{
+  "size": 1000000,
+  "topic": "phase6.scale.1000000.34f4a63ac8",
+  "status": "completed",
+  "container_peaks": {
+    "optitrace-postgres-1": {
+      "samples": 128,
+      "peak_cpu_percent": 3.23,
+      "peak_memory_mib": 36.76
+    },
+    "optitrace-clickhouse-1": {
+      "samples": 128,
+      "peak_cpu_percent": 285.7,
+      "peak_memory_mib": 2654.208
+    },
+    "optitrace-kafka-1": {
+      "samples": 128,
+      "peak_cpu_percent": 152.47,
+      "peak_memory_mib": 2300.928
+    },
+    "optitrace-spark-run-37803c752983": {
+      "samples": 72,
+      "peak_cpu_percent": 123.66,
+      "peak_memory_mib": 2139.136
+    }
+  },
+  "container_samples": 456,
+  "host_samples": 163,
+  "host_peak_cpu_percent": 41,
+  "host_min_free_physical_gib": 1.835,
+  "disk_min_free_gib": 70.001,
+  "volume_bytes_before": {
+    "kafka": 3881996192,
+    "clickhouse": 710708612,
+    "postgres": 67851237
+  },
+  "volume_bytes_after": {
+    "kafka": 6438594780,
+    "clickhouse": 1896906918,
+    "postgres": 67884005
+  },
+  "volume_growth_bytes": {
+    "kafka": 2556598588,
+    "clickhouse": 1186198306,
+    "postgres": 32768
+  },
+  "sampling_limitations": "15-second samples can miss peaks; other host activity shares resources."
+}

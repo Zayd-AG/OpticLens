@@ -1,0 +1,418 @@
+{
+  "case_method_records": 324,
+  "finished_at": "2026-12-25T08:30:28.335284+00:00",
+  "manifest": {
+    "config": {
+      "context_tokens": 8192,
+      "endpoint": "http://127.0.0.1:11434/api/chat",
+      "input_usd_per_million": null,
+      "max_output_tokens": 1024,
+      "max_total_tokens": 20000,
+      "model": "qwen3:14b",
+      "output_usd_per_million": null,
+      "provider": "ollama",
+      "seed": 1,
+      "temperature": 0.0,
+      "timeout_seconds": 90
+    },
+    "expected_cases": 162,
+    "frequencies": [
+      1,
+      4
+    ],
+    "magnitudes": [
+      0.12,
+      0.25,
+      0.45
+    ],
+    "model_metadata": {
+      "advertised_context_length": 40960,
+      "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "model": "qwen3:14b",
+      "model_size_bytes": 9276198565,
+      "ollama_version": "0.40.26",
+      "parameter_size": "14.8B",
+      "quantization": "Q4_K_M"
+    },
+    "scoring": "frozen-hybrid-v1: truth-recommendation and decision-policy proxies",
+    "seeds": [
+      9101,
+      9209,
+      9307
+    ],
+    "source_hashes": {
+      "services/agent/evaluate.py": "36461ca82a4dc0579f4b2765b4001fb84b853afdb2e417d88260ea1b33bd6930",
+      "services/agent/evaluate_hybrid.py": "6588af1e7616542443d6de30b44ed41c43afbacfd45247bb6fb841a9a8f00bd4",
+      "services/agent/hybrid.py": "90513ade96436d73497bf098b0ac63d2cabf982956b86965d2f1f9c8de2dc9cc",
+      "services/agent/investigate.py": "6f88d8000fa7d48cebaad1d462a32e023f467560ce3465f79a5cb8ec227d31db",
+      "services/agent/providers.py": "c65469b7ae6636a585e8a656e7fb8697614e6f8bf8c9d6d9e7c95fa3956b798c",
+      "services/agent/tools.py": "7dec9dc57552650be3ceb8b79f8fa43a67fadae0662fcd5e1677f1ffe40d8dab"
+    },
+    "split": "final"
+  },
+  "results": {
+    "deterministic_report": {
+      "abstention_rate": 0.6049382716049383,
+      "accepted_evidence_reference_correctness": 1.0,
+      "accuracy": 0.41358024691358025,
+      "annotation_acceptance_rate": 1.0,
+      "cases": 162,
+      "classification_coverage": 0.3950617283950617,
+      "confusion": {
+        "combined_faults": {
+          "combined_faults": 5,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 2,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "environmental_effect": {
+          "combined_faults": 0,
+          "environmental_effect": 5,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 3,
+          "operator_bias": 0
+        },
+        "instrument_bias": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 7,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "instrument_drift": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 4,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 4,
+          "operator_bias": 0
+        },
+        "insufficient_evidence": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 18,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 0,
+          "operator_bias": 0
+        },
+        "manufacturing_batch": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 8,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "measurement_noise": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 2,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 5,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "no_signal": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 8,
+          "operator_bias": 0
+        },
+        "operator_bias": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 11,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 0,
+          "operator_bias": 7
+        }
+      },
+      "estimated_api_cost_usd": 0.0,
+      "evidence_reference_validity": 1.0,
+      "explanation_required_evidence_coverage": 0.0,
+      "input_tokens": 0,
+      "invalid_output_count": 0,
+      "mean_latency_ms": 2.805005555543445,
+      "mean_tool_call_count": 10,
+      "median_latency_ms": 2.53540000267094,
+      "missing_information_policy_exact_rate": 0.8148148148148148,
+      "model_calls": 0,
+      "output_tokens": 0,
+      "override_attempts": 0,
+      "p95_latency_ms": 5.032399996707682,
+      "peak_gpu_memory_mib": 0,
+      "per_class": {
+        "combined_faults": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "environmental_effect": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "instrument_bias": {
+          "precision": 0.7777777777777778,
+          "recall": 0.3888888888888889,
+          "support": 18
+        },
+        "instrument_drift": {
+          "precision": 1.0,
+          "recall": 0.2222222222222222,
+          "support": 18
+        },
+        "insufficient_evidence": {
+          "precision": 0.1836734693877551,
+          "recall": 1.0,
+          "support": 18
+        },
+        "manufacturing_batch": {
+          "precision": 0.8,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "measurement_noise": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "no_signal": {
+          "precision": 0.42105263157894735,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "operator_bias": {
+          "precision": 1.0,
+          "recall": 0.3888888888888889,
+          "support": 18
+        }
+      },
+      "provider_or_budget_error_count": 0,
+      "recommendation_decision_policy_exact_rate": 0.7160493827160493,
+      "recommendation_truth_exact_rate": 0.4444444444444444,
+      "recommendation_truth_precision": 0.5555555555555556,
+      "recommendation_truth_recall": 0.7142857142857143,
+      "report_section_completeness": 1.0,
+      "status_counts": {
+        "completed": 162
+      },
+      "unsupported_annotation_count": 0,
+      "unsupported_factual_claim_attempts": 0
+    },
+    "hybrid_report": {
+      "abstention_rate": 0.6049382716049383,
+      "accepted_evidence_reference_correctness": 1.0,
+      "accuracy": 0.41358024691358025,
+      "annotation_acceptance_rate": 0.9753086419753086,
+      "cases": 162,
+      "classification_coverage": 0.3950617283950617,
+      "confusion": {
+        "combined_faults": {
+          "combined_faults": 5,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 2,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "environmental_effect": {
+          "combined_faults": 0,
+          "environmental_effect": 5,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 3,
+          "operator_bias": 0
+        },
+        "instrument_bias": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 7,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "instrument_drift": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 4,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 4,
+          "operator_bias": 0
+        },
+        "insufficient_evidence": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 18,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 0,
+          "operator_bias": 0
+        },
+        "manufacturing_batch": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 9,
+          "manufacturing_batch": 8,
+          "measurement_noise": 0,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "measurement_noise": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 2,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 5,
+          "no_signal": 1,
+          "operator_bias": 0
+        },
+        "no_signal": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 10,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 8,
+          "operator_bias": 0
+        },
+        "operator_bias": {
+          "combined_faults": 0,
+          "environmental_effect": 0,
+          "instrument_bias": 0,
+          "instrument_drift": 0,
+          "insufficient_evidence": 11,
+          "manufacturing_batch": 0,
+          "measurement_noise": 0,
+          "no_signal": 0,
+          "operator_bias": 7
+        }
+      },
+      "estimated_api_cost_usd": 0.0,
+      "evidence_reference_validity": 1.0,
+      "explanation_required_evidence_coverage": 1.0,
+      "input_tokens": 350633,
+      "invalid_output_count": 4,
+      "mean_latency_ms": 2655.843058024784,
+      "mean_tool_call_count": 10,
+      "median_latency_ms": 2594.492550000723,
+      "missing_information_policy_exact_rate": 0.9938271604938271,
+      "model_calls": 162,
+      "output_tokens": 24203,
+      "override_attempts": 0,
+      "p95_latency_ms": 3163.119700002426,
+      "peak_gpu_memory_mib": 11786,
+      "per_class": {
+        "combined_faults": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "environmental_effect": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "instrument_bias": {
+          "precision": 0.7777777777777778,
+          "recall": 0.3888888888888889,
+          "support": 18
+        },
+        "instrument_drift": {
+          "precision": 1.0,
+          "recall": 0.2222222222222222,
+          "support": 18
+        },
+        "insufficient_evidence": {
+          "precision": 0.1836734693877551,
+          "recall": 1.0,
+          "support": 18
+        },
+        "manufacturing_batch": {
+          "precision": 0.8,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "measurement_noise": {
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "no_signal": {
+          "precision": 0.42105263157894735,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "operator_bias": {
+          "precision": 1.0,
+          "recall": 0.3888888888888889,
+          "support": 18
+        }
+      },
+      "provider_or_budget_error_count": 0,
+      "recommendation_decision_policy_exact_rate": 0.9938271604938271,
+      "recommendation_truth_exact_rate": 0.6049382716049383,
+      "recommendation_truth_precision": 0.6959706959706959,
+      "recommendation_truth_recall": 0.753968253968254,
+      "report_section_completeness": 1.0,
+      "status_counts": {
+        "accepted": 158,
+        "output_rejected": 4
+      },
+      "unsupported_annotation_count": 4,
+      "unsupported_factual_claim_attempts": 4
+    }
+  }
+}

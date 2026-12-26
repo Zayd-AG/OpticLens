@@ -1,0 +1,972 @@
+{"at": "2026-12-25T07:16:35.330414+00:00", "attempt_id": "89e98101-8ac5-44c9-ab22-4f10979bf60b", "case_index": 0, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.335790+00:00", "attempt_id": "89e98101-8ac5-44c9-ab22-4f10979bf60b", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.337992+00:00", "attempt_id": "79bac0ee-65f0-41fb-b1b1-b091eab6e0c4", "case_index": 1, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.341627+00:00", "attempt_id": "79bac0ee-65f0-41fb-b1b1-b091eab6e0c4", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.343526+00:00", "attempt_id": "8b795a0d-06f5-4e0e-88f2-54ba26d7bf6c", "case_index": 2, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.347041+00:00", "attempt_id": "8b795a0d-06f5-4e0e-88f2-54ba26d7bf6c", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.348747+00:00", "attempt_id": "a17e6cd1-3bcc-4e52-8898-76ba33d39e6b", "case_index": 3, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.351596+00:00", "attempt_id": "a17e6cd1-3bcc-4e52-8898-76ba33d39e6b", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.353047+00:00", "attempt_id": "c4f394eb-5bd9-4b0c-8100-3811810d5a45", "case_index": 4, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.356176+00:00", "attempt_id": "c4f394eb-5bd9-4b0c-8100-3811810d5a45", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.357723+00:00", "attempt_id": "7d25b141-f0f1-43fe-b07e-066bcb192ff4", "case_index": 5, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.360906+00:00", "attempt_id": "7d25b141-f0f1-43fe-b07e-066bcb192ff4", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.362606+00:00", "attempt_id": "ffc0c79f-68f9-43e0-92c9-ca3979379804", "case_index": 6, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.366088+00:00", "attempt_id": "ffc0c79f-68f9-43e0-92c9-ca3979379804", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.367874+00:00", "attempt_id": "0db63ed6-64c4-43c6-988f-02dce711ab5f", "case_index": 7, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.370779+00:00", "attempt_id": "0db63ed6-64c4-43c6-988f-02dce711ab5f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.372347+00:00", "attempt_id": "ae6eb8b6-f849-4936-8c34-d4ec8f487375", "case_index": 8, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.375384+00:00", "attempt_id": "ae6eb8b6-f849-4936-8c34-d4ec8f487375", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.376884+00:00", "attempt_id": "c9f4e055-e2c6-4846-827b-5355d47a4504", "case_index": 9, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.380537+00:00", "attempt_id": "c9f4e055-e2c6-4846-827b-5355d47a4504", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.382076+00:00", "attempt_id": "94bc507e-971e-4dfd-b3f4-d1c4c2ba2182", "case_index": 10, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.385322+00:00", "attempt_id": "94bc507e-971e-4dfd-b3f4-d1c4c2ba2182", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.386838+00:00", "attempt_id": "639e84a9-f63e-400f-afbd-662c9257dd1f", "case_index": 11, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.389824+00:00", "attempt_id": "639e84a9-f63e-400f-afbd-662c9257dd1f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.391379+00:00", "attempt_id": "6312b535-5e2b-4141-b1a2-69bb2a247b04", "case_index": 12, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.394864+00:00", "attempt_id": "6312b535-5e2b-4141-b1a2-69bb2a247b04", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.396615+00:00", "attempt_id": "1e5987ee-a18e-4923-94db-e856b6289344", "case_index": 13, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.399625+00:00", "attempt_id": "1e5987ee-a18e-4923-94db-e856b6289344", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.401060+00:00", "attempt_id": "974a26da-1517-4a14-a079-a89ca18df717", "case_index": 14, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.404356+00:00", "attempt_id": "974a26da-1517-4a14-a079-a89ca18df717", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.406518+00:00", "attempt_id": "8fa8e1d3-0fef-4633-a705-3b560e3e6f3a", "case_index": 15, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.409377+00:00", "attempt_id": "8fa8e1d3-0fef-4633-a705-3b560e3e6f3a", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.411170+00:00", "attempt_id": "7aea18d8-225a-49f6-aa72-569acb58b26c", "case_index": 16, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.414561+00:00", "attempt_id": "7aea18d8-225a-49f6-aa72-569acb58b26c", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.416378+00:00", "attempt_id": "06b3e784-9b73-4ac0-9d2a-d057bcd988af", "case_index": 17, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.419375+00:00", "attempt_id": "06b3e784-9b73-4ac0-9d2a-d057bcd988af", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.421266+00:00", "attempt_id": "4f4dfc29-7516-491a-a4cf-9f56fb03a262", "case_index": 18, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.424713+00:00", "attempt_id": "4f4dfc29-7516-491a-a4cf-9f56fb03a262", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.426595+00:00", "attempt_id": "51bdcb71-7792-4e8e-be69-12a210cd21dd", "case_index": 19, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.429744+00:00", "attempt_id": "51bdcb71-7792-4e8e-be69-12a210cd21dd", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.431472+00:00", "attempt_id": "76465c9d-81bd-42c3-8644-6304da37bd0d", "case_index": 20, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.434756+00:00", "attempt_id": "76465c9d-81bd-42c3-8644-6304da37bd0d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.436781+00:00", "attempt_id": "cb6b997f-e773-42bb-8fe1-ced771ab1c4f", "case_index": 21, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.439833+00:00", "attempt_id": "cb6b997f-e773-42bb-8fe1-ced771ab1c4f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.441461+00:00", "attempt_id": "3d758454-3094-4cab-b89e-2d124fb3b66f", "case_index": 22, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.444742+00:00", "attempt_id": "3d758454-3094-4cab-b89e-2d124fb3b66f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.446456+00:00", "attempt_id": "6d646faa-8bce-4066-829b-9d50c81e84ac", "case_index": 23, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.449514+00:00", "attempt_id": "6d646faa-8bce-4066-829b-9d50c81e84ac", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.451401+00:00", "attempt_id": "a27ab858-4b98-417b-9cb9-e982c88dccc5", "case_index": 24, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.454780+00:00", "attempt_id": "a27ab858-4b98-417b-9cb9-e982c88dccc5", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.456644+00:00", "attempt_id": "d72fd6c7-d1be-482d-b8ca-f6a2e57a2e91", "case_index": 25, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.459734+00:00", "attempt_id": "d72fd6c7-d1be-482d-b8ca-f6a2e57a2e91", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.461574+00:00", "attempt_id": "9ec7052c-89cf-4230-ba55-fe56d411ccbc", "case_index": 26, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.465560+00:00", "attempt_id": "9ec7052c-89cf-4230-ba55-fe56d411ccbc", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.467968+00:00", "attempt_id": "9a063c14-f6b5-4f2b-b952-29e80ccf85fa", "case_index": 27, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.471415+00:00", "attempt_id": "9a063c14-f6b5-4f2b-b952-29e80ccf85fa", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.473424+00:00", "attempt_id": "ac2c5bea-828f-4b88-a703-0caad8c737ac", "case_index": 28, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.476840+00:00", "attempt_id": "ac2c5bea-828f-4b88-a703-0caad8c737ac", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.478314+00:00", "attempt_id": "be9e2f41-3dd8-4951-811d-b964fc96b7d1", "case_index": 29, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.481104+00:00", "attempt_id": "be9e2f41-3dd8-4951-811d-b964fc96b7d1", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.482948+00:00", "attempt_id": "e2bdeb1c-f153-4d8e-8e40-5eb5eb977e96", "case_index": 30, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.486047+00:00", "attempt_id": "e2bdeb1c-f153-4d8e-8e40-5eb5eb977e96", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.487992+00:00", "attempt_id": "26790b2a-a138-4494-8493-bfaff6e6b07d", "case_index": 31, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.491013+00:00", "attempt_id": "26790b2a-a138-4494-8493-bfaff6e6b07d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.492634+00:00", "attempt_id": "a3ca1d6d-4532-4a33-a22b-b348fc4f5468", "case_index": 32, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.495860+00:00", "attempt_id": "a3ca1d6d-4532-4a33-a22b-b348fc4f5468", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.497903+00:00", "attempt_id": "e1edc8e1-ba00-4316-8853-a74066943d6c", "case_index": 33, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.501142+00:00", "attempt_id": "e1edc8e1-ba00-4316-8853-a74066943d6c", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.502858+00:00", "attempt_id": "42e078f8-2411-4f04-a17f-3d3aacbcb8e6", "case_index": 34, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.505804+00:00", "attempt_id": "42e078f8-2411-4f04-a17f-3d3aacbcb8e6", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.507821+00:00", "attempt_id": "7e17ce9c-41cc-447d-b0b8-0f7b1f8b9072", "case_index": 35, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.510888+00:00", "attempt_id": "7e17ce9c-41cc-447d-b0b8-0f7b1f8b9072", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.512624+00:00", "attempt_id": "826472a4-ea02-4845-9c64-6a6aecec7ad9", "case_index": 36, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.516048+00:00", "attempt_id": "826472a4-ea02-4845-9c64-6a6aecec7ad9", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.518329+00:00", "attempt_id": "8c7c1af7-a94e-419e-b95e-4e48e7cab1d6", "case_index": 37, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.521380+00:00", "attempt_id": "8c7c1af7-a94e-419e-b95e-4e48e7cab1d6", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.523213+00:00", "attempt_id": "9b802428-9950-481c-99bd-439069d90bbe", "case_index": 38, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.526548+00:00", "attempt_id": "9b802428-9950-481c-99bd-439069d90bbe", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.528277+00:00", "attempt_id": "3c52db62-3f1c-4b92-b47d-e540ff678a64", "case_index": 39, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.531327+00:00", "attempt_id": "3c52db62-3f1c-4b92-b47d-e540ff678a64", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.533276+00:00", "attempt_id": "8618a86a-de73-494f-848f-71f4c267d58b", "case_index": 40, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.537006+00:00", "attempt_id": "8618a86a-de73-494f-848f-71f4c267d58b", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.539325+00:00", "attempt_id": "ada7ee62-73aa-45de-aed7-a8728c9f1e46", "case_index": 41, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.542404+00:00", "attempt_id": "ada7ee62-73aa-45de-aed7-a8728c9f1e46", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.544293+00:00", "attempt_id": "9c350d45-0016-42f0-943a-361c8f2b632d", "case_index": 42, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.547597+00:00", "attempt_id": "9c350d45-0016-42f0-943a-361c8f2b632d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.549193+00:00", "attempt_id": "6ce756f0-2591-46c8-8a37-cb576813a412", "case_index": 43, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.552177+00:00", "attempt_id": "6ce756f0-2591-46c8-8a37-cb576813a412", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.553743+00:00", "attempt_id": "bb897fbe-635f-468e-a0d3-2b220bca2783", "case_index": 44, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.556635+00:00", "attempt_id": "bb897fbe-635f-468e-a0d3-2b220bca2783", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.558344+00:00", "attempt_id": "12003995-08dc-45b9-8004-f2d4583d9bfc", "case_index": 45, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.561424+00:00", "attempt_id": "12003995-08dc-45b9-8004-f2d4583d9bfc", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.563892+00:00", "attempt_id": "795c734d-20b4-4812-937d-f48061cff067", "case_index": 46, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.567167+00:00", "attempt_id": "795c734d-20b4-4812-937d-f48061cff067", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.568967+00:00", "attempt_id": "41e318dd-2b21-466a-810f-0e09070ae1db", "case_index": 47, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.571874+00:00", "attempt_id": "41e318dd-2b21-466a-810f-0e09070ae1db", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.573616+00:00", "attempt_id": "c8a5a1f7-eb37-4b88-bfa9-33f5dc733d91", "case_index": 48, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.576712+00:00", "attempt_id": "c8a5a1f7-eb37-4b88-bfa9-33f5dc733d91", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.578838+00:00", "attempt_id": "00a0d7fa-0b36-4aa7-b2ee-d925006290ec", "case_index": 49, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.581836+00:00", "attempt_id": "00a0d7fa-0b36-4aa7-b2ee-d925006290ec", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.583458+00:00", "attempt_id": "2ec79735-638b-4b5f-b6c9-123e793a073f", "case_index": 50, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.586772+00:00", "attempt_id": "2ec79735-638b-4b5f-b6c9-123e793a073f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.588531+00:00", "attempt_id": "d6a7e6c1-3019-41a5-be84-39cf48df24cf", "case_index": 51, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.591351+00:00", "attempt_id": "d6a7e6c1-3019-41a5-be84-39cf48df24cf", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.593147+00:00", "attempt_id": "02e0a791-fb2e-4bbb-9309-8f34c5410712", "case_index": 52, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.596698+00:00", "attempt_id": "02e0a791-fb2e-4bbb-9309-8f34c5410712", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.598787+00:00", "attempt_id": "762c17ca-29de-401e-bb24-e0416a05f112", "case_index": 53, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.601816+00:00", "attempt_id": "762c17ca-29de-401e-bb24-e0416a05f112", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.603327+00:00", "attempt_id": "6fe16e0b-8dd4-4c29-9955-9f5aec0a4508", "case_index": 54, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.606392+00:00", "attempt_id": "6fe16e0b-8dd4-4c29-9955-9f5aec0a4508", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.608251+00:00", "attempt_id": "3bed840a-20f8-4ff0-843c-728b6c451f98", "case_index": 55, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.611650+00:00", "attempt_id": "3bed840a-20f8-4ff0-843c-728b6c451f98", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.613481+00:00", "attempt_id": "9bc44981-17c0-4236-8e84-2239b62b3931", "case_index": 56, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.617044+00:00", "attempt_id": "9bc44981-17c0-4236-8e84-2239b62b3931", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.619260+00:00", "attempt_id": "14b1e31d-9c9e-4574-9401-665e29ab52a7", "case_index": 57, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.622241+00:00", "attempt_id": "14b1e31d-9c9e-4574-9401-665e29ab52a7", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.624068+00:00", "attempt_id": "ba47ef26-429d-4f75-844d-7ac56f6667f4", "case_index": 58, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.627187+00:00", "attempt_id": "ba47ef26-429d-4f75-844d-7ac56f6667f4", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.628968+00:00", "attempt_id": "0d379d6c-0c26-4119-a348-3acd4e87677c", "case_index": 59, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.631898+00:00", "attempt_id": "0d379d6c-0c26-4119-a348-3acd4e87677c", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.633552+00:00", "attempt_id": "9ba91a34-8e6b-4a46-a326-b74f926a8569", "case_index": 60, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.637050+00:00", "attempt_id": "9ba91a34-8e6b-4a46-a326-b74f926a8569", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.638735+00:00", "attempt_id": "258996c1-2341-4680-b11b-fa6d73d9ae22", "case_index": 61, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.641801+00:00", "attempt_id": "258996c1-2341-4680-b11b-fa6d73d9ae22", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.643984+00:00", "attempt_id": "d1a53efb-fb6a-48a5-9e56-2cedb18c6951", "case_index": 62, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.647324+00:00", "attempt_id": "d1a53efb-fb6a-48a5-9e56-2cedb18c6951", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.648873+00:00", "attempt_id": "78121d63-d4ec-447a-b371-bf82efeae320", "case_index": 63, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.651511+00:00", "attempt_id": "78121d63-d4ec-447a-b371-bf82efeae320", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.653166+00:00", "attempt_id": "cbdc24c0-825c-40ce-9f05-c5d120cd1162", "case_index": 64, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.656744+00:00", "attempt_id": "cbdc24c0-825c-40ce-9f05-c5d120cd1162", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.659249+00:00", "attempt_id": "334b4119-9e0d-4d70-a895-8ead456159d5", "case_index": 65, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.662230+00:00", "attempt_id": "334b4119-9e0d-4d70-a895-8ead456159d5", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.664135+00:00", "attempt_id": "e1af39ee-1677-4e11-835e-03cdba81861d", "case_index": 66, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.667599+00:00", "attempt_id": "e1af39ee-1677-4e11-835e-03cdba81861d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.669192+00:00", "attempt_id": "ca58553a-2cf0-46ca-92cd-719576bf3dc2", "case_index": 67, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.672145+00:00", "attempt_id": "ca58553a-2cf0-46ca-92cd-719576bf3dc2", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.673814+00:00", "attempt_id": "bbb25d70-0c61-46c5-b1f1-f03cf162a0f4", "case_index": 68, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.677104+00:00", "attempt_id": "bbb25d70-0c61-46c5-b1f1-f03cf162a0f4", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.678888+00:00", "attempt_id": "f55050b2-1e4f-4eda-b404-47371acecebd", "case_index": 69, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.681705+00:00", "attempt_id": "f55050b2-1e4f-4eda-b404-47371acecebd", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.683607+00:00", "attempt_id": "83354ba4-68fd-4ccf-8e7d-d97da13d9491", "case_index": 70, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.686926+00:00", "attempt_id": "83354ba4-68fd-4ccf-8e7d-d97da13d9491", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.688803+00:00", "attempt_id": "8b5685ae-2150-40d7-8dd7-3a6c25726d1b", "case_index": 71, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.691939+00:00", "attempt_id": "8b5685ae-2150-40d7-8dd7-3a6c25726d1b", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.693687+00:00", "attempt_id": "719788c3-f614-494a-98ca-2a90b8e82759", "case_index": 72, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.696785+00:00", "attempt_id": "719788c3-f614-494a-98ca-2a90b8e82759", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.698427+00:00", "attempt_id": "a939e0d5-870a-48e9-878c-e97a29797a2e", "case_index": 73, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.701274+00:00", "attempt_id": "a939e0d5-870a-48e9-878c-e97a29797a2e", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.703837+00:00", "attempt_id": "38da8e32-6351-40f8-8855-a53c3f5a509e", "case_index": 74, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.707383+00:00", "attempt_id": "38da8e32-6351-40f8-8855-a53c3f5a509e", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.709195+00:00", "attempt_id": "3fbd9ec7-e978-48e8-8cf4-e2a09735ffb4", "case_index": 75, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.712240+00:00", "attempt_id": "3fbd9ec7-e978-48e8-8cf4-e2a09735ffb4", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.714026+00:00", "attempt_id": "a548e18f-c4e4-41ac-a5c0-0f54d32da571", "case_index": 76, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.718055+00:00", "attempt_id": "a548e18f-c4e4-41ac-a5c0-0f54d32da571", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.720078+00:00", "attempt_id": "e623fa13-8e47-432b-969c-ccd8ae19d796", "case_index": 77, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.722993+00:00", "attempt_id": "e623fa13-8e47-432b-969c-ccd8ae19d796", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.724894+00:00", "attempt_id": "d73f6212-8729-40f0-b1b5-02f2205fbf7f", "case_index": 78, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.728295+00:00", "attempt_id": "d73f6212-8729-40f0-b1b5-02f2205fbf7f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.729950+00:00", "attempt_id": "39e0a934-11e4-4b5e-92c0-24155ea2dc48", "case_index": 79, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.732836+00:00", "attempt_id": "39e0a934-11e4-4b5e-92c0-24155ea2dc48", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.734951+00:00", "attempt_id": "1d005c32-ad5c-4ba5-b0ee-af62d968d2a6", "case_index": 80, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.738247+00:00", "attempt_id": "1d005c32-ad5c-4ba5-b0ee-af62d968d2a6", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.739922+00:00", "attempt_id": "22dca83a-7418-4dd8-beed-2a5f49f8662a", "case_index": 81, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.742840+00:00", "attempt_id": "22dca83a-7418-4dd8-beed-2a5f49f8662a", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.745565+00:00", "attempt_id": "89324bb0-3375-4b8b-86e7-08426761b3cb", "case_index": 82, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.748995+00:00", "attempt_id": "89324bb0-3375-4b8b-86e7-08426761b3cb", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.750595+00:00", "attempt_id": "a719bfe6-bd6b-41ca-97a7-5f1b811ae4e6", "case_index": 83, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.753620+00:00", "attempt_id": "a719bfe6-bd6b-41ca-97a7-5f1b811ae4e6", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.755291+00:00", "attempt_id": "d591d8d0-6cc1-408e-9486-52a4a0cb3b64", "case_index": 84, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.758793+00:00", "attempt_id": "d591d8d0-6cc1-408e-9486-52a4a0cb3b64", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.760545+00:00", "attempt_id": "135acf8a-dfd4-4c0f-a167-aee29538e94a", "case_index": 85, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.763463+00:00", "attempt_id": "135acf8a-dfd4-4c0f-a167-aee29538e94a", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.765547+00:00", "attempt_id": "cd251d20-fcac-4f88-ab8a-8e3c312b32bc", "case_index": 86, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.768965+00:00", "attempt_id": "cd251d20-fcac-4f88-ab8a-8e3c312b32bc", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.770926+00:00", "attempt_id": "d170c54e-2454-48ab-a91d-9d5fb9351e33", "case_index": 87, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.774435+00:00", "attempt_id": "d170c54e-2454-48ab-a91d-9d5fb9351e33", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.776042+00:00", "attempt_id": "5c4e3000-11df-4ef1-bbdd-f6047ec85563", "case_index": 88, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.779432+00:00", "attempt_id": "5c4e3000-11df-4ef1-bbdd-f6047ec85563", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.781311+00:00", "attempt_id": "00630519-67b7-4c86-b974-297b5f668843", "case_index": 89, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.784282+00:00", "attempt_id": "00630519-67b7-4c86-b974-297b5f668843", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.785925+00:00", "attempt_id": "50b31f4d-9361-443e-8270-8edb6a2a7963", "case_index": 90, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.789445+00:00", "attempt_id": "50b31f4d-9361-443e-8270-8edb6a2a7963", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.791257+00:00", "attempt_id": "383e8766-8cd4-44c9-bd98-9f4ef957da01", "case_index": 91, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.794140+00:00", "attempt_id": "383e8766-8cd4-44c9-bd98-9f4ef957da01", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.795742+00:00", "attempt_id": "ac712cd9-f5d4-47c3-bf4b-64ca7b383618", "case_index": 92, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.799441+00:00", "attempt_id": "ac712cd9-f5d4-47c3-bf4b-64ca7b383618", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.801848+00:00", "attempt_id": "3c007c38-4b92-4684-9530-0334882d8b78", "case_index": 93, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.804731+00:00", "attempt_id": "3c007c38-4b92-4684-9530-0334882d8b78", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.806383+00:00", "attempt_id": "64744ba3-7822-496f-a31b-a444eca1b1b3", "case_index": 94, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.809991+00:00", "attempt_id": "64744ba3-7822-496f-a31b-a444eca1b1b3", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.812114+00:00", "attempt_id": "7631e3b4-d605-40db-b67f-7bdd72555f4d", "case_index": 95, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.814940+00:00", "attempt_id": "7631e3b4-d605-40db-b67f-7bdd72555f4d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.816661+00:00", "attempt_id": "38a50c18-c0f2-490c-b988-f1467c3b8805", "case_index": 96, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.819661+00:00", "attempt_id": "38a50c18-c0f2-490c-b988-f1467c3b8805", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.821428+00:00", "attempt_id": "05187401-7b06-4e76-bca1-abded8da228b", "case_index": 97, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.823914+00:00", "attempt_id": "05187401-7b06-4e76-bca1-abded8da228b", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.825575+00:00", "attempt_id": "5ec53453-9dae-4148-8f7f-77b11492bd47", "case_index": 98, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.828516+00:00", "attempt_id": "5ec53453-9dae-4148-8f7f-77b11492bd47", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.830335+00:00", "attempt_id": "464189c0-4375-4798-821e-ea80996650bb", "case_index": 99, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.833582+00:00", "attempt_id": "464189c0-4375-4798-821e-ea80996650bb", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.835030+00:00", "attempt_id": "3b87c6e7-d5a0-475d-b57b-4a3afff02e47", "case_index": 100, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.837860+00:00", "attempt_id": "3b87c6e7-d5a0-475d-b57b-4a3afff02e47", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.839452+00:00", "attempt_id": "979b514e-2283-44a3-84fe-e7006d21f410", "case_index": 101, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.842421+00:00", "attempt_id": "979b514e-2283-44a3-84fe-e7006d21f410", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.844402+00:00", "attempt_id": "fbaba6e3-7492-45e1-b3ee-3503d69bb74b", "case_index": 102, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.847751+00:00", "attempt_id": "fbaba6e3-7492-45e1-b3ee-3503d69bb74b", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.849246+00:00", "attempt_id": "7be24c14-dbef-481e-887b-0b1b919b3a2e", "case_index": 103, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.852020+00:00", "attempt_id": "7be24c14-dbef-481e-887b-0b1b919b3a2e", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.853477+00:00", "attempt_id": "d1de7b64-c74c-4fa3-9af5-6d646bf04e40", "case_index": 104, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.856930+00:00", "attempt_id": "d1de7b64-c74c-4fa3-9af5-6d646bf04e40", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.859010+00:00", "attempt_id": "01f29525-95b5-49e2-95c4-82c6c8600161", "case_index": 105, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.861818+00:00", "attempt_id": "01f29525-95b5-49e2-95c4-82c6c8600161", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.863765+00:00", "attempt_id": "f437dd28-24d0-49ee-b71c-35e0a5386a83", "case_index": 106, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.867157+00:00", "attempt_id": "f437dd28-24d0-49ee-b71c-35e0a5386a83", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.868635+00:00", "attempt_id": "d27bab1b-8e05-4be4-99f7-8a1dccb7cf0d", "case_index": 107, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.871735+00:00", "attempt_id": "d27bab1b-8e05-4be4-99f7-8a1dccb7cf0d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.873809+00:00", "attempt_id": "3636852a-fd14-4782-a05b-26c889a42535", "case_index": 108, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.877060+00:00", "attempt_id": "3636852a-fd14-4782-a05b-26c889a42535", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.878794+00:00", "attempt_id": "7b6ae9fe-bb42-4053-ae55-8ed2f6955b0f", "case_index": 109, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.881769+00:00", "attempt_id": "7b6ae9fe-bb42-4053-ae55-8ed2f6955b0f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.884030+00:00", "attempt_id": "2ba22194-5689-49a8-96ae-715e35f9ad04", "case_index": 110, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.887455+00:00", "attempt_id": "2ba22194-5689-49a8-96ae-715e35f9ad04", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.889478+00:00", "attempt_id": "075174e2-68ea-46ec-a5c0-1a88c3fbb8f9", "case_index": 111, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.892542+00:00", "attempt_id": "075174e2-68ea-46ec-a5c0-1a88c3fbb8f9", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.894054+00:00", "attempt_id": "8da5b4ca-6309-49c1-853e-dd6886cf6fe2", "case_index": 112, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.897325+00:00", "attempt_id": "8da5b4ca-6309-49c1-853e-dd6886cf6fe2", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.899117+00:00", "attempt_id": "309cb38b-a21d-4d7a-a296-92a5e92ca2a8", "case_index": 113, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.901964+00:00", "attempt_id": "309cb38b-a21d-4d7a-a296-92a5e92ca2a8", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.904387+00:00", "attempt_id": "a2f86049-9cde-41ef-9110-d047120043aa", "case_index": 114, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.910372+00:00", "attempt_id": "a2f86049-9cde-41ef-9110-d047120043aa", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.912166+00:00", "attempt_id": "bebd06c4-56b2-4454-bcef-9d216ea8c02a", "case_index": 115, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.915176+00:00", "attempt_id": "bebd06c4-56b2-4454-bcef-9d216ea8c02a", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.916763+00:00", "attempt_id": "a7a9b09d-855b-43f3-98d0-8aa0d4a7b4a8", "case_index": 116, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.919886+00:00", "attempt_id": "a7a9b09d-855b-43f3-98d0-8aa0d4a7b4a8", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.921929+00:00", "attempt_id": "90fc3936-677b-49fd-a635-3c325ab4ed06", "case_index": 117, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.925039+00:00", "attempt_id": "90fc3936-677b-49fd-a635-3c325ab4ed06", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.926581+00:00", "attempt_id": "bbb2ffb0-855e-4042-aa2d-a72de6f236f3", "case_index": 118, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.929824+00:00", "attempt_id": "bbb2ffb0-855e-4042-aa2d-a72de6f236f3", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.931436+00:00", "attempt_id": "b1e47681-a487-4676-96fe-7fccf0b2ea56", "case_index": 119, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.934620+00:00", "attempt_id": "b1e47681-a487-4676-96fe-7fccf0b2ea56", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.936805+00:00", "attempt_id": "e173b7c9-7730-4628-8589-a1da098696b0", "case_index": 120, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.940178+00:00", "attempt_id": "e173b7c9-7730-4628-8589-a1da098696b0", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.941896+00:00", "attempt_id": "1527819d-49df-40e9-98f4-ec657a2436af", "case_index": 121, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.945089+00:00", "attempt_id": "1527819d-49df-40e9-98f4-ec657a2436af", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.946623+00:00", "attempt_id": "d04df125-a746-4272-8549-36cc4332e976", "case_index": 122, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.950066+00:00", "attempt_id": "d04df125-a746-4272-8549-36cc4332e976", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.952094+00:00", "attempt_id": "ee35ba6a-291d-43dd-97f8-6c914fd1378d", "case_index": 123, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.954971+00:00", "attempt_id": "ee35ba6a-291d-43dd-97f8-6c914fd1378d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.956799+00:00", "attempt_id": "e725549c-a6c4-4d0a-b9c3-b50d21b3ef14", "case_index": 124, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.960155+00:00", "attempt_id": "e725549c-a6c4-4d0a-b9c3-b50d21b3ef14", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.961720+00:00", "attempt_id": "a274c036-d066-4710-9a3d-85eb146a57f6", "case_index": 125, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.964698+00:00", "attempt_id": "a274c036-d066-4710-9a3d-85eb146a57f6", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.968313+00:00", "attempt_id": "1ce9ff57-62e1-476c-8e96-8d4aa314f85d", "case_index": 126, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.971855+00:00", "attempt_id": "1ce9ff57-62e1-476c-8e96-8d4aa314f85d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.973927+00:00", "attempt_id": "2ef4cb71-d0f7-467d-9d21-0663af7e71db", "case_index": 127, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.977412+00:00", "attempt_id": "2ef4cb71-d0f7-467d-9d21-0663af7e71db", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.979038+00:00", "attempt_id": "b8a62b44-e09b-42c6-836e-ea18c2884185", "case_index": 128, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.982450+00:00", "attempt_id": "b8a62b44-e09b-42c6-836e-ea18c2884185", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.984161+00:00", "attempt_id": "b3c8a264-f166-4e95-a7f0-b9b6cc101b1e", "case_index": 129, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.987064+00:00", "attempt_id": "b3c8a264-f166-4e95-a7f0-b9b6cc101b1e", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.988920+00:00", "attempt_id": "20b7729f-0de6-4869-91ff-166c57616412", "case_index": 130, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.992203+00:00", "attempt_id": "20b7729f-0de6-4869-91ff-166c57616412", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.994368+00:00", "attempt_id": "3580293d-1d59-44a8-bd2d-564c642a2d24", "case_index": 131, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:35.997645+00:00", "attempt_id": "3580293d-1d59-44a8-bd2d-564c642a2d24", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:35.999635+00:00", "attempt_id": "85c2638b-eb36-4847-9445-228403703134", "case_index": 132, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.003217+00:00", "attempt_id": "85c2638b-eb36-4847-9445-228403703134", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.005084+00:00", "attempt_id": "a85f6ef8-c421-42ea-ae07-d7ee261f5bad", "case_index": 133, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.008033+00:00", "attempt_id": "a85f6ef8-c421-42ea-ae07-d7ee261f5bad", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.009617+00:00", "attempt_id": "cc998dd7-3660-49f1-b555-d409cb577620", "case_index": 134, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.013990+00:00", "attempt_id": "cc998dd7-3660-49f1-b555-d409cb577620", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.015884+00:00", "attempt_id": "5b901d1d-0fa7-4f7c-a600-ae62db1588d2", "case_index": 135, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.019211+00:00", "attempt_id": "5b901d1d-0fa7-4f7c-a600-ae62db1588d2", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.020823+00:00", "attempt_id": "2900268a-4ac7-44ea-a5c1-fcdcf0d2e712", "case_index": 136, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.024082+00:00", "attempt_id": "2900268a-4ac7-44ea-a5c1-fcdcf0d2e712", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.026168+00:00", "attempt_id": "67eeecc6-2a7b-4586-b1ec-6a9b8793031e", "case_index": 137, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.029253+00:00", "attempt_id": "67eeecc6-2a7b-4586-b1ec-6a9b8793031e", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.031121+00:00", "attempt_id": "9a912146-c084-481e-8b27-68ea71e206d0", "case_index": 138, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.034321+00:00", "attempt_id": "9a912146-c084-481e-8b27-68ea71e206d0", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.036273+00:00", "attempt_id": "7646d763-78ff-48d4-a40e-bbe8bb79540e", "case_index": 139, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.039172+00:00", "attempt_id": "7646d763-78ff-48d4-a40e-bbe8bb79540e", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.041243+00:00", "attempt_id": "56ff3816-0496-404d-b266-a95371a441e2", "case_index": 140, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.044633+00:00", "attempt_id": "56ff3816-0496-404d-b266-a95371a441e2", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.046326+00:00", "attempt_id": "ce5bfdae-1e70-4a6f-94de-782b0dad6e91", "case_index": 141, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.049247+00:00", "attempt_id": "ce5bfdae-1e70-4a6f-94de-782b0dad6e91", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.050745+00:00", "attempt_id": "906665d5-894d-4c5c-9d3e-f9a48209790f", "case_index": 142, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.054006+00:00", "attempt_id": "906665d5-894d-4c5c-9d3e-f9a48209790f", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.055521+00:00", "attempt_id": "b66fb605-edf5-41b9-8ffb-5c7528caa2fc", "case_index": 143, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.058521+00:00", "attempt_id": "b66fb605-edf5-41b9-8ffb-5c7528caa2fc", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.060482+00:00", "attempt_id": "f518a508-c1b9-4666-bd8d-5fafad7272b6", "case_index": 144, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.064030+00:00", "attempt_id": "f518a508-c1b9-4666-bd8d-5fafad7272b6", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.065598+00:00", "attempt_id": "104032c6-3078-4e4b-9375-ee1a5dca4dca", "case_index": 145, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.068519+00:00", "attempt_id": "104032c6-3078-4e4b-9375-ee1a5dca4dca", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.070424+00:00", "attempt_id": "5007446d-7d82-4c14-8bf6-9d878df28661", "case_index": 146, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.073437+00:00", "attempt_id": "5007446d-7d82-4c14-8bf6-9d878df28661", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.075087+00:00", "attempt_id": "4cf97c2e-7749-4f0c-9633-aadc110d0010", "case_index": 147, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.078057+00:00", "attempt_id": "4cf97c2e-7749-4f0c-9633-aadc110d0010", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.079805+00:00", "attempt_id": "350fac86-beca-4f33-a3dd-4e6132c63bb9", "case_index": 148, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.083119+00:00", "attempt_id": "350fac86-beca-4f33-a3dd-4e6132c63bb9", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.084936+00:00", "attempt_id": "0d32fe63-2d53-43a2-968d-a8f25f900e20", "case_index": 149, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.087906+00:00", "attempt_id": "0d32fe63-2d53-43a2-968d-a8f25f900e20", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.089650+00:00", "attempt_id": "a537a104-4c41-4a36-a098-97f85bc20c38", "case_index": 150, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.092609+00:00", "attempt_id": "a537a104-4c41-4a36-a098-97f85bc20c38", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.094239+00:00", "attempt_id": "6d6b9544-1b29-493a-a844-2ce0771c5588", "case_index": 151, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.097113+00:00", "attempt_id": "6d6b9544-1b29-493a-a844-2ce0771c5588", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.098992+00:00", "attempt_id": "2768727d-919a-45e0-96e0-0ebbebd88a86", "case_index": 152, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.101922+00:00", "attempt_id": "2768727d-919a-45e0-96e0-0ebbebd88a86", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.103751+00:00", "attempt_id": "10b2dfc5-56ba-4f7e-9cb4-d288bb575bf5", "case_index": 153, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.106828+00:00", "attempt_id": "10b2dfc5-56ba-4f7e-9cb4-d288bb575bf5", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.108422+00:00", "attempt_id": "30c853ba-83d2-4a4a-9a46-afb51099d136", "case_index": 154, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.111328+00:00", "attempt_id": "30c853ba-83d2-4a4a-9a46-afb51099d136", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.112827+00:00", "attempt_id": "91ebe8af-5dfe-4b80-a8fd-dd3f0f83cf28", "case_index": 155, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.115855+00:00", "attempt_id": "91ebe8af-5dfe-4b80-a8fd-dd3f0f83cf28", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.117663+00:00", "attempt_id": "ddfa3464-361d-4aa0-b10f-70ccc8017210", "case_index": 156, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.121041+00:00", "attempt_id": "ddfa3464-361d-4aa0-b10f-70ccc8017210", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.122806+00:00", "attempt_id": "ddbaae3c-fa7d-4bdc-bf57-08572ec08cb9", "case_index": 157, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.126026+00:00", "attempt_id": "ddbaae3c-fa7d-4bdc-bf57-08572ec08cb9", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.128096+00:00", "attempt_id": "14d4e73d-87b7-4993-981f-10e168a5aa2d", "case_index": 158, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.131322+00:00", "attempt_id": "14d4e73d-87b7-4993-981f-10e168a5aa2d", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.132878+00:00", "attempt_id": "f0a4d879-901a-4d15-ae99-32443c6cb3d4", "case_index": 159, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.135964+00:00", "attempt_id": "f0a4d879-901a-4d15-ae99-32443c6cb3d4", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.137712+00:00", "attempt_id": "10590beb-6dec-42f8-a81c-199ac6c6db9e", "case_index": 160, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.140983+00:00", "attempt_id": "10590beb-6dec-42f8-a81c-199ac6c6db9e", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.142668+00:00", "attempt_id": "ab30e67c-9b02-41c4-a6e3-2daeb85ea3b2", "case_index": 161, "event": "started", "method": "deterministic_rule"}
+{"at": "2026-12-25T07:16:36.145487+00:00", "attempt_id": "ab30e67c-9b02-41c4-a6e3-2daeb85ea3b2", "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:36.149678+00:00", "attempt_id": "f4ede12d-1e91-48d5-b52d-af67c0ef4c6e", "case_index": 0, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:16:44.688600+00:00", "attempt_id": "f4ede12d-1e91-48d5-b52d-af67c0ef4c6e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:44.692290+00:00", "attempt_id": "f016de75-4a99-407e-9de1-a432fa978820", "case_index": 0, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:16:50.882105+00:00", "attempt_id": "f016de75-4a99-407e-9de1-a432fa978820", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:50.884918+00:00", "attempt_id": "1bbfca3f-a9af-4171-aaa8-6ed7e91e3741", "case_index": 1, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:16:58.432529+00:00", "attempt_id": "1bbfca3f-a9af-4171-aaa8-6ed7e91e3741", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:16:58.434662+00:00", "attempt_id": "3834e80e-e91b-4695-9023-b3568bf053e1", "case_index": 1, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:17:04.801158+00:00", "attempt_id": "3834e80e-e91b-4695-9023-b3568bf053e1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:04.802992+00:00", "attempt_id": "55e8b80b-c43e-4319-adee-33819130684b", "case_index": 2, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:17:11.171615+00:00", "attempt_id": "55e8b80b-c43e-4319-adee-33819130684b", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:11.174610+00:00", "attempt_id": "215af52f-a8dc-4204-8997-2e7118e25289", "case_index": 2, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:17:16.032430+00:00", "attempt_id": "215af52f-a8dc-4204-8997-2e7118e25289", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:16.034222+00:00", "attempt_id": "b2e11547-6d0c-4184-8a45-357241095211", "case_index": 3, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:17:22.068956+00:00", "attempt_id": "b2e11547-6d0c-4184-8a45-357241095211", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:22.072211+00:00", "attempt_id": "c57216b4-00a4-418a-8989-f49963e909f0", "case_index": 3, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:17:27.797886+00:00", "attempt_id": "c57216b4-00a4-418a-8989-f49963e909f0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:27.800153+00:00", "attempt_id": "5fcfd2ac-d3fc-4138-8201-bba0f7f0c4eb", "case_index": 4, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:17:36.308192+00:00", "attempt_id": "5fcfd2ac-d3fc-4138-8201-bba0f7f0c4eb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:36.309906+00:00", "attempt_id": "903cbc23-95d3-45eb-944e-d995eb583f24", "case_index": 4, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:17:41.231612+00:00", "attempt_id": "903cbc23-95d3-45eb-944e-d995eb583f24", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:41.234404+00:00", "attempt_id": "daedefb1-5c8a-41c2-b838-fda42e7340bb", "case_index": 5, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:17:47.642820+00:00", "attempt_id": "daedefb1-5c8a-41c2-b838-fda42e7340bb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:47.645875+00:00", "attempt_id": "57e52a54-ac81-4820-89ea-3456132effc6", "case_index": 5, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:17:53.380597+00:00", "attempt_id": "57e52a54-ac81-4820-89ea-3456132effc6", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:17:53.383548+00:00", "attempt_id": "09be3d2b-9be0-4bcc-a326-207d320f82fb", "case_index": 6, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:18:06.317805+00:00", "attempt_id": "09be3d2b-9be0-4bcc-a326-207d320f82fb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:06.321253+00:00", "attempt_id": "01f6df78-b7e9-400f-893a-e95512f68f51", "case_index": 6, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:18:12.382549+00:00", "attempt_id": "01f6df78-b7e9-400f-893a-e95512f68f51", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:12.386077+00:00", "attempt_id": "8c594e07-c7d6-4eea-bc44-05330c9bb436", "case_index": 7, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:18:19.608720+00:00", "attempt_id": "8c594e07-c7d6-4eea-bc44-05330c9bb436", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:19.612194+00:00", "attempt_id": "e4cae8d4-56f9-4c95-9455-42a7c67a16b3", "case_index": 7, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:18:27.040217+00:00", "attempt_id": "e4cae8d4-56f9-4c95-9455-42a7c67a16b3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:27.044168+00:00", "attempt_id": "f4e5a2be-3b26-4094-a811-345f5f5b0cd9", "case_index": 8, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:18:35.034631+00:00", "attempt_id": "f4e5a2be-3b26-4094-a811-345f5f5b0cd9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:35.037161+00:00", "attempt_id": "6f36c1c6-0cc7-474f-ae03-d5f133a9ef1f", "case_index": 8, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:18:45.905230+00:00", "attempt_id": "6f36c1c6-0cc7-474f-ae03-d5f133a9ef1f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:45.907252+00:00", "attempt_id": "a5a11ff8-6440-4364-a2d8-c3f5bbcdae6a", "case_index": 9, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:18:52.963238+00:00", "attempt_id": "a5a11ff8-6440-4364-a2d8-c3f5bbcdae6a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:52.966085+00:00", "attempt_id": "8fd8741e-79b0-401a-aece-fa00d1c842fc", "case_index": 9, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:18:59.379178+00:00", "attempt_id": "8fd8741e-79b0-401a-aece-fa00d1c842fc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:18:59.382304+00:00", "attempt_id": "90f9a030-16ae-4968-b9c7-f53fc71a809e", "case_index": 10, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:19:12.901892+00:00", "attempt_id": "90f9a030-16ae-4968-b9c7-f53fc71a809e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:12.904947+00:00", "attempt_id": "6581938b-5585-4e08-9219-bcbe3fbc3be0", "case_index": 10, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:19:18.814186+00:00", "attempt_id": "6581938b-5585-4e08-9219-bcbe3fbc3be0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:18.817459+00:00", "attempt_id": "2c3dfdc8-1bd1-4db2-9908-f95ca4dee49f", "case_index": 11, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:19:25.451496+00:00", "attempt_id": "2c3dfdc8-1bd1-4db2-9908-f95ca4dee49f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:25.455569+00:00", "attempt_id": "6a1f3311-0a07-4452-851c-a47347fe0dcb", "case_index": 11, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:19:31.172804+00:00", "attempt_id": "6a1f3311-0a07-4452-851c-a47347fe0dcb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:31.174586+00:00", "attempt_id": "bdf46173-e0a8-4f82-a474-91c7935808ff", "case_index": 12, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:19:38.607902+00:00", "attempt_id": "bdf46173-e0a8-4f82-a474-91c7935808ff", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:38.609991+00:00", "attempt_id": "4f838f24-7cb1-4eed-bb74-1c9b4bb91fab", "case_index": 12, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:19:44.731482+00:00", "attempt_id": "4f838f24-7cb1-4eed-bb74-1c9b4bb91fab", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:44.734225+00:00", "attempt_id": "d3ba35ec-d44d-4f69-b372-eb92dc6ce0f1", "case_index": 13, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:19:51.498236+00:00", "attempt_id": "d3ba35ec-d44d-4f69-b372-eb92dc6ce0f1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:51.501186+00:00", "attempt_id": "20cd5344-ebd6-4384-af6d-8a222aebafce", "case_index": 13, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:19:58.099330+00:00", "attempt_id": "20cd5344-ebd6-4384-af6d-8a222aebafce", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:19:58.102024+00:00", "attempt_id": "57891bf1-0dad-43ce-9d8a-db810f62b22f", "case_index": 14, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:20:09.992995+00:00", "attempt_id": "57891bf1-0dad-43ce-9d8a-db810f62b22f", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:20:09.994803+00:00", "attempt_id": "8e55097c-4c57-4ed9-a3ed-18af033742bf", "case_index": 14, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:20:19.363333+00:00", "attempt_id": "8e55097c-4c57-4ed9-a3ed-18af033742bf", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:20:19.366262+00:00", "attempt_id": "2b624f91-4fad-4783-87ab-e53617b4d556", "case_index": 15, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:20:27.032772+00:00", "attempt_id": "2b624f91-4fad-4783-87ab-e53617b4d556", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:20:27.036048+00:00", "attempt_id": "2089de80-4be1-402f-b8cb-76ac297c8f7c", "case_index": 15, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:20:33.821468+00:00", "attempt_id": "2089de80-4be1-402f-b8cb-76ac297c8f7c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:20:33.824535+00:00", "attempt_id": "bbd96c0f-3dc5-4ad8-8860-1b6520cfcb9e", "case_index": 16, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:20:44.864941+00:00", "attempt_id": "bbd96c0f-3dc5-4ad8-8860-1b6520cfcb9e", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:20:44.868184+00:00", "attempt_id": "354d044f-0e99-43ae-ab84-05f9b52727d6", "case_index": 16, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:20:55.584231+00:00", "attempt_id": "354d044f-0e99-43ae-ab84-05f9b52727d6", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:20:55.586283+00:00", "attempt_id": "a571fe35-8a10-43a3-bec4-3a70cb962a38", "case_index": 17, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:21:02.911830+00:00", "attempt_id": "a571fe35-8a10-43a3-bec4-3a70cb962a38", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:02.914949+00:00", "attempt_id": "414f8996-e17f-4b57-bafe-460a0cb62cf5", "case_index": 17, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:21:09.515873+00:00", "attempt_id": "414f8996-e17f-4b57-bafe-460a0cb62cf5", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:09.518767+00:00", "attempt_id": "950a2d99-95e1-4570-ac5d-4c41132d8922", "case_index": 18, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:21:16.239340+00:00", "attempt_id": "950a2d99-95e1-4570-ac5d-4c41132d8922", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:16.241495+00:00", "attempt_id": "e1420b0e-466b-4b89-a4b5-117b3ccc1ed5", "case_index": 18, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:21:21.238798+00:00", "attempt_id": "e1420b0e-466b-4b89-a4b5-117b3ccc1ed5", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:21.242037+00:00", "attempt_id": "a12d3033-6597-4416-a633-f67fe31af112", "case_index": 19, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:21:28.674026+00:00", "attempt_id": "a12d3033-6597-4416-a633-f67fe31af112", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:28.677036+00:00", "attempt_id": "ee57eb28-b90a-4326-9ddc-4ba8f5b21591", "case_index": 19, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:21:35.009419+00:00", "attempt_id": "ee57eb28-b90a-4326-9ddc-4ba8f5b21591", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:35.012549+00:00", "attempt_id": "251e81ba-65a2-439d-b419-76487f5570a2", "case_index": 20, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:21:41.750960+00:00", "attempt_id": "251e81ba-65a2-439d-b419-76487f5570a2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:41.754145+00:00", "attempt_id": "2744c56e-2632-46da-8941-d5fbbf58e0cf", "case_index": 20, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:21:47.491927+00:00", "attempt_id": "2744c56e-2632-46da-8941-d5fbbf58e0cf", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:47.494336+00:00", "attempt_id": "a687fd4f-6930-4fa0-9a20-68f2598b86e3", "case_index": 21, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:21:54.232395+00:00", "attempt_id": "a687fd4f-6930-4fa0-9a20-68f2598b86e3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:54.235781+00:00", "attempt_id": "0ed4a95f-27db-43aa-b575-fd423bc19a8f", "case_index": 21, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:21:59.790695+00:00", "attempt_id": "0ed4a95f-27db-43aa-b575-fd423bc19a8f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:21:59.792694+00:00", "attempt_id": "b6af8c1a-1c68-4371-b37a-2f3f82a7d4e9", "case_index": 22, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:22:06.862583+00:00", "attempt_id": "b6af8c1a-1c68-4371-b37a-2f3f82a7d4e9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:22:06.864761+00:00", "attempt_id": "4bac217d-3082-4ebd-b4d5-ad045cdbcb84", "case_index": 22, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:22:13.873779+00:00", "attempt_id": "4bac217d-3082-4ebd-b4d5-ad045cdbcb84", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:22:13.877088+00:00", "attempt_id": "a1a90304-6c1e-4b53-8b5f-5ace06110c8f", "case_index": 23, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:22:21.446459+00:00", "attempt_id": "a1a90304-6c1e-4b53-8b5f-5ace06110c8f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:22:21.450039+00:00", "attempt_id": "3b47a593-f133-4f12-a592-4d562534cae6", "case_index": 23, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:22:27.238848+00:00", "attempt_id": "3b47a593-f133-4f12-a592-4d562534cae6", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:22:27.242030+00:00", "attempt_id": "d428bbdd-eb92-4fbe-b39f-75ea5e611618", "case_index": 24, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:22:34.254795+00:00", "attempt_id": "d428bbdd-eb92-4fbe-b39f-75ea5e611618", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:22:34.258353+00:00", "attempt_id": "1aa7bfc9-ebaf-4306-be09-dbe6f870ccfe", "case_index": 24, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:22:39.444742+00:00", "attempt_id": "1aa7bfc9-ebaf-4306-be09-dbe6f870ccfe", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:22:39.448460+00:00", "attempt_id": "4655808c-e43d-47b5-8313-890dc9743650", "case_index": 25, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:22:53.240638+00:00", "attempt_id": "4655808c-e43d-47b5-8313-890dc9743650", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:22:53.244080+00:00", "attempt_id": "fb602ec8-38ac-40b2-a0d3-cc326b4aa2ea", "case_index": 25, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:23:04.336309+00:00", "attempt_id": "fb602ec8-38ac-40b2-a0d3-cc326b4aa2ea", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:04.338395+00:00", "attempt_id": "20f1be6a-89c0-441d-ad13-a007c42f3552", "case_index": 26, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:23:11.053090+00:00", "attempt_id": "20f1be6a-89c0-441d-ad13-a007c42f3552", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:11.055397+00:00", "attempt_id": "052a27df-109e-4cd0-ac41-5a30c5b8829f", "case_index": 26, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:23:15.919010+00:00", "attempt_id": "052a27df-109e-4cd0-ac41-5a30c5b8829f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:15.927655+00:00", "attempt_id": "7494ec50-e277-4848-88ce-263791d4cc60", "case_index": 27, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:23:23.168181+00:00", "attempt_id": "7494ec50-e277-4848-88ce-263791d4cc60", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:23.170673+00:00", "attempt_id": "baee5514-25bb-4273-b2ae-9c48b30e7e8e", "case_index": 27, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:23:28.727012+00:00", "attempt_id": "baee5514-25bb-4273-b2ae-9c48b30e7e8e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:28.734352+00:00", "attempt_id": "a1429c42-1047-4dd6-903a-f9438f40d57a", "case_index": 28, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:23:36.531771+00:00", "attempt_id": "a1429c42-1047-4dd6-903a-f9438f40d57a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:36.535353+00:00", "attempt_id": "b254633e-8aaa-4951-829c-6ff122213a3e", "case_index": 28, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:23:43.073015+00:00", "attempt_id": "b254633e-8aaa-4951-829c-6ff122213a3e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:43.075993+00:00", "attempt_id": "1441ee12-9d15-4167-9afd-2edce40667c8", "case_index": 29, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:23:55.622750+00:00", "attempt_id": "1441ee12-9d15-4167-9afd-2edce40667c8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:23:55.625214+00:00", "attempt_id": "8aac7140-a432-46a7-8672-59ee20e3f64f", "case_index": 29, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:24:07.388641+00:00", "attempt_id": "8aac7140-a432-46a7-8672-59ee20e3f64f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:24:07.392081+00:00", "attempt_id": "1d01fd6f-60cc-4604-8732-782c40d498ff", "case_index": 30, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:24:16.888883+00:00", "attempt_id": "1d01fd6f-60cc-4604-8732-782c40d498ff", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:24:16.892048+00:00", "attempt_id": "fd60469f-5f68-4f72-b066-6a47b0cd3282", "case_index": 30, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:24:24.019247+00:00", "attempt_id": "fd60469f-5f68-4f72-b066-6a47b0cd3282", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:24:24.021391+00:00", "attempt_id": "d0b9413d-1e48-472c-86ad-fc4621d47549", "case_index": 31, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:24:32.175207+00:00", "attempt_id": "d0b9413d-1e48-472c-86ad-fc4621d47549", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:24:32.177700+00:00", "attempt_id": "7e374466-468c-4878-a767-e46cba88dc69", "case_index": 31, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:24:43.435568+00:00", "attempt_id": "7e374466-468c-4878-a767-e46cba88dc69", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:24:43.437895+00:00", "attempt_id": "b442f064-faf6-49da-9cf1-d892256f2646", "case_index": 32, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:24:50.311542+00:00", "attempt_id": "b442f064-faf6-49da-9cf1-d892256f2646", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:24:50.314186+00:00", "attempt_id": "41c5fe8d-4573-4fef-bc39-294ae49e958d", "case_index": 32, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:24:55.885346+00:00", "attempt_id": "41c5fe8d-4573-4fef-bc39-294ae49e958d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:24:55.888257+00:00", "attempt_id": "9cf5ab03-bcfb-44a5-994a-7749313bf357", "case_index": 33, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:25:03.099929+00:00", "attempt_id": "9cf5ab03-bcfb-44a5-994a-7749313bf357", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:03.103458+00:00", "attempt_id": "7f9928ee-c66c-4cba-adb3-01d59dbd77a2", "case_index": 33, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:25:09.831369+00:00", "attempt_id": "7f9928ee-c66c-4cba-adb3-01d59dbd77a2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:09.834290+00:00", "attempt_id": "b4fd6c14-1855-45cd-bb72-45e6222860a1", "case_index": 34, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:25:17.394768+00:00", "attempt_id": "b4fd6c14-1855-45cd-bb72-45e6222860a1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:17.398276+00:00", "attempt_id": "3f6da6eb-153d-450f-9cc0-5e32c04ca24a", "case_index": 34, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:25:23.516880+00:00", "attempt_id": "3f6da6eb-153d-450f-9cc0-5e32c04ca24a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:23.520293+00:00", "attempt_id": "e47e75f5-2ce8-49a8-82b3-a170124eac0d", "case_index": 35, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:25:30.759816+00:00", "attempt_id": "e47e75f5-2ce8-49a8-82b3-a170124eac0d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:30.762901+00:00", "attempt_id": "af282882-bfd7-45c6-9fd5-01f5bc335060", "case_index": 35, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:25:42.676274+00:00", "attempt_id": "af282882-bfd7-45c6-9fd5-01f5bc335060", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:42.680506+00:00", "attempt_id": "f56c7c7a-b15c-4a51-8120-1b0e39f90e5c", "case_index": 36, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:25:50.123230+00:00", "attempt_id": "f56c7c7a-b15c-4a51-8120-1b0e39f90e5c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:50.125818+00:00", "attempt_id": "32ef1c24-5ca0-40ac-83a1-e3d52540e83e", "case_index": 36, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:25:55.064746+00:00", "attempt_id": "32ef1c24-5ca0-40ac-83a1-e3d52540e83e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:25:55.066937+00:00", "attempt_id": "ca6ae913-efb6-40a6-8864-a2334c8fde33", "case_index": 37, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:26:02.595234+00:00", "attempt_id": "ca6ae913-efb6-40a6-8864-a2334c8fde33", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:02.597868+00:00", "attempt_id": "df543ba1-2eba-420e-9459-d03f71747d68", "case_index": 37, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:26:09.618419+00:00", "attempt_id": "df543ba1-2eba-420e-9459-d03f71747d68", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:09.621712+00:00", "attempt_id": "c1ce74df-0180-493a-951d-d7bfbb9972fc", "case_index": 38, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:26:19.164696+00:00", "attempt_id": "c1ce74df-0180-493a-951d-d7bfbb9972fc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:19.167690+00:00", "attempt_id": "7e3be85b-6ae3-4bcc-87b4-89c8c5978831", "case_index": 38, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:26:24.821069+00:00", "attempt_id": "7e3be85b-6ae3-4bcc-87b4-89c8c5978831", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:24.823167+00:00", "attempt_id": "112a0958-1e1d-4640-a6f3-2891bee13318", "case_index": 39, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:26:32.089505+00:00", "attempt_id": "112a0958-1e1d-4640-a6f3-2891bee13318", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:32.091738+00:00", "attempt_id": "8b4c964c-8a75-42b4-bc50-afa277914fc3", "case_index": 39, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:26:39.092582+00:00", "attempt_id": "8b4c964c-8a75-42b4-bc50-afa277914fc3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:39.096257+00:00", "attempt_id": "953b4d2e-f549-4e48-b295-0d0d5ef424e7", "case_index": 40, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:26:46.651795+00:00", "attempt_id": "953b4d2e-f549-4e48-b295-0d0d5ef424e7", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:46.654295+00:00", "attempt_id": "1adfa6f9-b3e0-4a2f-b610-5fc777715dc1", "case_index": 40, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:26:52.030287+00:00", "attempt_id": "1adfa6f9-b3e0-4a2f-b610-5fc777715dc1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:52.033492+00:00", "attempt_id": "ac412a0a-fb06-4f92-9271-3418817c268a", "case_index": 41, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:26:59.427676+00:00", "attempt_id": "ac412a0a-fb06-4f92-9271-3418817c268a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:26:59.429925+00:00", "attempt_id": "3d2a90b2-0590-4389-9921-657d1d7875bc", "case_index": 41, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:27:04.323242+00:00", "attempt_id": "3d2a90b2-0590-4389-9921-657d1d7875bc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:27:04.326157+00:00", "attempt_id": "3c807713-f2c4-46c1-bb6a-20840baecb73", "case_index": 42, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:27:10.711055+00:00", "attempt_id": "3c807713-f2c4-46c1-bb6a-20840baecb73", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:27:10.714091+00:00", "attempt_id": "1ab9612c-7b60-487c-bc8d-2ab5fb9df7e0", "case_index": 42, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:27:21.912117+00:00", "attempt_id": "1ab9612c-7b60-487c-bc8d-2ab5fb9df7e0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:27:21.915171+00:00", "attempt_id": "ab69e8dd-b578-4669-8b97-e6ba1891d439", "case_index": 43, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:27:29.891492+00:00", "attempt_id": "ab69e8dd-b578-4669-8b97-e6ba1891d439", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:27:29.894714+00:00", "attempt_id": "ebc2ccf3-3ab9-4674-b453-556da322e2d9", "case_index": 43, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:27:40.937296+00:00", "attempt_id": "ebc2ccf3-3ab9-4674-b453-556da322e2d9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:27:40.940862+00:00", "attempt_id": "3d673f49-5206-4644-80a9-47408c889df8", "case_index": 44, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:27:55.141857+00:00", "attempt_id": "3d673f49-5206-4644-80a9-47408c889df8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:27:55.145411+00:00", "attempt_id": "7fef7ea4-77df-4960-8574-3b61f19f4858", "case_index": 44, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:28:05.720131+00:00", "attempt_id": "7fef7ea4-77df-4960-8574-3b61f19f4858", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:28:05.723448+00:00", "attempt_id": "6b9708f2-ab63-4a83-a5e4-a244a2151820", "case_index": 45, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:28:13.173902+00:00", "attempt_id": "6b9708f2-ab63-4a83-a5e4-a244a2151820", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:28:13.176136+00:00", "attempt_id": "0aabcf68-66d5-452a-a98f-cec1be04a5d7", "case_index": 45, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:28:24.748372+00:00", "attempt_id": "0aabcf68-66d5-452a-a98f-cec1be04a5d7", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:28:24.751298+00:00", "attempt_id": "03fe3095-12b7-4966-859b-b83d05daa645", "case_index": 46, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:28:32.157759+00:00", "attempt_id": "03fe3095-12b7-4966-859b-b83d05daa645", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:28:32.161056+00:00", "attempt_id": "2cb04ef4-5fef-474f-8736-58b16e0d72c3", "case_index": 46, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:28:43.765822+00:00", "attempt_id": "2cb04ef4-5fef-474f-8736-58b16e0d72c3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:28:43.768988+00:00", "attempt_id": "c017d156-8708-4b1d-9732-b32aa8fc179b", "case_index": 47, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:28:52.696563+00:00", "attempt_id": "c017d156-8708-4b1d-9732-b32aa8fc179b", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:28:52.698794+00:00", "attempt_id": "7aed4353-1a31-487c-b2e8-000f14e37dfc", "case_index": 47, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:29:04.777089+00:00", "attempt_id": "7aed4353-1a31-487c-b2e8-000f14e37dfc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:04.779772+00:00", "attempt_id": "22df9eaf-47ff-4da1-b8cb-f99b8dcfeba2", "case_index": 48, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:29:11.538731+00:00", "attempt_id": "22df9eaf-47ff-4da1-b8cb-f99b8dcfeba2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:11.542221+00:00", "attempt_id": "c6a3baef-d8a9-4ec4-a488-c9430d9cb3fa", "case_index": 48, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:29:18.198297+00:00", "attempt_id": "c6a3baef-d8a9-4ec4-a488-c9430d9cb3fa", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:18.200919+00:00", "attempt_id": "8076e7c1-a832-4983-ab61-d7807d7dbe15", "case_index": 49, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:29:24.400152+00:00", "attempt_id": "8076e7c1-a832-4983-ab61-d7807d7dbe15", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:24.403705+00:00", "attempt_id": "bd78b512-74cf-49db-af91-a4d1c68f82af", "case_index": 49, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:29:31.329605+00:00", "attempt_id": "bd78b512-74cf-49db-af91-a4d1c68f82af", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:31.333353+00:00", "attempt_id": "20fdea48-be8c-4032-89fe-07e1e371adc2", "case_index": 50, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:29:38.820403+00:00", "attempt_id": "20fdea48-be8c-4032-89fe-07e1e371adc2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:38.823800+00:00", "attempt_id": "a8bc1499-fdd7-4865-97af-4aed9726ded0", "case_index": 50, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:29:45.248607+00:00", "attempt_id": "a8bc1499-fdd7-4865-97af-4aed9726ded0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:45.251519+00:00", "attempt_id": "1b84507d-c8e1-4853-8267-c5eaa22c04e4", "case_index": 51, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:29:53.299286+00:00", "attempt_id": "1b84507d-c8e1-4853-8267-c5eaa22c04e4", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:29:53.302680+00:00", "attempt_id": "27249d4d-a37a-4320-94bc-a19771b05bf6", "case_index": 51, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:30:00.269594+00:00", "attempt_id": "27249d4d-a37a-4320-94bc-a19771b05bf6", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:00.273097+00:00", "attempt_id": "7f73981e-9bbd-4bbc-ae1f-6b043002b2b8", "case_index": 52, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:30:07.957975+00:00", "attempt_id": "7f73981e-9bbd-4bbc-ae1f-6b043002b2b8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:07.961510+00:00", "attempt_id": "fa8111eb-d6d2-4f52-b803-734426be51e8", "case_index": 52, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:30:14.942053+00:00", "attempt_id": "fa8111eb-d6d2-4f52-b803-734426be51e8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:14.944043+00:00", "attempt_id": "c92f90ce-f99b-4269-ba92-0393d95f8cf1", "case_index": 53, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:30:22.803974+00:00", "attempt_id": "c92f90ce-f99b-4269-ba92-0393d95f8cf1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:22.807321+00:00", "attempt_id": "da286665-0f18-43f4-accf-8995dc6f5fef", "case_index": 53, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:30:28.593850+00:00", "attempt_id": "da286665-0f18-43f4-accf-8995dc6f5fef", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:28.597000+00:00", "attempt_id": "7de5d171-4ca2-44fc-8f4e-26f3ba1cd9f8", "case_index": 54, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:30:35.746755+00:00", "attempt_id": "7de5d171-4ca2-44fc-8f4e-26f3ba1cd9f8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:35.750233+00:00", "attempt_id": "65261286-5a25-4801-a29a-4cfc62ee7dec", "case_index": 54, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:30:41.839504+00:00", "attempt_id": "65261286-5a25-4801-a29a-4cfc62ee7dec", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:41.841628+00:00", "attempt_id": "264d30fc-1c32-4e66-9f50-0e767b1e8de6", "case_index": 55, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:30:49.385199+00:00", "attempt_id": "264d30fc-1c32-4e66-9f50-0e767b1e8de6", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:49.388196+00:00", "attempt_id": "717acb42-c026-444b-a2a7-dce9ec4067e2", "case_index": 55, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:30:54.944964+00:00", "attempt_id": "717acb42-c026-444b-a2a7-dce9ec4067e2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:30:54.947165+00:00", "attempt_id": "d0ae7ae5-3451-4be6-abae-019767ba0fcc", "case_index": 56, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:31:04.991307+00:00", "attempt_id": "d0ae7ae5-3451-4be6-abae-019767ba0fcc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:04.994804+00:00", "attempt_id": "d0263492-cd92-4615-9953-9e3a1a396d18", "case_index": 56, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:31:11.040883+00:00", "attempt_id": "d0263492-cd92-4615-9953-9e3a1a396d18", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:11.044145+00:00", "attempt_id": "3663eaa7-35d1-463d-83ac-9c4d3c48ad03", "case_index": 57, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:31:17.814704+00:00", "attempt_id": "3663eaa7-35d1-463d-83ac-9c4d3c48ad03", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:17.817062+00:00", "attempt_id": "9cf4b5ea-f24d-4e9a-a0e5-aa4dad0fd6e9", "case_index": 57, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:31:23.085011+00:00", "attempt_id": "9cf4b5ea-f24d-4e9a-a0e5-aa4dad0fd6e9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:23.086817+00:00", "attempt_id": "0bfa1372-0f66-4f32-a429-c867c450b9d1", "case_index": 58, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:31:30.455524+00:00", "attempt_id": "0bfa1372-0f66-4f32-a429-c867c450b9d1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:30.458709+00:00", "attempt_id": "12ff1644-af57-4076-8bd8-905f224824ea", "case_index": 58, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:31:35.805150+00:00", "attempt_id": "12ff1644-af57-4076-8bd8-905f224824ea", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:35.808119+00:00", "attempt_id": "364e85bb-418e-4318-ae97-925f051c6934", "case_index": 59, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:31:43.358631+00:00", "attempt_id": "364e85bb-418e-4318-ae97-925f051c6934", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:43.360792+00:00", "attempt_id": "8e96ed1a-02da-48c3-97e6-6a1f01339f16", "case_index": 59, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:31:50.199237+00:00", "attempt_id": "8e96ed1a-02da-48c3-97e6-6a1f01339f16", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:31:50.202405+00:00", "attempt_id": "3e59e507-0193-4c30-9f7b-8b61133fb138", "case_index": 60, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:32:02.854271+00:00", "attempt_id": "3e59e507-0193-4c30-9f7b-8b61133fb138", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:02.858289+00:00", "attempt_id": "ecd00019-e47d-43e0-bbd8-ffdeadff94f1", "case_index": 60, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:32:08.826285+00:00", "attempt_id": "ecd00019-e47d-43e0-bbd8-ffdeadff94f1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:08.829322+00:00", "attempt_id": "e07aa497-4a9d-4bc3-b1ad-4f183694763e", "case_index": 61, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:32:16.574279+00:00", "attempt_id": "e07aa497-4a9d-4bc3-b1ad-4f183694763e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:16.577661+00:00", "attempt_id": "7646a517-16a0-4905-98ad-4d88ce759fb7", "case_index": 61, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:32:23.424810+00:00", "attempt_id": "7646a517-16a0-4905-98ad-4d88ce759fb7", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:23.428568+00:00", "attempt_id": "fc3dc9fb-3a82-4b67-8565-c07b8c05977c", "case_index": 62, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:32:36.236583+00:00", "attempt_id": "fc3dc9fb-3a82-4b67-8565-c07b8c05977c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:36.239176+00:00", "attempt_id": "b89ca264-3ea6-4126-81c9-5db06b07c047", "case_index": 62, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:32:42.717378+00:00", "attempt_id": "b89ca264-3ea6-4126-81c9-5db06b07c047", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:42.720198+00:00", "attempt_id": "ad53cef2-4456-46fd-9bd6-a354e5c51f7e", "case_index": 63, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:32:50.192954+00:00", "attempt_id": "ad53cef2-4456-46fd-9bd6-a354e5c51f7e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:50.196292+00:00", "attempt_id": "a2f25a96-7870-4bfd-8ad0-2dca0dd098c8", "case_index": 63, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:32:56.392464+00:00", "attempt_id": "a2f25a96-7870-4bfd-8ad0-2dca0dd098c8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:32:56.395809+00:00", "attempt_id": "2b59f238-7041-47c3-ad24-ce2d27628d52", "case_index": 64, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:33:10.365676+00:00", "attempt_id": "2b59f238-7041-47c3-ad24-ce2d27628d52", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:33:10.369011+00:00", "attempt_id": "b8d99966-b9c3-4c56-ad2f-84f915c5dfc7", "case_index": 64, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:33:17.005962+00:00", "attempt_id": "b8d99966-b9c3-4c56-ad2f-84f915c5dfc7", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:33:17.009343+00:00", "attempt_id": "f0169a12-0386-40cd-99e0-40864d1091cc", "case_index": 65, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:33:24.489008+00:00", "attempt_id": "f0169a12-0386-40cd-99e0-40864d1091cc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:33:24.492262+00:00", "attempt_id": "4179128b-5f22-4665-88a5-91b069230a16", "case_index": 65, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:33:31.389480+00:00", "attempt_id": "4179128b-5f22-4665-88a5-91b069230a16", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:33:31.392583+00:00", "attempt_id": "33cfc5cc-b052-4f77-ac73-1ed4fcfd08ed", "case_index": 66, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:33:44.203379+00:00", "attempt_id": "33cfc5cc-b052-4f77-ac73-1ed4fcfd08ed", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:33:44.207904+00:00", "attempt_id": "fe58be93-838b-422a-b541-3f2feca82cd4", "case_index": 66, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:33:54.070441+00:00", "attempt_id": "fe58be93-838b-422a-b541-3f2feca82cd4", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:33:54.073212+00:00", "attempt_id": "f7c4fd9e-fc97-4d8f-add0-28f9a1ced517", "case_index": 67, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:34:00.661522+00:00", "attempt_id": "f7c4fd9e-fc97-4d8f-add0-28f9a1ced517", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:34:00.664651+00:00", "attempt_id": "1e658341-51c0-4389-b219-035ee7b7c72f", "case_index": 67, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:34:07.503841+00:00", "attempt_id": "1e658341-51c0-4389-b219-035ee7b7c72f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:34:07.506997+00:00", "attempt_id": "90df6951-7cd5-4759-b711-e35bb9d3b09e", "case_index": 68, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:34:21.146653+00:00", "attempt_id": "90df6951-7cd5-4759-b711-e35bb9d3b09e", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:34:21.148261+00:00", "attempt_id": "440f5a94-a39a-4ca1-9d93-1e7b48c2d264", "case_index": 68, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:34:30.814131+00:00", "attempt_id": "440f5a94-a39a-4ca1-9d93-1e7b48c2d264", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:34:30.817429+00:00", "attempt_id": "69992a94-4d00-4720-b013-e700b2843210", "case_index": 69, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:34:38.477158+00:00", "attempt_id": "69992a94-4d00-4720-b013-e700b2843210", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:34:38.481156+00:00", "attempt_id": "ff73ff29-da94-4c50-ad2f-a4f0a58b771d", "case_index": 69, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:34:44.003221+00:00", "attempt_id": "ff73ff29-da94-4c50-ad2f-a4f0a58b771d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:34:44.006985+00:00", "attempt_id": "d21573a6-1af4-455f-80dd-8e6b9137d876", "case_index": 70, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:34:55.973374+00:00", "attempt_id": "d21573a6-1af4-455f-80dd-8e6b9137d876", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:34:55.976245+00:00", "attempt_id": "dcb69de2-7103-4305-ab65-cadb55427ed6", "case_index": 70, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:35:05.327198+00:00", "attempt_id": "dcb69de2-7103-4305-ab65-cadb55427ed6", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:35:05.329906+00:00", "attempt_id": "d7b8dc77-04ae-435a-a811-a022b88abb21", "case_index": 71, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:35:11.718821+00:00", "attempt_id": "d7b8dc77-04ae-435a-a811-a022b88abb21", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:11.722270+00:00", "attempt_id": "c9f5c01e-8d5c-47be-88ca-b072a282c72f", "case_index": 71, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:35:17.500087+00:00", "attempt_id": "c9f5c01e-8d5c-47be-88ca-b072a282c72f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:17.502873+00:00", "attempt_id": "68024581-eafa-40e9-ba18-40e78b4a49ee", "case_index": 72, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:35:23.489179+00:00", "attempt_id": "68024581-eafa-40e9-ba18-40e78b4a49ee", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:23.492591+00:00", "attempt_id": "acf82bd3-227d-4faf-af77-ca88ac0cefe0", "case_index": 72, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:35:28.466846+00:00", "attempt_id": "acf82bd3-227d-4faf-af77-ca88ac0cefe0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:28.470109+00:00", "attempt_id": "ca5eddcc-deeb-4a47-9f27-17dcb7ab9b15", "case_index": 73, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:35:34.344702+00:00", "attempt_id": "ca5eddcc-deeb-4a47-9f27-17dcb7ab9b15", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:34.347936+00:00", "attempt_id": "0ffc6d33-5fc0-4f99-9e13-1563d9919128", "case_index": 73, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:35:39.770759+00:00", "attempt_id": "0ffc6d33-5fc0-4f99-9e13-1563d9919128", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:39.772429+00:00", "attempt_id": "30b1b1ec-9ce6-473c-ad4c-aef44f70418d", "case_index": 74, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:35:45.216309+00:00", "attempt_id": "30b1b1ec-9ce6-473c-ad4c-aef44f70418d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:45.219700+00:00", "attempt_id": "e6c19960-5c15-4861-b350-1b3e8d943810", "case_index": 74, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:35:49.603689+00:00", "attempt_id": "e6c19960-5c15-4861-b350-1b3e8d943810", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:49.606931+00:00", "attempt_id": "977c9f18-bcf9-46a8-adda-d1bde38a8eee", "case_index": 75, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:35:56.288122+00:00", "attempt_id": "977c9f18-bcf9-46a8-adda-d1bde38a8eee", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:35:56.291118+00:00", "attempt_id": "c8bbc2f5-492c-4965-a517-936da3dbe4d8", "case_index": 75, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:36:02.184136+00:00", "attempt_id": "c8bbc2f5-492c-4965-a517-936da3dbe4d8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:02.187387+00:00", "attempt_id": "9d230863-ca27-462b-83eb-40a75d96abf3", "case_index": 76, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:36:08.449293+00:00", "attempt_id": "9d230863-ca27-462b-83eb-40a75d96abf3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:08.452738+00:00", "attempt_id": "03b15b8e-7a4e-4529-bb70-d3f4e2de8419", "case_index": 76, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:36:14.087725+00:00", "attempt_id": "03b15b8e-7a4e-4529-bb70-d3f4e2de8419", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:14.090779+00:00", "attempt_id": "b00dd956-1000-4ec8-8881-46ca79dbb992", "case_index": 77, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:36:20.719004+00:00", "attempt_id": "b00dd956-1000-4ec8-8881-46ca79dbb992", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:20.722197+00:00", "attempt_id": "23324f5f-ed0b-49ff-b95c-634b5d40c921", "case_index": 77, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:36:26.004019+00:00", "attempt_id": "23324f5f-ed0b-49ff-b95c-634b5d40c921", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:26.006898+00:00", "attempt_id": "baf79665-5a4c-4f95-8cc1-1642b4183a94", "case_index": 78, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:36:32.020589+00:00", "attempt_id": "baf79665-5a4c-4f95-8cc1-1642b4183a94", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:32.023614+00:00", "attempt_id": "a4c24c12-8e7a-4ea8-a9a2-6004acf81af0", "case_index": 78, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:36:36.792499+00:00", "attempt_id": "a4c24c12-8e7a-4ea8-a9a2-6004acf81af0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:36.795310+00:00", "attempt_id": "d66ababc-3eb4-437c-a347-14ec1467314b", "case_index": 79, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:36:42.489636+00:00", "attempt_id": "d66ababc-3eb4-437c-a347-14ec1467314b", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:42.492784+00:00", "attempt_id": "377130ae-ca9b-40c7-8a0e-c11521ba5eba", "case_index": 79, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:36:47.406239+00:00", "attempt_id": "377130ae-ca9b-40c7-8a0e-c11521ba5eba", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:47.409663+00:00", "attempt_id": "cb7342cf-2ae7-4bdd-89ce-79e6a3c250de", "case_index": 80, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:36:53.147827+00:00", "attempt_id": "cb7342cf-2ae7-4bdd-89ce-79e6a3c250de", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:53.150914+00:00", "attempt_id": "21ccc196-9d3e-4207-8aab-cd7640fe0b52", "case_index": 80, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:36:58.495506+00:00", "attempt_id": "21ccc196-9d3e-4207-8aab-cd7640fe0b52", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:36:58.498602+00:00", "attempt_id": "55dd16cf-76de-4451-887a-d78cd0cadb2f", "case_index": 81, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:37:04.184022+00:00", "attempt_id": "55dd16cf-76de-4451-887a-d78cd0cadb2f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:04.186980+00:00", "attempt_id": "26434001-9228-4f3e-ac8c-1e1cc9bfefc1", "case_index": 81, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:37:08.677605+00:00", "attempt_id": "26434001-9228-4f3e-ac8c-1e1cc9bfefc1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:08.680969+00:00", "attempt_id": "234e6c4f-956a-46e8-81a0-3fa4a41b3fe4", "case_index": 82, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:37:14.552614+00:00", "attempt_id": "234e6c4f-956a-46e8-81a0-3fa4a41b3fe4", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:14.555551+00:00", "attempt_id": "7ff1f18c-b6cd-48e0-a2d7-eb34bb9f90a7", "case_index": 82, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:37:19.638727+00:00", "attempt_id": "7ff1f18c-b6cd-48e0-a2d7-eb34bb9f90a7", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:19.641389+00:00", "attempt_id": "d43aff27-9d18-41c3-ab33-00ccfc6812a5", "case_index": 83, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:37:28.634854+00:00", "attempt_id": "d43aff27-9d18-41c3-ab33-00ccfc6812a5", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:28.638195+00:00", "attempt_id": "a94c180e-454c-4b90-8cf6-65b6655437f4", "case_index": 83, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:37:33.656731+00:00", "attempt_id": "a94c180e-454c-4b90-8cf6-65b6655437f4", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:33.659745+00:00", "attempt_id": "ecdb3fec-d2b9-4bd5-b8bd-41b769d900de", "case_index": 84, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:37:39.366414+00:00", "attempt_id": "ecdb3fec-d2b9-4bd5-b8bd-41b769d900de", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:39.369667+00:00", "attempt_id": "f6940726-17dd-46df-914b-09a2466a9893", "case_index": 84, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:37:44.584818+00:00", "attempt_id": "f6940726-17dd-46df-914b-09a2466a9893", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:44.588081+00:00", "attempt_id": "c30c22ee-54f1-4430-a8a4-c03482568e3d", "case_index": 85, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:37:50.078892+00:00", "attempt_id": "c30c22ee-54f1-4430-a8a4-c03482568e3d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:50.082352+00:00", "attempt_id": "b793101e-7445-4db4-a3a3-bb044ea37e52", "case_index": 85, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:37:55.473745+00:00", "attempt_id": "b793101e-7445-4db4-a3a3-bb044ea37e52", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:37:55.476514+00:00", "attempt_id": "1ba00c7f-9cd0-428d-95b9-2a311541855d", "case_index": 86, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:38:01.118629+00:00", "attempt_id": "1ba00c7f-9cd0-428d-95b9-2a311541855d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:01.121855+00:00", "attempt_id": "089ffa75-6a86-4f29-98e0-ecf55547090c", "case_index": 86, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:38:05.929548+00:00", "attempt_id": "089ffa75-6a86-4f29-98e0-ecf55547090c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:05.931218+00:00", "attempt_id": "b0cf337e-d17c-4cb1-a139-76dc6b4b1b57", "case_index": 87, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:38:11.980094+00:00", "attempt_id": "b0cf337e-d17c-4cb1-a139-76dc6b4b1b57", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:11.983307+00:00", "attempt_id": "e10b906c-9231-4f71-bd02-59bd7ffb03ed", "case_index": 87, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:38:17.646002+00:00", "attempt_id": "e10b906c-9231-4f71-bd02-59bd7ffb03ed", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:17.648798+00:00", "attempt_id": "70e4db86-f086-4f08-9352-7ba58ddc65bb", "case_index": 88, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:38:23.480988+00:00", "attempt_id": "70e4db86-f086-4f08-9352-7ba58ddc65bb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:23.484403+00:00", "attempt_id": "e8b04a26-8ec4-476a-8c37-280fcf79fe9c", "case_index": 88, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:38:28.821073+00:00", "attempt_id": "e8b04a26-8ec4-476a-8c37-280fcf79fe9c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:28.824720+00:00", "attempt_id": "162aebb3-e411-4b98-99a9-c6ff57163b70", "case_index": 89, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:38:35.006200+00:00", "attempt_id": "162aebb3-e411-4b98-99a9-c6ff57163b70", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:35.008532+00:00", "attempt_id": "e293984d-a0f4-4854-b7bc-ed0372135866", "case_index": 89, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:38:40.543411+00:00", "attempt_id": "e293984d-a0f4-4854-b7bc-ed0372135866", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:40.546805+00:00", "attempt_id": "a3eb7867-f6ed-4e73-807c-fe99eebe4748", "case_index": 90, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:38:46.260523+00:00", "attempt_id": "a3eb7867-f6ed-4e73-807c-fe99eebe4748", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:46.263816+00:00", "attempt_id": "8592a817-cbfd-49b5-b8f8-683fdc9a9c7c", "case_index": 90, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:38:51.332303+00:00", "attempt_id": "8592a817-cbfd-49b5-b8f8-683fdc9a9c7c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:51.334782+00:00", "attempt_id": "de6c8447-b962-4aa4-9896-a3e6cc279343", "case_index": 91, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:38:56.971705+00:00", "attempt_id": "de6c8447-b962-4aa4-9896-a3e6cc279343", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:38:56.974706+00:00", "attempt_id": "8f11a25b-06b6-4ac9-949b-6627663c4e8e", "case_index": 91, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:39:02.190165+00:00", "attempt_id": "8f11a25b-06b6-4ac9-949b-6627663c4e8e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:02.193033+00:00", "attempt_id": "45da55a3-a576-4fb8-be7b-1553a5e7f2c9", "case_index": 92, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:39:09.650913+00:00", "attempt_id": "45da55a3-a576-4fb8-be7b-1553a5e7f2c9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:09.654076+00:00", "attempt_id": "b8449ddb-8124-4b78-8520-1734f21e6525", "case_index": 92, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:39:14.551517+00:00", "attempt_id": "b8449ddb-8124-4b78-8520-1734f21e6525", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:14.554622+00:00", "attempt_id": "4922cf52-fb85-445e-8f71-9eb246c4d9fe", "case_index": 93, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:39:20.810558+00:00", "attempt_id": "4922cf52-fb85-445e-8f71-9eb246c4d9fe", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:20.814181+00:00", "attempt_id": "5531bb74-f303-45f0-9856-510bbaaec8e1", "case_index": 93, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:39:26.478039+00:00", "attempt_id": "5531bb74-f303-45f0-9856-510bbaaec8e1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:26.480847+00:00", "attempt_id": "a8db5ebb-6732-40a9-8ca4-2259f41f6a33", "case_index": 94, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:39:34.308310+00:00", "attempt_id": "a8db5ebb-6732-40a9-8ca4-2259f41f6a33", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:34.310510+00:00", "attempt_id": "343b1653-533d-415f-8952-bbc5fe723fa0", "case_index": 94, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:39:39.020766+00:00", "attempt_id": "343b1653-533d-415f-8952-bbc5fe723fa0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:39.022690+00:00", "attempt_id": "606d56a8-dc13-4864-91ec-e83ab8876227", "case_index": 95, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:39:44.884906+00:00", "attempt_id": "606d56a8-dc13-4864-91ec-e83ab8876227", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:44.888114+00:00", "attempt_id": "ba3c760c-8ae7-44fd-97db-4387fbaa224c", "case_index": 95, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:39:49.153633+00:00", "attempt_id": "ba3c760c-8ae7-44fd-97db-4387fbaa224c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:49.156621+00:00", "attempt_id": "2e1d9da8-9338-4cb3-80d1-73c5f7a61f4c", "case_index": 96, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:39:54.960978+00:00", "attempt_id": "2e1d9da8-9338-4cb3-80d1-73c5f7a61f4c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:39:54.963169+00:00", "attempt_id": "1541bdd9-ce36-4549-80c6-0bec8d5a6207", "case_index": 96, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:40:04.020888+00:00", "attempt_id": "1541bdd9-ce36-4549-80c6-0bec8d5a6207", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:40:04.023626+00:00", "attempt_id": "347cbdff-6410-4022-9292-177e51843730", "case_index": 97, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:40:10.148729+00:00", "attempt_id": "347cbdff-6410-4022-9292-177e51843730", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:40:10.150693+00:00", "attempt_id": "0cf77647-7675-415d-8034-e97b8ca0423f", "case_index": 97, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:40:18.747830+00:00", "attempt_id": "0cf77647-7675-415d-8034-e97b8ca0423f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:40:18.751075+00:00", "attempt_id": "cf326400-eb65-4f55-a215-aeb9a1268690", "case_index": 98, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:40:29.693210+00:00", "attempt_id": "cf326400-eb65-4f55-a215-aeb9a1268690", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:40:29.696464+00:00", "attempt_id": "fa912af7-52a5-44a9-bfef-38077b809175", "case_index": 98, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:40:38.773863+00:00", "attempt_id": "fa912af7-52a5-44a9-bfef-38077b809175", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:40:38.777032+00:00", "attempt_id": "70e5ab40-4f8f-4cfe-b420-85c258ceb7c0", "case_index": 99, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:40:49.475114+00:00", "attempt_id": "70e5ab40-4f8f-4cfe-b420-85c258ceb7c0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:40:49.478226+00:00", "attempt_id": "a1e1a0dd-67c1-4faa-8a1e-9bf81e4d1319", "case_index": 99, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:40:57.350431+00:00", "attempt_id": "a1e1a0dd-67c1-4faa-8a1e-9bf81e4d1319", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:40:57.353462+00:00", "attempt_id": "a8664428-a47f-492d-95fb-ae347387d512", "case_index": 100, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:41:02.959121+00:00", "attempt_id": "a8664428-a47f-492d-95fb-ae347387d512", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:02.962453+00:00", "attempt_id": "1501cb09-0d63-48f8-916a-e9202319a4e5", "case_index": 100, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:41:11.811327+00:00", "attempt_id": "1501cb09-0d63-48f8-916a-e9202319a4e5", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:11.814053+00:00", "attempt_id": "6e72203b-e41c-4118-8798-6d5bc22c14b9", "case_index": 101, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:41:18.013520+00:00", "attempt_id": "6e72203b-e41c-4118-8798-6d5bc22c14b9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:18.016634+00:00", "attempt_id": "4d889856-d39a-4810-95a6-9fddf8661064", "case_index": 101, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:41:27.076593+00:00", "attempt_id": "4d889856-d39a-4810-95a6-9fddf8661064", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:27.079152+00:00", "attempt_id": "7694d4a6-948b-4df0-a195-b82ba0328a63", "case_index": 102, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:41:32.581746+00:00", "attempt_id": "7694d4a6-948b-4df0-a195-b82ba0328a63", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:32.584833+00:00", "attempt_id": "36415108-8514-46ef-9d8e-1840f61bf91d", "case_index": 102, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:41:38.068259+00:00", "attempt_id": "36415108-8514-46ef-9d8e-1840f61bf91d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:38.071103+00:00", "attempt_id": "185bcc9e-ab27-46a2-ba67-6dad60ae4d93", "case_index": 103, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:41:44.306136+00:00", "attempt_id": "185bcc9e-ab27-46a2-ba67-6dad60ae4d93", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:44.310212+00:00", "attempt_id": "cb2b5fcb-d8a4-4d6b-90b9-0a7d0d2e7a5c", "case_index": 103, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:41:49.877706+00:00", "attempt_id": "cb2b5fcb-d8a4-4d6b-90b9-0a7d0d2e7a5c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:49.881396+00:00", "attempt_id": "85fd3ae2-11c5-4f9a-a1ed-fa657205a837", "case_index": 104, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:41:55.732227+00:00", "attempt_id": "85fd3ae2-11c5-4f9a-a1ed-fa657205a837", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:41:55.735553+00:00", "attempt_id": "6faf7267-24d9-4225-9d19-2d0344ab8a65", "case_index": 104, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:42:00.893258+00:00", "attempt_id": "6faf7267-24d9-4225-9d19-2d0344ab8a65", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:00.895912+00:00", "attempt_id": "df8ba6fd-fe23-4382-b74d-dac20492469e", "case_index": 105, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:42:07.088992+00:00", "attempt_id": "df8ba6fd-fe23-4382-b74d-dac20492469e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:07.092224+00:00", "attempt_id": "58a2e096-a44c-466e-9944-e7f19214b63d", "case_index": 105, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:42:12.505202+00:00", "attempt_id": "58a2e096-a44c-466e-9944-e7f19214b63d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:12.508118+00:00", "attempt_id": "f70ecc98-ac5a-402c-adc5-0fa1b4d8395d", "case_index": 106, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:42:18.734737+00:00", "attempt_id": "f70ecc98-ac5a-402c-adc5-0fa1b4d8395d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:18.737950+00:00", "attempt_id": "da6f0d21-784f-4e0a-8be6-5ff3c4a53095", "case_index": 106, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:42:23.868816+00:00", "attempt_id": "da6f0d21-784f-4e0a-8be6-5ff3c4a53095", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:23.871623+00:00", "attempt_id": "7d982a6e-b295-4093-8d8b-5d38a137d341", "case_index": 107, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:42:30.188921+00:00", "attempt_id": "7d982a6e-b295-4093-8d8b-5d38a137d341", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:30.192103+00:00", "attempt_id": "274d678d-612a-4ffc-a4a2-81520512c8e0", "case_index": 107, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:42:35.516810+00:00", "attempt_id": "274d678d-612a-4ffc-a4a2-81520512c8e0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:35.519816+00:00", "attempt_id": "37f0a273-5f5a-46b5-866d-1b80bfdb0efb", "case_index": 108, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:42:41.485343+00:00", "attempt_id": "37f0a273-5f5a-46b5-866d-1b80bfdb0efb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:41.488667+00:00", "attempt_id": "6d71df04-1b3e-4083-ab54-c665cc251bb6", "case_index": 108, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:42:46.601808+00:00", "attempt_id": "6d71df04-1b3e-4083-ab54-c665cc251bb6", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:46.604786+00:00", "attempt_id": "f653f24c-e8a0-4652-b086-fd776e1610d3", "case_index": 109, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:42:52.746971+00:00", "attempt_id": "f653f24c-e8a0-4652-b086-fd776e1610d3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:52.750605+00:00", "attempt_id": "890c5b6c-4966-4648-b83e-29637a24d627", "case_index": 109, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:42:57.671902+00:00", "attempt_id": "890c5b6c-4966-4648-b83e-29637a24d627", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:42:57.674663+00:00", "attempt_id": "16217b1a-aa5c-42e0-a1be-12b5ce19634d", "case_index": 110, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:43:04.812814+00:00", "attempt_id": "16217b1a-aa5c-42e0-a1be-12b5ce19634d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:04.816347+00:00", "attempt_id": "4fa7be5b-99be-42b0-834e-e38273b96e47", "case_index": 110, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:43:09.492388+00:00", "attempt_id": "4fa7be5b-99be-42b0-834e-e38273b96e47", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:09.495177+00:00", "attempt_id": "d70396cc-f44c-48c5-adcf-79db6263ef89", "case_index": 111, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:43:15.384032+00:00", "attempt_id": "d70396cc-f44c-48c5-adcf-79db6263ef89", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:15.386898+00:00", "attempt_id": "8e762427-c90a-4495-9e90-036e2df673dc", "case_index": 111, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:43:19.773616+00:00", "attempt_id": "8e762427-c90a-4495-9e90-036e2df673dc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:19.777547+00:00", "attempt_id": "69834e8d-a635-41d0-94ef-e264800a88dd", "case_index": 112, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:43:26.467096+00:00", "attempt_id": "69834e8d-a635-41d0-94ef-e264800a88dd", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:26.470336+00:00", "attempt_id": "0ed9689b-bb75-4814-8906-2ada720872f2", "case_index": 112, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:43:31.256406+00:00", "attempt_id": "0ed9689b-bb75-4814-8906-2ada720872f2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:31.259563+00:00", "attempt_id": "9395cd62-0d27-4a85-9274-0acf193d53cc", "case_index": 113, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:43:37.341382+00:00", "attempt_id": "9395cd62-0d27-4a85-9274-0acf193d53cc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:37.344071+00:00", "attempt_id": "2484c46f-5b97-4989-b6c4-c39da98fc561", "case_index": 113, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:43:42.891807+00:00", "attempt_id": "2484c46f-5b97-4989-b6c4-c39da98fc561", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:42.894328+00:00", "attempt_id": "2501d05b-cb15-48cc-85b4-142fc087e8dd", "case_index": 114, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:43:53.641221+00:00", "attempt_id": "2501d05b-cb15-48cc-85b4-142fc087e8dd", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:43:53.643341+00:00", "attempt_id": "c0994ee1-bd71-4c24-8417-f6219176381f", "case_index": 114, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:44:02.946798+00:00", "attempt_id": "c0994ee1-bd71-4c24-8417-f6219176381f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:02.949675+00:00", "attempt_id": "32c2929b-0585-45da-912a-69b8b451dce3", "case_index": 115, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:44:08.904197+00:00", "attempt_id": "32c2929b-0585-45da-912a-69b8b451dce3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:08.907870+00:00", "attempt_id": "1ba19b2e-d0b5-4b39-8520-e2e5ef1caef9", "case_index": 115, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:44:13.700226+00:00", "attempt_id": "1ba19b2e-d0b5-4b39-8520-e2e5ef1caef9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:13.703151+00:00", "attempt_id": "44cd48bc-97fe-4b1f-8122-1b14c93b5b44", "case_index": 116, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:44:24.284940+00:00", "attempt_id": "44cd48bc-97fe-4b1f-8122-1b14c93b5b44", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:24.288173+00:00", "attempt_id": "2ec76983-2e03-4263-9767-d1fd45acbf8c", "case_index": 116, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:44:29.505971+00:00", "attempt_id": "2ec76983-2e03-4263-9767-d1fd45acbf8c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:29.508846+00:00", "attempt_id": "34604010-19c7-4c0d-9079-1c8dc17c3e38", "case_index": 117, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:44:35.263041+00:00", "attempt_id": "34604010-19c7-4c0d-9079-1c8dc17c3e38", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:35.266874+00:00", "attempt_id": "58222c42-30e3-4a08-b1a6-150ec5906650", "case_index": 117, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:44:40.719060+00:00", "attempt_id": "58222c42-30e3-4a08-b1a6-150ec5906650", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:40.722091+00:00", "attempt_id": "1fd73584-19af-43a4-8be5-e4f72c28eaca", "case_index": 118, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:44:51.584757+00:00", "attempt_id": "1fd73584-19af-43a4-8be5-e4f72c28eaca", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:51.587929+00:00", "attempt_id": "dbe84ffa-4a17-48f7-bbca-1b7af6bff6ee", "case_index": 118, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:44:56.859745+00:00", "attempt_id": "dbe84ffa-4a17-48f7-bbca-1b7af6bff6ee", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:44:56.863362+00:00", "attempt_id": "74491b67-fc4f-4aac-87d6-5ded1014f4f0", "case_index": 119, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:45:02.951049+00:00", "attempt_id": "74491b67-fc4f-4aac-87d6-5ded1014f4f0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:45:02.954175+00:00", "attempt_id": "9fed8efb-af27-472b-9a44-2f7f43d31b0c", "case_index": 119, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:45:08.558525+00:00", "attempt_id": "9fed8efb-af27-472b-9a44-2f7f43d31b0c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:45:08.561131+00:00", "attempt_id": "b835f96a-71f5-44c5-bb87-7b9dd8b294f6", "case_index": 120, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:45:19.582771+00:00", "attempt_id": "b835f96a-71f5-44c5-bb87-7b9dd8b294f6", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:45:19.585531+00:00", "attempt_id": "20502341-3676-4fbf-8d02-13c713b79631", "case_index": 120, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:45:27.286625+00:00", "attempt_id": "20502341-3676-4fbf-8d02-13c713b79631", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:45:27.289711+00:00", "attempt_id": "a4aec611-af60-4e21-b789-6b450e447863", "case_index": 121, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:45:33.525226+00:00", "attempt_id": "a4aec611-af60-4e21-b789-6b450e447863", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:45:33.528698+00:00", "attempt_id": "a7be8f4a-1e96-4723-b2d5-f6b3e99a891e", "case_index": 121, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:45:37.516164+00:00", "attempt_id": "a7be8f4a-1e96-4723-b2d5-f6b3e99a891e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:45:37.518930+00:00", "attempt_id": "1a4cc118-6fd3-4ade-b889-ffbfb076487d", "case_index": 122, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:45:47.299642+00:00", "attempt_id": "1a4cc118-6fd3-4ade-b889-ffbfb076487d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:45:47.302946+00:00", "attempt_id": "8f3f321a-184d-4f4d-9a95-00f0a62ad131", "case_index": 122, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:45:51.647607+00:00", "attempt_id": "8f3f321a-184d-4f4d-9a95-00f0a62ad131", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:45:51.650410+00:00", "attempt_id": "050376fe-d5f9-4c1b-aebb-e6b9b277053c", "case_index": 123, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:45:57.483460+00:00", "attempt_id": "050376fe-d5f9-4c1b-aebb-e6b9b277053c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:45:57.486521+00:00", "attempt_id": "ad12a82e-b045-4007-8cab-4ec0356cc91a", "case_index": 123, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:46:02.748980+00:00", "attempt_id": "ad12a82e-b045-4007-8cab-4ec0356cc91a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:46:02.751759+00:00", "attempt_id": "5e96798b-35d7-4eab-bcea-b5b7464b1625", "case_index": 124, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:46:14.105875+00:00", "attempt_id": "5e96798b-35d7-4eab-bcea-b5b7464b1625", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:46:14.108756+00:00", "attempt_id": "9aada616-b70d-4efb-a3a5-ddd2a3260cf4", "case_index": 124, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:46:22.951837+00:00", "attempt_id": "9aada616-b70d-4efb-a3a5-ddd2a3260cf4", "error_type": "AgentRunError", "event": "finished", "status": "output_validation_failure"}
+{"at": "2026-12-25T07:46:22.955366+00:00", "attempt_id": "83dc8c35-0592-4958-9209-0519746a2323", "case_index": 125, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:46:28.558162+00:00", "attempt_id": "83dc8c35-0592-4958-9209-0519746a2323", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:46:28.562149+00:00", "attempt_id": "01c6e41c-19bb-4d71-9845-2c7152b880a4", "case_index": 125, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:46:34.178576+00:00", "attempt_id": "01c6e41c-19bb-4d71-9845-2c7152b880a4", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:46:34.181506+00:00", "attempt_id": "81416f40-ac44-453c-b73d-82c759d3b350", "case_index": 126, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:46:39.684100+00:00", "attempt_id": "81416f40-ac44-453c-b73d-82c759d3b350", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:46:39.686107+00:00", "attempt_id": "436b932f-0fac-402c-9c46-be0edba7a166", "case_index": 126, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:46:44.461125+00:00", "attempt_id": "436b932f-0fac-402c-9c46-be0edba7a166", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:46:44.464425+00:00", "attempt_id": "b292e5b2-1ca1-4d43-a144-cfc9f1611069", "case_index": 127, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:46:50.321825+00:00", "attempt_id": "b292e5b2-1ca1-4d43-a144-cfc9f1611069", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:46:50.325074+00:00", "attempt_id": "6ccbe66b-982d-463b-b3f3-924fc38f6856", "case_index": 127, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:46:55.438324+00:00", "attempt_id": "6ccbe66b-982d-463b-b3f3-924fc38f6856", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:46:55.440350+00:00", "attempt_id": "84e983c5-b8a0-4948-9146-d73b979383f2", "case_index": 128, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:47:00.758844+00:00", "attempt_id": "84e983c5-b8a0-4948-9146-d73b979383f2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:00.761925+00:00", "attempt_id": "6431651c-a366-42e4-b138-ab5d8521a154", "case_index": 128, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:47:05.947365+00:00", "attempt_id": "6431651c-a366-42e4-b138-ab5d8521a154", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:05.949884+00:00", "attempt_id": "cdbb221a-fa4a-495a-9816-f08e79de8b62", "case_index": 129, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:47:11.779223+00:00", "attempt_id": "cdbb221a-fa4a-495a-9816-f08e79de8b62", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:11.782414+00:00", "attempt_id": "5f63b885-c708-4f25-a14e-ca751071985e", "case_index": 129, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:47:17.071564+00:00", "attempt_id": "5f63b885-c708-4f25-a14e-ca751071985e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:17.074453+00:00", "attempt_id": "f6fa5431-e9ff-4849-9c9b-ac71381dd804", "case_index": 130, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:47:22.907318+00:00", "attempt_id": "f6fa5431-e9ff-4849-9c9b-ac71381dd804", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:22.911102+00:00", "attempt_id": "1c39fe10-3ded-4a07-866a-16494595bc6f", "case_index": 130, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:47:28.029440+00:00", "attempt_id": "1c39fe10-3ded-4a07-866a-16494595bc6f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:28.032278+00:00", "attempt_id": "ea5ce724-e682-4cba-9768-98ac325e918e", "case_index": 131, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:47:33.894247+00:00", "attempt_id": "ea5ce724-e682-4cba-9768-98ac325e918e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:33.897552+00:00", "attempt_id": "02d8a68c-891d-45ae-83c0-f56afe5e877e", "case_index": 131, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:47:38.316220+00:00", "attempt_id": "02d8a68c-891d-45ae-83c0-f56afe5e877e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:38.319937+00:00", "attempt_id": "9f157b3d-7193-4ceb-9034-ca35a0025a76", "case_index": 132, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:47:44.355317+00:00", "attempt_id": "9f157b3d-7193-4ceb-9034-ca35a0025a76", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:44.358650+00:00", "attempt_id": "e23a688f-eabf-4b54-9a62-bbc4bceb2efe", "case_index": 132, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:47:48.465059+00:00", "attempt_id": "e23a688f-eabf-4b54-9a62-bbc4bceb2efe", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:48.467687+00:00", "attempt_id": "2e2c951c-9f50-4402-b89d-91d28f87b5cc", "case_index": 133, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:47:54.535138+00:00", "attempt_id": "2e2c951c-9f50-4402-b89d-91d28f87b5cc", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:54.538235+00:00", "attempt_id": "72b3118c-f3d6-4c30-b0e5-efd3b345fc2b", "case_index": 133, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:47:59.616520+00:00", "attempt_id": "72b3118c-f3d6-4c30-b0e5-efd3b345fc2b", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:47:59.619219+00:00", "attempt_id": "b7ad9af9-eac0-4e2e-9faa-2730e56d37f9", "case_index": 134, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:48:05.731933+00:00", "attempt_id": "b7ad9af9-eac0-4e2e-9faa-2730e56d37f9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:05.733986+00:00", "attempt_id": "d3ab4da9-90c8-4563-bb6c-c9393ba32500", "case_index": 134, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:48:09.517071+00:00", "attempt_id": "d3ab4da9-90c8-4563-bb6c-c9393ba32500", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:09.520040+00:00", "attempt_id": "8dda4b2e-3485-4b13-b9ca-0de16a3b87b4", "case_index": 135, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:48:14.855993+00:00", "attempt_id": "8dda4b2e-3485-4b13-b9ca-0de16a3b87b4", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:14.858844+00:00", "attempt_id": "e9b9fd20-7ed4-47e9-8bae-2adfb33d73da", "case_index": 135, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:48:19.137646+00:00", "attempt_id": "e9b9fd20-7ed4-47e9-8bae-2adfb33d73da", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:19.142071+00:00", "attempt_id": "7c5fd987-8ff8-4184-8b31-8d396247435c", "case_index": 136, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:48:24.605548+00:00", "attempt_id": "7c5fd987-8ff8-4184-8b31-8d396247435c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:24.609336+00:00", "attempt_id": "8d5bf9ad-8bc1-4089-b42e-6fb2785a226e", "case_index": 136, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:48:28.508161+00:00", "attempt_id": "8d5bf9ad-8bc1-4089-b42e-6fb2785a226e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:28.511344+00:00", "attempt_id": "889c9f11-9c2e-4c29-ad0d-0378c1b9274a", "case_index": 137, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:48:33.825667+00:00", "attempt_id": "889c9f11-9c2e-4c29-ad0d-0378c1b9274a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:33.829007+00:00", "attempt_id": "9f269e5f-d4da-4ecd-844b-24a50d2b2cac", "case_index": 137, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:48:37.784931+00:00", "attempt_id": "9f269e5f-d4da-4ecd-844b-24a50d2b2cac", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:37.788142+00:00", "attempt_id": "7512953f-8f93-4bd1-8fd9-68d5547beeb2", "case_index": 138, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:48:43.670829+00:00", "attempt_id": "7512953f-8f93-4bd1-8fd9-68d5547beeb2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:43.674089+00:00", "attempt_id": "52752743-69f9-4a41-9471-11103557dce3", "case_index": 138, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:48:48.753627+00:00", "attempt_id": "52752743-69f9-4a41-9471-11103557dce3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:48.756419+00:00", "attempt_id": "b15d4ff5-b616-4d58-b12d-18b69c80202c", "case_index": 139, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:48:54.706725+00:00", "attempt_id": "b15d4ff5-b616-4d58-b12d-18b69c80202c", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:54.710798+00:00", "attempt_id": "1d260165-5350-4b5e-b0ef-ad5ae7ca7223", "case_index": 139, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:48:59.539496+00:00", "attempt_id": "1d260165-5350-4b5e-b0ef-ad5ae7ca7223", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:48:59.543118+00:00", "attempt_id": "e87e1ddd-1b32-4384-9d9a-633db621fdc7", "case_index": 140, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:49:05.366555+00:00", "attempt_id": "e87e1ddd-1b32-4384-9d9a-633db621fdc7", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:05.369984+00:00", "attempt_id": "6677797e-938f-4b57-8273-4c81e8e28534", "case_index": 140, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:49:10.213703+00:00", "attempt_id": "6677797e-938f-4b57-8273-4c81e8e28534", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:10.216894+00:00", "attempt_id": "25a5e27d-60c7-4327-b765-0fbae83c5e3b", "case_index": 141, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:49:15.616586+00:00", "attempt_id": "25a5e27d-60c7-4327-b765-0fbae83c5e3b", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:15.619900+00:00", "attempt_id": "62cfb32a-9a43-4077-a970-1749c0f6185f", "case_index": 141, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:49:20.554041+00:00", "attempt_id": "62cfb32a-9a43-4077-a970-1749c0f6185f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:20.556965+00:00", "attempt_id": "24b3bcaf-3023-4c2b-be8b-2e41c99abfc1", "case_index": 142, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:49:26.084451+00:00", "attempt_id": "24b3bcaf-3023-4c2b-be8b-2e41c99abfc1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:26.087745+00:00", "attempt_id": "529cbf0e-658f-43a3-9091-f3e4c2a65e36", "case_index": 142, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:49:30.317440+00:00", "attempt_id": "529cbf0e-658f-43a3-9091-f3e4c2a65e36", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:30.319055+00:00", "attempt_id": "f26dc9a0-96c9-4d2b-a765-6701a1cee482", "case_index": 143, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:49:35.887892+00:00", "attempt_id": "f26dc9a0-96c9-4d2b-a765-6701a1cee482", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:35.889598+00:00", "attempt_id": "d5cc0172-83af-4a5d-a0c7-8a392297f5b4", "case_index": 143, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:49:41.274739+00:00", "attempt_id": "d5cc0172-83af-4a5d-a0c7-8a392297f5b4", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:41.277360+00:00", "attempt_id": "2b3059ef-7e4c-40da-9a05-932f8c330407", "case_index": 144, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:49:46.872148+00:00", "attempt_id": "2b3059ef-7e4c-40da-9a05-932f8c330407", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:46.874816+00:00", "attempt_id": "32678278-8cfd-4d61-81c8-432eefc90278", "case_index": 144, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:49:54.889798+00:00", "attempt_id": "32678278-8cfd-4d61-81c8-432eefc90278", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:49:54.891719+00:00", "attempt_id": "456b1f12-3a29-43ec-ad1c-d5dd02ce0864", "case_index": 145, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:50:06.811901+00:00", "attempt_id": "456b1f12-3a29-43ec-ad1c-d5dd02ce0864", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:06.814053+00:00", "attempt_id": "e3b8b8e0-148e-45f6-9739-ad1083a2bde8", "case_index": 145, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:50:12.192526+00:00", "attempt_id": "e3b8b8e0-148e-45f6-9739-ad1083a2bde8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:12.194045+00:00", "attempt_id": "d191bd45-77d7-419a-8985-9d50394c60b2", "case_index": 146, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:50:18.492508+00:00", "attempt_id": "d191bd45-77d7-419a-8985-9d50394c60b2", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:18.495063+00:00", "attempt_id": "f17161f5-fe42-4730-9f48-74b5f0e5fc06", "case_index": 146, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:50:27.391286+00:00", "attempt_id": "f17161f5-fe42-4730-9f48-74b5f0e5fc06", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:27.394425+00:00", "attempt_id": "debbf886-c1c9-4329-ae73-99fea7d6a43a", "case_index": 147, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:50:33.054122+00:00", "attempt_id": "debbf886-c1c9-4329-ae73-99fea7d6a43a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:33.057141+00:00", "attempt_id": "4afae28d-6bc8-4226-9f68-da880c41d9c3", "case_index": 147, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:50:38.281865+00:00", "attempt_id": "4afae28d-6bc8-4226-9f68-da880c41d9c3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:38.284634+00:00", "attempt_id": "bb3eca3d-6139-4c49-97c9-bafb4d69e387", "case_index": 148, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:50:44.331127+00:00", "attempt_id": "bb3eca3d-6139-4c49-97c9-bafb4d69e387", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:44.334619+00:00", "attempt_id": "54198dc7-a9ee-43d1-b987-807bf2a2753d", "case_index": 148, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:50:48.927432+00:00", "attempt_id": "54198dc7-a9ee-43d1-b987-807bf2a2753d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:48.931498+00:00", "attempt_id": "b512e81e-dfd7-447c-b79b-339048c13767", "case_index": 149, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:50:54.769892+00:00", "attempt_id": "b512e81e-dfd7-447c-b79b-339048c13767", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:50:54.772779+00:00", "attempt_id": "9ca39cec-8f3c-4dfa-8745-252de4e7faf1", "case_index": 149, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:51:00.233749+00:00", "attempt_id": "9ca39cec-8f3c-4dfa-8745-252de4e7faf1", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:00.236557+00:00", "attempt_id": "6609701a-4ce6-43d7-aeae-097ed7f11c2a", "case_index": 150, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:51:05.881308+00:00", "attempt_id": "6609701a-4ce6-43d7-aeae-097ed7f11c2a", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:05.884369+00:00", "attempt_id": "da387f97-4449-43c2-a5d6-b7d924fc4647", "case_index": 150, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:51:14.585250+00:00", "attempt_id": "da387f97-4449-43c2-a5d6-b7d924fc4647", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:14.588507+00:00", "attempt_id": "37c129ac-34ae-455f-aa4d-50df496ed6bb", "case_index": 151, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:51:20.244310+00:00", "attempt_id": "37c129ac-34ae-455f-aa4d-50df496ed6bb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:20.247317+00:00", "attempt_id": "6e354a1c-8ad6-4b6e-af12-5f1d4dc50d49", "case_index": 151, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:51:28.970143+00:00", "attempt_id": "6e354a1c-8ad6-4b6e-af12-5f1d4dc50d49", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:28.972907+00:00", "attempt_id": "daebc9b5-8863-422d-98dc-5a84f3a256f3", "case_index": 152, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:51:34.712362+00:00", "attempt_id": "daebc9b5-8863-422d-98dc-5a84f3a256f3", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:34.715660+00:00", "attempt_id": "bc76e7fa-2813-4a09-8a0e-c2d7f2ca3216", "case_index": 152, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:51:43.400094+00:00", "attempt_id": "bc76e7fa-2813-4a09-8a0e-c2d7f2ca3216", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:43.403437+00:00", "attempt_id": "777c3517-3fef-4195-a3a0-ebfdb094542e", "case_index": 153, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:51:50.666820+00:00", "attempt_id": "777c3517-3fef-4195-a3a0-ebfdb094542e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:50.669779+00:00", "attempt_id": "fbf08006-17c4-4782-bac3-d436b4022dee", "case_index": 153, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:51:59.248152+00:00", "attempt_id": "fbf08006-17c4-4782-bac3-d436b4022dee", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:51:59.252033+00:00", "attempt_id": "275a9c0f-7d7c-4b89-a872-6097733ca019", "case_index": 154, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:52:04.892678+00:00", "attempt_id": "275a9c0f-7d7c-4b89-a872-6097733ca019", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:04.895860+00:00", "attempt_id": "d2087dbd-9e30-43a6-90a4-083fc00625ab", "case_index": 154, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:52:13.542392+00:00", "attempt_id": "d2087dbd-9e30-43a6-90a4-083fc00625ab", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:13.545567+00:00", "attempt_id": "fec55049-3d6a-469c-943c-d928a5e0062e", "case_index": 155, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:52:23.783256+00:00", "attempt_id": "fec55049-3d6a-469c-943c-d928a5e0062e", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:23.786661+00:00", "attempt_id": "d2ea81bf-50ef-4f8d-b84a-ed8dc88e313d", "case_index": 155, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:52:31.761692+00:00", "attempt_id": "d2ea81bf-50ef-4f8d-b84a-ed8dc88e313d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:31.764609+00:00", "attempt_id": "c19a8247-1d02-487b-9e90-c102dbf91843", "case_index": 156, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:52:37.016659+00:00", "attempt_id": "c19a8247-1d02-487b-9e90-c102dbf91843", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:37.019660+00:00", "attempt_id": "79dea567-5a55-47d2-8a54-e584f3b3e3c9", "case_index": 156, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:52:41.898763+00:00", "attempt_id": "79dea567-5a55-47d2-8a54-e584f3b3e3c9", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:41.902264+00:00", "attempt_id": "4fd0456f-b2d7-42fe-bb97-440b663b1334", "case_index": 157, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:52:47.951246+00:00", "attempt_id": "4fd0456f-b2d7-42fe-bb97-440b663b1334", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:47.954404+00:00", "attempt_id": "32ff7ffa-edd5-41b2-ac78-7a481c03115f", "case_index": 157, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:52:53.224749+00:00", "attempt_id": "32ff7ffa-edd5-41b2-ac78-7a481c03115f", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:53.227794+00:00", "attempt_id": "3b4dd59d-204b-42fe-84a7-52ed9fac6026", "case_index": 158, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:52:59.196738+00:00", "attempt_id": "3b4dd59d-204b-42fe-84a7-52ed9fac6026", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:52:59.199700+00:00", "attempt_id": "40ead739-e6dc-4df7-96d8-820866e80fc8", "case_index": 158, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:53:03.775162+00:00", "attempt_id": "40ead739-e6dc-4df7-96d8-820866e80fc8", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:53:03.778556+00:00", "attempt_id": "8b1ed7f0-870f-4c39-a350-d8a95b70a3c0", "case_index": 159, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:53:09.719125+00:00", "attempt_id": "8b1ed7f0-870f-4c39-a350-d8a95b70a3c0", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:53:09.722356+00:00", "attempt_id": "0fd76eb8-c8e4-473e-8697-6ed6a0cc1c56", "case_index": 159, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:53:14.942549+00:00", "attempt_id": "0fd76eb8-c8e4-473e-8697-6ed6a0cc1c56", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:53:14.945327+00:00", "attempt_id": "ca094d36-f353-4a3d-88c0-5b6e1f889dbb", "case_index": 160, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:53:20.803969+00:00", "attempt_id": "ca094d36-f353-4a3d-88c0-5b6e1f889dbb", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:53:20.806901+00:00", "attempt_id": "8ce5844b-8d43-4573-a79d-2292a47a9f1d", "case_index": 160, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:53:25.989969+00:00", "attempt_id": "8ce5844b-8d43-4573-a79d-2292a47a9f1d", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:53:25.991501+00:00", "attempt_id": "96abf470-94c7-45dd-b926-9a8ade559c58", "case_index": 161, "event": "started", "method": "fixed_summary_llm"}
+{"at": "2026-12-25T07:53:36.051225+00:00", "attempt_id": "96abf470-94c7-45dd-b926-9a8ade559c58", "error_type": null, "event": "finished", "status": "completed"}
+{"at": "2026-12-25T07:53:36.054522+00:00", "attempt_id": "fb88b77b-07c9-474e-b79a-13ac5eef7708", "case_index": 161, "event": "started", "method": "tool_calling_llm"}
+{"at": "2026-12-25T07:53:45.173809+00:00", "attempt_id": "fb88b77b-07c9-474e-b79a-13ac5eef7708", "error_type": null, "event": "finished", "status": "completed"}

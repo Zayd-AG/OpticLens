@@ -1,0 +1,9 @@
+{
+  "topic": "phase6.scale.100000.5a185611dd",
+  "sample_size": 100,
+  "edge_acknowledged": 100,
+  "warehouse_distinct": 100,
+  "canonical": 100,
+  "all_matched": true,
+  "at": "2026-12-25T22:21:26.915463+00:00"
+}

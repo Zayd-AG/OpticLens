@@ -1,0 +1,117 @@
+{
+  "scale": {
+    "100k": {
+      "source_size": 100000,
+      "status": "completed",
+      "outbox_acknowledged": 100000,
+      "kafka_offsets": 100000,
+      "warehouse_attempts": 100000,
+      "warehouse_valid": 100000,
+      "warehouse_invalid": 0,
+      "warehouse_distinct_ids": 100000,
+      "canonical_count": 100000,
+      "sample_ids_match": true,
+      "all_counts_match": true
+    },
+    "1m": {
+      "source_size": 1000000,
+      "status": "completed",
+      "outbox_acknowledged": 1000000,
+      "kafka_offsets": 1000000,
+      "warehouse_attempts": 1000000,
+      "warehouse_valid": 1000000,
+      "warehouse_invalid": 0,
+      "warehouse_distinct_ids": 1000000,
+      "canonical_count": 1000000,
+      "sample_ids_match": true,
+      "all_counts_match": true
+    }
+  },
+  "query_comparison": {
+    "100k": {
+      "count": {
+        "equal": true,
+        "postgres_median_ms": 3.476,
+        "clickhouse_median_ms": 21.872
+      },
+      "factory_group": {
+        "equal": true,
+        "postgres_median_ms": 10.481,
+        "clickhouse_median_ms": 13.701
+      },
+      "instrument_filter": {
+        "equal": true,
+        "postgres_median_ms": 1.629,
+        "clickhouse_median_ms": 12.754
+      }
+    },
+    "1m": {
+      "count": {
+        "equal": true,
+        "postgres_median_ms": 15.989,
+        "clickhouse_median_ms": 28.541
+      },
+      "factory_group": {
+        "equal": true,
+        "postgres_median_ms": 36.948,
+        "clickhouse_median_ms": 24.573
+      },
+      "instrument_filter": {
+        "equal": true,
+        "postgres_median_ms": 7.402,
+        "clickhouse_median_ms": 23.806
+      }
+    }
+  },
+  "api": {
+    "during_1m": {
+      "1": {
+        "requests": 60,
+        "non_200": 0,
+        "p95_ms": 517.209,
+        "requests_per_second": 7.79
+      },
+      "4": {
+        "requests": 60,
+        "non_200": 0,
+        "p95_ms": 866.764,
+        "requests_per_second": 19.76
+      },
+      "16": {
+        "requests": 60,
+        "non_200": 0,
+        "p95_ms": 2326.138,
+        "requests_per_second": 20.762
+      }
+    },
+    "after_1m": {
+      "1": {
+        "requests": 60,
+        "non_200": 0,
+        "p95_ms": 804.559,
+        "requests_per_second": 5.709
+      },
+      "4": {
+        "requests": 60,
+        "non_200": 0,
+        "p95_ms": 1962.816,
+        "requests_per_second": 8.853
+      },
+      "16": {
+        "requests": 60,
+        "non_200": 0,
+        "p95_ms": 15895.003,
+        "requests_per_second": 3.626
+      }
+    }
+  },
+  "stretch_10m": {
+    "under_30_minutes": false,
+    "disk_at_least_40_gib": true,
+    "eligible": false,
+    "decision": "skip",
+    "one_million_total_seconds": 2649.042629600008,
+    "minimum_disk_free_gib": 70.001
+  },
+  "all_reconciled": true
+}

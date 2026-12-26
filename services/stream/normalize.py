@@ -14,7 +14,7 @@ from typing import Any
 from services.edge.vendors import adapt, canonical_json
 from services.simulator.simulator import METRIC_BY_CODE, NAMESPACE
 
-VALIDATION_VERSION = 1
+VALIDATION_VERSION = 1  # canonical decision contract remains v1 for raw v1/v2
 MAX_RAW_BYTES = 16 * 1024
 LATE_AFTER = timedelta(hours=24)
 FUTURE_SKEW = timedelta(minutes=5)
@@ -55,8 +55,6 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
     attempt_id = f"{topic}:{partition}:{offset}"
     payload_hash = hashlib.sha256(raw).hexdigest()
     reasons: list[str] = []
-    if headers is not None and ("contract_version", b"1") not in headers:
-        reasons.append("header_contract_version")
     event: dict[str, Any] = {}
     if len(raw) > MAX_RAW_BYTES:
         reasons.append("oversize_payload")
@@ -68,9 +66,32 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
             event = parsed
     except (UnicodeDecodeError, json.JSONDecodeError):
         reasons.append("malformed_json")
+    source_version = event.get("schema_version")
+    if headers is not None and ("contract_version", str(source_version).encode()) not in headers:
+        reasons.append("header_contract_version")
     if event:
-        if list(validator.iter_errors(event)):
+        if source_version not in (1, 2) or isinstance(source_version, bool):
+            reasons.append("unsupported_schema_version")
+        errors = list(validator.iter_errors(event))
+        if errors:
             reasons.append("schema_invalid")
+        for error in errors:
+            if error.validator == "required":
+                reasons.append("missing_required_field")
+                if "instrument_id" in error.message:
+                    reasons.append("missing_instrument_identifier")
+                if "unit" in error.message:
+                    reasons.append("missing_measurement_unit")
+            elif error.validator == "additionalProperties":
+                reasons.append("unexpected_field")
+                if any(x in event for x in ("station", "sensor_id", "instrument_name")):
+                    reasons.append("renamed_field")
+            elif error.validator == "type":
+                reasons.append("unexpected_null" if error.instance is None else "type_changed")
+                if list(error.path) in (["sample_seq"], ["value_decimal"]):
+                    reasons.append("numeric_type_changed")
+            elif error.validator in ("enum", "const") and list(error.path) == ["unit"]:
+                reasons.append("changed_measurement_unit")
     measurement_id = _parsed_uuid(event.get("measurement_id"))
     instrument_id = _parsed_uuid(event.get("instrument_id"))
     if event and measurement_id is None:
@@ -99,6 +120,10 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
                 reasons.append("identity_mismatch")
     if event.get("device_status") == "error":
         reasons.append("device_error")
+    if event.get("source_station_id") is not None and event.get("source_vendor") is None:
+        reasons.append("unverified_station_alias")
+    if event.get("recipe_id") == "REF" and event.get("reference_id") is None:
+        reasons.append("missing_calibration_reference")
     if event.get("reference_id") is not None:
         if (_parsed_uuid(event.get("reference_id")) is None or event.get("product_id") is not None
                 or event.get("lot_id") is not None or event.get("recipe_id") != "REF"):
@@ -118,7 +143,15 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
         reasons.append("unknown_metric")
     if event.get("source_vendor") is not None:
         try:
-            expected, source_hash = adapt(event["source_vendor"], event["source_record"], event["collector_time"])
+            original = event["source_record"]
+            raw_station = original.get("instrument_id") if event["source_vendor"] != "prism_json_v1" else original.get("instrument")
+            station = event.get("source_station_id")
+            if station is not None and station != raw_station:
+                reasons.append("source_station_mismatch")
+            resolver = ((lambda factory,vendor,alias: event["instrument_id"])
+                        if station is not None else None)
+            expected, source_hash = adapt(event["source_vendor"], original,
+                                           event["collector_time"], resolver)
             if event.get("source_hash") != source_hash:
                 reasons.append("source_hash_mismatch")
             if any(event.get(name) != expected.get(name) for name in expected):
@@ -133,7 +166,10 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
     normalized_value = None
     if valid and value is not None:
         normalized_value = format(value, "f")
-        normalized_hash = hashlib.sha256(canonical_json(_normalized_fields(event, normalized_value))).hexdigest()
+        fields = _normalized_fields(event, normalized_value)
+        if source_version == 2:
+            fields["source_station_id"] = event.get("source_station_id")
+        normalized_hash = hashlib.sha256(canonical_json(fields)).hexdigest()
     schema_version = event.get("schema_version")
     if isinstance(schema_version, bool) or not isinstance(schema_version, int) or not 0 <= schema_version <= 65535:
         schema_version = 0
@@ -199,5 +235,11 @@ def normalize(raw: bytes, key: bytes | None, topic: str, partition: int, offset:
 
 def raw_validator(contract_dir: Path) -> Any:
     import jsonschema
-    schema = json.loads((contract_dir / "raw_measurement.v1.schema.json").read_text(encoding="utf-8"))
-    return jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
+    schemas = {version: jsonschema.Draft202012Validator(json.loads(
+        (contract_dir / f"raw_measurement.v{version}.schema.json").read_text(encoding="utf-8")),
+        format_checker=jsonschema.FormatChecker()) for version in (1, 2)}
+    class VersionedValidator:
+        def iter_errors(self, event):
+            version = event.get("schema_version")
+            yield from schemas[version if version in schemas and not isinstance(version,bool) else 1].iter_errors(event)
+    return VersionedValidator()

@@ -1,0 +1,161 @@
+{
+  "benchmark": "phase6_supplemental_dashboard_v1",
+  "sizes": [
+    {
+      "primary_events": 120,
+      "attempt_rows": 128,
+      "injected": {
+        "base": 120,
+        "duplicate": 5,
+        "conflict": 3,
+        "invalid_unit": 6,
+        "missing_optional": 12
+      },
+      "kafka_topic": "phase6-dashboard-2d5e9c51-1db5-4ebe-ab27-2af006948d52",
+      "factory_id": "d1657480-7317-5013-b01f-ac162f13bfce",
+      "instrument_id": "2c33e0b4-2032-5251-8afc-f96c04fa07de",
+      "event_start": "2022-01-01T00:00:00+00:00",
+      "event_end": "2022-01-02T00:00:00+00:00",
+      "warehouse_insert_ms": 30.2701,
+      "independent_warehouse": {
+        "measurements": 222,
+        "missing_operator": 24,
+        "missing_batch": 24,
+        "missing_environment": 24
+      },
+      "api_metadata": {
+        "measurements": 222,
+        "missing_operator": 24,
+        "missing_batch": 24,
+        "missing_environment": 24
+      },
+      "metadata_field_matches": {
+        "measurements": true,
+        "missing_operator": true,
+        "missing_batch": true,
+        "missing_environment": true
+      },
+      "canonical_expected": 111,
+      "canonical_independent": 111,
+      "api_paginated_measurements": 111,
+      "canonical_id_mismatches": 0,
+      "ingestion_api_latency": {
+        "samples_ms": [
+          305.7492,
+          300.2657,
+          243.4792
+        ],
+        "median_ms": 300.2657
+      },
+      "measurement_page_latency_ms": [
+        212.0784
+      ],
+      "measurement_page_median_ms": 212.0784
+    },
+    {
+      "primary_events": 600,
+      "attempt_rows": 636,
+      "injected": {
+        "base": 600,
+        "duplicate": 24,
+        "conflict": 12,
+        "invalid_unit": 30,
+        "missing_optional": 60
+      },
+      "kafka_topic": "phase6-dashboard-74e7affa-5d6e-4372-9941-4705638baaca",
+      "factory_id": "d1657480-7317-5013-b01f-ac162f13bfce",
+      "instrument_id": "2c33e0b4-2032-5251-8afc-f96c04fa07de",
+      "event_start": "2022-02-01T00:00:00+00:00",
+      "event_end": "2022-02-02T00:00:00+00:00",
+      "warehouse_insert_ms": 53.8138,
+      "independent_warehouse": {
+        "measurements": 646,
+        "missing_operator": 60,
+        "missing_batch": 60,
+        "missing_environment": 108
+      },
+      "api_metadata": {
+        "measurements": 646,
+        "missing_operator": 60,
+        "missing_batch": 60,
+        "missing_environment": 108
+      },
+      "metadata_field_matches": {
+        "measurements": true,
+        "missing_operator": true,
+        "missing_batch": true,
+        "missing_environment": true
+      },
+      "canonical_expected": 558,
+      "canonical_independent": 558,
+      "api_paginated_measurements": 558,
+      "canonical_id_mismatches": 0,
+      "ingestion_api_latency": {
+        "samples_ms": [
+          229.271,
+          254.3417,
+          244.7754
+        ],
+        "median_ms": 244.7754
+      },
+      "measurement_page_latency_ms": [
+        205.0397,
+        177.7796
+      ],
+      "measurement_page_median_ms": 191.40965
+    },
+    {
+      "primary_events": 1200,
+      "attempt_rows": 1272,
+      "injected": {
+        "base": 1200,
+        "duplicate": 48,
+        "conflict": 24,
+        "invalid_unit": 60,
+        "missing_optional": 120
+      },
+      "kafka_topic": "phase6-dashboard-8551ec01-eff1-4ee8-9e89-7d67094922bb",
+      "factory_id": "d1657480-7317-5013-b01f-ac162f13bfce",
+      "instrument_id": "2c33e0b4-2032-5251-8afc-f96c04fa07de",
+      "event_start": "2022-03-01T00:00:00+00:00",
+      "event_end": "2022-03-02T00:00:00+00:00",
+      "warehouse_insert_ms": 60.3603,
+      "independent_warehouse": {
+        "measurements": 1216,
+        "missing_operator": 120,
+        "missing_batch": 120,
+        "missing_environment": 200
+      },
+      "api_metadata": {
+        "measurements": 1216,
+        "missing_operator": 120,
+        "missing_batch": 120,
+        "missing_environment": 200
+      },
+      "metadata_field_matches": {
+        "measurements": true,
+        "missing_operator": true,
+        "missing_batch": true,
+        "missing_environment": true
+      },
+      "canonical_expected": 1116,
+      "canonical_independent": 1116,
+      "api_paginated_measurements": 1116,
+      "canonical_id_mismatches": 0,
+      "ingestion_api_latency": {
+        "samples_ms": [
+          314.3028,
+          244.2072,
+          262.6475
+        ],
+        "median_ms": 262.6475
+      },
+      "measurement_page_latency_ms": [
+        212.5979,
+        174.7632,
+        169.6859
+      ],
+      "measurement_page_median_ms": 174.7632
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "supplemental_phase5b_benchmarks_only",
+  "phase6_acceptance": "not_claimed",
+  "phase3_4_files_checked": 25,
+  "phase3_4_mismatches": [],
+  "phase5_screenshots_checked": 6,
+  "phase5_screenshot_mismatches": [],
+  "phase5_archive_sha256": "b309ae16ac96a003aa56f31cbcd9bf716310868c4dbb9f20c7201fba690d1451",
+  "phase5b_final_sha256": "be9095a6fae4e701bc8318c27a9ae55d652aaf7226d58141bff0ca0fae531daa",
+  "phase5b_development_sha256": "aeb224b72de0965dbd418ddec8783c8830c318d16292d9203f08c47c9e4b5fb6",
+  "supplemental_artifact_sha256": {
+    "supplemental_phase5b_core.json": "3048fe307ab71b1ef316635846f39c2c1e4395d8f48e2fc42a9ba11a12014c3b",
+    "supplemental_phase5b_core_v2.json": "49eeb551ee5705d6c007f6c9010c20599db60803437800cb10e1c59565276a6d",
+    "supplemental_phase5b_scheduler.json": "f8001dd6e7693156138477a66e99d7433decc86886094519f58422d04e0d2b5b",
+    "supplemental_phase5b_dashboard.json": "3c5f2283c4660e999b92c719cbcc5f452b9dc41a792f928c858a6b5a6e959638",
+    "supplemental_phase5b_render.json": "c52c82a603e2ab18e7888a56acbde8fe7674531d7c03ea6d28dcfd51b1d45a10",
+    "supplemental_phase5b_live_capability.json": "1992e95520d8203e7693bbe78d8a6bcfa200cd72fed9583ff2cdd09f94159077"
+  }
+}
